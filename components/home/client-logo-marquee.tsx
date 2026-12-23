@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { clients } from "@/content/clients/clients";
-import { Reveal } from "./reveal";
+import { SectionHeading } from "./section-heading";
 
 function initials(name: string) {
   return name
@@ -15,12 +15,11 @@ export function ClientLogoMarquee() {
   const track = clients.concat(clients);
 
   return (
-    <section className="px-6 py-20">
+    <section className="px-5 py-12 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">Brands We&apos;ve Grown</h2>
-          <p className="mt-3 text-muted">A few of the teams we&apos;ve built revenue systems for.</p>
-        </Reveal>
+        <SectionHeading eyebrow="Our Clients" title={<>Brands We&apos;ve Grown</>}>
+          A few of the teams we&apos;ve built revenue systems for.
+        </SectionHeading>
         <div className="marquee marquee-hover-pause">
           <div className="marquee-track items-stretch">
             {track.map((client, index) => (

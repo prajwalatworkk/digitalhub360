@@ -17,11 +17,11 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <main className="px-6 pb-24 pt-16">
+    <main className="px-5 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
       <div className="mx-auto max-w-3xl">
         <header className="border-b border-border pb-8">
           <p className="text-xs uppercase tracking-[0.4em] text-muted">Legal</p>
-          <h1 className="mt-4 font-display text-3xl text-foreground sm:text-4xl">{title}</h1>
+          <h1 className="mt-4 font-display text-[1.6rem] leading-tight text-foreground sm:text-4xl">{title}</h1>
           <p className="mt-4 text-muted">{intro}</p>
           <p className="mt-6 text-xs uppercase tracking-[0.2em] text-muted">
             Last updated: {lastUpdated}
@@ -64,13 +64,19 @@ export function LegalContactCard() {
       <ul className="mt-4 space-y-2 text-sm text-foreground">
         <li>
           Email:{" "}
-          <a href="mailto:info@digitalhub360.in" className="text-accent-primary hover:underline">
+          <a
+            href="mailto:info@digitalhub360.in"
+            className="inline-flex min-h-[40px] items-center text-accent-primary hover:underline"
+          >
             info@digitalhub360.in
           </a>
         </li>
         <li>
           Phone:{" "}
-          <a href="tel:+917892218476" className="text-accent-primary hover:underline">
+          <a
+            href="tel:+917892218476"
+            className="inline-flex min-h-[40px] items-center text-accent-primary hover:underline"
+          >
             +91 78922 18476
           </a>
         </li>

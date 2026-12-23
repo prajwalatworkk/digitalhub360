@@ -122,7 +122,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <span>By {post.authorName || data.site?.name || "DigitalHub360"}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-4xl text-foreground sm:text-5xl font-bold tracking-tight">
+        <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl font-bold tracking-tight">
           {post.title}
         </h1>
 

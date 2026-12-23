@@ -23,10 +23,10 @@ export function LeadForecastPanel({ roiLab }: { roiLab: RoiLabState }) {
   const googleRoas = Math.round(3.4 * roasFactor * 10) / 10;
 
   return (
-    <section className="px-6 pb-24">
+    <section className="px-5 pb-14 sm:px-6 sm:pb-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">Lead Forecast</h2>
+          <h2 className="font-display text-[1.6rem] leading-tight text-foreground sm:text-4xl">Lead Forecast</h2>
           <p className="mt-3 text-muted">Forecast based on your ROI Lab inputs — leads, quality, and ROAS.</p>
         </Reveal>
         <div className="grid gap-6 lg:grid-cols-3">

@@ -12,7 +12,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
         <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-4xl text-foreground sm:text-5xl">{product.name}</h1>
+            <h1 className="font-display text-[2rem] leading-tight text-foreground sm:text-5xl">{product.name}</h1>
             <p className="mt-2 text-lg text-accent-primary">{product.tagline}</p>
           </div>
           <a

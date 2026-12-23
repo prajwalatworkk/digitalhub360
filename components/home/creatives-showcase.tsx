@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Reveal } from "./reveal";
+import { SectionHeading } from "./section-heading";
 
 // Continuously sliding wall of static creatives. Images are auto-discovered
 // from /public/creatives at build time (see app/page.tsx) — drop a file in,
@@ -14,16 +14,11 @@ export function CreativesShowcase({ images }: { images: string[] }) {
   const rows = images.length > 3 ? [images.slice(0, mid), images.slice(mid)] : [images];
 
   return (
-    <section className="px-6 py-20">
+    <section className="px-5 py-12 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">
-            Creatives Designed for Our Clients
-          </h2>
-          <p className="mt-3 text-muted">
-            Static ads, posters, and social creatives from our in-house design studio.
-          </p>
-        </Reveal>
+        <SectionHeading eyebrow="Design Studio" title="Creatives Designed for Our Clients">
+          Static ads, posters, and social creatives from our in-house design studio.
+        </SectionHeading>
         <div className="space-y-6">
           {rows.map((row, rowIndex) => {
             const track = row.concat(row);
@@ -39,7 +34,7 @@ export function CreativesShowcase({ images }: { images: string[] }) {
                   {track.map((src, index) => (
                     <div
                       key={`${src}-${index}`}
-                      className="group relative h-64 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-accent-primary/50 hover:shadow-glow"
+                      className="group relative h-44 shrink-0 sm:h-64 overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-accent-primary/50 hover:shadow-glow"
                     >
                       <Image
                         src={`/creatives/${src}`}

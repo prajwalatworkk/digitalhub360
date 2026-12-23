@@ -74,7 +74,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
           <p className="text-xs uppercase tracking-[0.4em] text-accent-primary font-semibold">
             {site?.name || "DigitalHub360"} Knowledge Hub
           </p>
-          <h1 className="mt-4 font-display text-4xl text-foreground sm:text-5xl font-bold tracking-tight">
+          <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl font-bold tracking-tight">
             Playbooks &amp; Field Notes
           </h1>
           <p className="mt-4 text-muted max-w-lg mx-auto">

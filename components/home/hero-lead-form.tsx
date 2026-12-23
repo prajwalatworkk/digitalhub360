@@ -144,7 +144,7 @@ export function HeroLeadForm({
   }
 
   const inputBase =
-    "mt-2 w-full rounded-2xl border bg-background/40 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1";
+    "mt-2 w-full rounded-2xl border bg-background/40 px-4 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm";
   const inputState = (hasError?: string) =>
     hasError
       ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/40"
@@ -199,7 +199,7 @@ export function HeroLeadForm({
                 setCountryCode(e.target.value);
                 setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
-              className={`w-[104px] shrink-0 rounded-2xl border bg-background/40 px-3 py-3 text-sm text-foreground focus:outline-none focus:ring-1 ${inputState(
+              className={`w-[104px] shrink-0 rounded-2xl border bg-background/40 px-3 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm ${inputState(
                 errors.phone
               )}`}
             >
@@ -220,7 +220,7 @@ export function HeroLeadForm({
               autoComplete="tel"
               placeholder="Phone number"
               aria-invalid={Boolean(errors.phone)}
-              className={`w-full rounded-2xl border bg-background/40 px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-1 ${inputState(
+              className={`w-full rounded-2xl border bg-background/40 px-4 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm ${inputState(
                 errors.phone
               )}`}
             />
@@ -265,7 +265,7 @@ export function HeroLeadForm({
             required
             defaultValue={defaultService ?? options[0]}
             key={defaultService}
-            className="mt-2 w-full cursor-pointer rounded-2xl border border-border bg-background/40 px-4 py-3 text-sm text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50"
+            className="mt-2 w-full cursor-pointer rounded-2xl border border-border bg-background/40 px-4 py-3 text-base text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50 sm:text-sm"
           >
             {options.map((option) => (
               <option key={option}>{option}</option>

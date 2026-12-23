@@ -47,7 +47,7 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
         <li>
           <a
             href={telHref(branch.phone)}
-            className="flex items-center gap-3 text-foreground/85 transition hover:text-accent-primary"
+            className="flex min-h-[40px] items-center gap-3 text-foreground/85 transition hover:text-accent-primary"
           >
             <Phone size={16} className="shrink-0 text-accent-primary" />
             {branch.phone}
@@ -56,7 +56,7 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
         <li>
           <a
             href={`mailto:${branch.email}`}
-            className="flex items-center gap-3 text-foreground/85 transition hover:text-accent-primary"
+            className="flex min-h-[40px] items-center gap-3 text-foreground/85 transition hover:text-accent-primary"
           >
             <Mail size={16} className="shrink-0 text-accent-primary" />
             {branch.email}
@@ -95,7 +95,7 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
           href={branch.gmbUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-4 flex items-center justify-center gap-1.5 text-xs text-muted transition hover:text-accent-primary"
+          className="mt-3 flex min-h-[42px] items-center justify-center gap-1.5 text-xs text-muted transition hover:text-accent-primary"
         >
           <Star size={12} /> View on Google &amp; leave a review
         </a>

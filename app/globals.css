@@ -354,6 +354,56 @@ body {
 }
 
 
+/* --- Touch interaction -------------------------------------------------
+   Every hover affordance on this site is invisible on a phone. On touch
+   devices we trade hover for a press state, so taps feel answered. */
+@media (hover: none) and (pointer: coarse) {
+  a,
+  button,
+  [role="button"],
+  summary,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a:active,
+  button:active,
+  [role="button"]:active,
+  summary:active {
+    transform: scale(0.985);
+  }
+
+  .glass:active {
+    border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  }
+}
+
+/* Cards pick up a soft accent glow on the edge nearest the pointer on
+   desktop, and a static accent edge on touch. Cheap, no JS. */
+.glass {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Horizontal scrollers get a fading edge so it reads as "more to the right". */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

@@ -41,7 +41,7 @@ export default function RootLayout({
           <LeadModalProvider>
             <AmbientBackground />
             <SiteHeader />
-            <div className="pt-20">{children}</div>
+            <div className="pt-[68px] sm:pt-20">{children}</div>
             <SiteFooter />
           </LeadModalProvider>
         </ThemeProvider>

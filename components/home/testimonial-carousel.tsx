@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { testimonials } from "@/content/home/data";
-import { Reveal } from "./reveal";
+import { SectionHeading } from "./section-heading";
 
 function initials(name: string) {
   return name
@@ -29,12 +29,11 @@ export function TestimonialCarousel() {
   const testimonial = testimonials[testiIndex];
 
   return (
-    <section className="px-6 py-24">
+    <section className="px-5 py-14 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">Client Signals</h2>
-          <p className="mt-3 text-muted">Trusted by founders, operators, and marketing leaders.</p>
-        </Reveal>
+        <SectionHeading eyebrow="In Their Words" title="Client Signals">
+          Trusted by founders, operators, and marketing leaders.
+        </SectionHeading>
         <div
           className="relative"
           onMouseEnter={() => setAutoTestimonial(false)}
@@ -83,12 +82,18 @@ export function TestimonialCarousel() {
             {testimonials.map((item, idx) => (
               <button
                 key={item.name}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  idx === testiIndex ? "w-8 bg-accent-primary" : "w-2.5 bg-border hover:bg-accent-primary/40"
-                }`}
                 onClick={() => setTestiIndex(idx)}
                 aria-label={`Go to testimonial ${idx + 1}`}
-              />
+                type="button"
+                className="flex h-10 items-center justify-center px-1"
+                >
+                  <span
+                    aria-hidden
+                    className={`block h-2.5 rounded-full transition-all duration-300 ${
+                  idx === testiIndex ? "w-8 bg-accent-primary" : "w-2.5 bg-border hover:bg-accent-primary/40"
+                    }`}
+                  />
+              </button>
             ))}
           </div>
         </div>

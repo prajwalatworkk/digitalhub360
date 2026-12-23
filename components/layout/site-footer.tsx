@@ -88,10 +88,10 @@ const legalLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface/40 px-6 pb-8 pt-14">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+    <footer className="border-t border-border bg-surface/40 px-5 pb-8 pt-10 sm:px-6 sm:pt-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.3fr_1fr_1fr_1.2fr] md:gap-10">
         {/* Brand */}
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/logo-transparent.png"
@@ -126,10 +126,10 @@ export function SiteFooter() {
         {/* Quick links */}
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Explore</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-3 text-sm sm:mt-4">
             {quickLinks.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="text-foreground/80 transition hover:text-accent-primary">
+                <Link href={link.href} className="flex min-h-[40px] items-center text-foreground/80 transition hover:text-accent-primary">
                   {link.label}
                 </Link>
               </li>
@@ -140,10 +140,10 @@ export function SiteFooter() {
         {/* Services */}
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Services</p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-3 text-sm sm:mt-4">
             {serviceLinks.map((service) => (
               <li key={service}>
-                <Link href="/services" className="text-foreground/80 transition hover:text-accent-primary">
+                <Link href="/services" className="flex min-h-[40px] items-center text-foreground/80 transition hover:text-accent-primary">
                   {service}
                 </Link>
               </li>
@@ -152,13 +152,13 @@ export function SiteFooter() {
         </div>
 
         {/* Contact */}
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className="text-xs uppercase tracking-[0.3em] text-muted">Get In Touch</p>
-          <ul className="mt-4 space-y-3.5 text-sm">
+          <ul className="mt-2 space-y-2 text-sm sm:mt-4 sm:space-y-3.5">
             <li>
               <a
                 href="mailto:info@digitalhub360.in"
-                className="flex items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
+                className="flex min-h-[40px] items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
               >
                 <Mail size={16} className="shrink-0 text-accent-primary" /> info@digitalhub360.in
               </a>
@@ -166,7 +166,7 @@ export function SiteFooter() {
             <li>
               <a
                 href="tel:+917892218476"
-                className="flex items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
+                className="flex min-h-[40px] items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
               >
                 <Phone size={16} className="shrink-0 text-accent-primary" /> +91 78922 18476
               </a>
@@ -186,23 +186,23 @@ export function SiteFooter() {
           </ul>
           <Link
             href="/branches"
-            className="mt-5 inline-block rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-glow transition hover:scale-105"
+            className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-glow transition hover:scale-105"
           >
             Book Free Strategy Call
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto mt-12 max-w-6xl border-t border-border pt-6">
+      <div className="mx-auto mt-10 max-w-6xl border-t border-border pt-5 sm:mt-12 sm:pt-6">
         <nav
           aria-label="Legal"
-          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:justify-start"
+          className="flex flex-wrap items-center justify-center gap-x-5 text-xs md:justify-start"
         >
           {legalLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-muted transition hover:text-accent-primary"
+              className="flex min-h-[40px] items-center text-muted transition hover:text-accent-primary"
             >
               {link.label}
             </Link>

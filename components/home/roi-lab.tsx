@@ -36,10 +36,10 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
   };
 
   return (
-    <section id="roi" className="scroll-mt-28 bg-surface/40 px-6 py-24">
+    <section id="roi" className="scroll-mt-28 bg-surface/40 px-5 py-14 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">Build Your Forecast</h2>
+          <h2 className="font-display text-[1.6rem] leading-tight text-foreground sm:text-4xl">Build Your Forecast</h2>
           <p className="mt-3 text-muted">Pick your industry, set real benchmarks, and see the forecast.</p>
         </Reveal>
         <Reveal className="grid gap-8 rounded-3xl border border-border bg-surface p-8 lg:grid-cols-[1fr_1.2fr]">
@@ -59,7 +59,7 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
               {Object.entries(industryBenchmarks).map(([key, industry]) => (
                 <button
                   key={key}
-                  className={`rounded-full border px-4 py-2 text-xs uppercase tracking-[0.2em] transition ${
+                  className={`inline-flex min-h-[42px] items-center rounded-full border px-4 text-xs uppercase tracking-[0.2em] transition active:scale-95 ${
                     activeIndustry === key
                       ? "border-accent-primary bg-accent-primary/10 text-foreground"
                       : "border-border text-muted"
@@ -74,7 +74,7 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
               Adjust benchmarks below for accuracy. These defaults are just starting points.
             </p>
             <details className="mt-6 rounded-2xl border border-border bg-background/40 p-4 text-xs text-muted">
-              <summary className="cursor-pointer text-xs uppercase tracking-[0.3em] text-muted">
+              <summary className="flex min-h-[40px] cursor-pointer items-center text-xs uppercase tracking-[0.3em] text-muted">
                 Benchmark Inputs
               </summary>
               <div className="mt-4 grid gap-4">
@@ -139,14 +139,14 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
               name="name"
               required
               placeholder="Your name"
-              className="w-full rounded-2xl border border-border bg-background/40 px-4 py-3 text-sm text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50"
+              className="w-full rounded-2xl border border-border bg-background/40 px-4 py-3 text-base text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50 sm:text-sm"
             />
             <input
               name="email"
               type="email"
               required
               placeholder="Email address"
-              className="w-full rounded-2xl border border-border bg-background/40 px-4 py-3 text-sm text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50"
+              className="w-full rounded-2xl border border-border bg-background/40 px-4 py-3 text-base text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50 sm:text-sm"
             />
           </div>
           <button

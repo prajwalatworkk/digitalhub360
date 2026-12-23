@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <main>
-      <div className="mx-auto max-w-3xl px-6 pt-16 text-center">
+      <div className="mx-auto max-w-3xl px-5 pt-10 text-center sm:px-6 sm:pt-16">
         <p className="text-xs uppercase tracking-[0.4em] text-muted">What We Do</p>
-        <h1 className="mt-4 font-display text-4xl text-foreground sm:text-5xl">Services</h1>
+        <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl">Services</h1>
         <p className="mt-4 text-muted">
           One team for everything growth — strategy, web, SEO, ads, video, and automation, engineered
           to compound each other.

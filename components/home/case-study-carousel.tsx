@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { caseStudies } from "@/content/home/data";
-import { Reveal } from "./reveal";
+import { SectionHeading } from "./section-heading";
 
 const studyIcons: Record<string, LucideIcon> = {
   "Real Estate Growth Network": Building2,
@@ -38,12 +38,11 @@ export function CaseStudyCarousel() {
   const Icon = studyIcons[study.title] ?? TrendingUp;
 
   return (
-    <section id="impact" className="scroll-mt-28 px-6 py-24">
+    <section id="impact" className="scroll-mt-28 px-5 py-14 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="font-display text-3xl text-foreground sm:text-4xl">Impact Stories</h2>
-          <p className="mt-3 text-muted">Real wins engineered in 360°.</p>
-        </Reveal>
+        <SectionHeading eyebrow="Proof Of Work" title="Impact Stories">
+          Real wins engineered in 360&deg; — the numbers, not the adjectives.
+        </SectionHeading>
         <div
           className="relative"
           onMouseEnter={() => setAutoPlay(false)}
@@ -94,12 +93,18 @@ export function CaseStudyCarousel() {
               {caseStudies.map((item, idx) => (
                 <button
                   key={item.title}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    idx === caseIndex ? "w-8 bg-accent-primary" : "w-2.5 bg-border hover:bg-accent-primary/40"
-                  }`}
                   onClick={() => setCaseIndex(idx)}
                   aria-label={`Go to case study ${idx + 1}`}
-                />
+                  type="button"
+                className="flex h-10 items-center justify-center px-1"
+                  >
+                    <span
+                      aria-hidden
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    idx === caseIndex ? "w-8 bg-accent-primary" : "w-2.5 bg-border hover:bg-accent-primary/40"
+                      }`}
+                    />
+                </button>
               ))}
             </div>
             <div className="flex gap-3">
