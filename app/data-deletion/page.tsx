@@ -42,11 +42,11 @@ export default function DataDeletionPage() {
         <div className="rounded-2xl border border-border bg-surface/50 p-6">
           <a
             href={mailto}
-            className="inline-block rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:scale-105"
+            className="btn btn-cta w-full !px-3 text-center sm:w-auto sm:!px-6"
           >
-            Request data deletion by email
+            Request deletion by email
           </a>
-          <p className="mt-4 text-xs text-muted">
+          <p className="mt-4 text-[15px] text-muted">
             Or email us directly at{" "}
             <a href="mailto:info@digitalhub360.in" className="text-accent-primary hover:underline">
               info@digitalhub360.in

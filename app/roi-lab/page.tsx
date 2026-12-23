@@ -1,6 +1,5 @@
 "use client";
 
-import { LeadForecastPanel } from "@/components/home/lead-forecast-panel";
 import { RoiLab } from "@/components/home/roi-lab";
 import { useRoiLab } from "@/components/home/use-roi-lab";
 
@@ -10,15 +9,12 @@ export default function RoiLabPage() {
   return (
     <main>
       <div className="mx-auto max-w-3xl px-5 pt-10 text-center sm:px-6 sm:pt-16">
-        <p className="text-xs uppercase tracking-[0.4em] text-muted">Plan Before You Spend</p>
-        <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl">ROI Lab</h1>
-        <p className="mt-4 text-muted">
-          Forecast leads, revenue, and return before you commit a single rupee of ad budget. Pick your
-          industry, tune the benchmarks, and get a realistic picture.
-        </p>
+        <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
+          ROI Lab
+        </h1>
+        <p className="mt-4 text-lg text-muted">See what your ad budget could bring back, before you spend a rupee.</p>
       </div>
       <RoiLab roiLab={roiLab} />
-      <LeadForecastPanel roiLab={roiLab} />
     </main>
   );
 }

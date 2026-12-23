@@ -20,10 +20,9 @@ export function LegalPage({
     <main className="px-5 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
       <div className="mx-auto max-w-3xl">
         <header className="border-b border-border pb-8">
-          <p className="text-xs uppercase tracking-[0.4em] text-muted">Legal</p>
-          <h1 className="mt-4 font-display text-[1.6rem] leading-tight text-foreground sm:text-4xl">{title}</h1>
+          <h1 className="font-display text-[1.8rem] font-extrabold leading-tight text-foreground sm:text-4xl">{title}</h1>
           <p className="mt-4 text-muted">{intro}</p>
-          <p className="mt-6 text-xs uppercase tracking-[0.2em] text-muted">
+          <p className="mt-6 text-[15px] text-muted">
             Last updated: {lastUpdated}
           </p>
         </header>
@@ -36,8 +35,8 @@ export function LegalPage({
 export function LegalSection({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-xl text-foreground sm:text-2xl">{heading}</h2>
-      <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-[15px]">
+      <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">{heading}</h2>
+      <div className="mt-4 space-y-4 text-base leading-relaxed text-muted">
         {children}
       </div>
     </section>
@@ -60,8 +59,8 @@ export function LegalList({ items }: { items: ReactNode[] }) {
 export function LegalContactCard() {
   return (
     <div className="glass rounded-2xl p-6">
-      <p className="text-xs uppercase tracking-[0.3em] text-muted">Reach us</p>
-      <ul className="mt-4 space-y-2 text-sm text-foreground">
+      <p className="text-[15px] text-muted">Reach us</p>
+      <ul className="mt-4 space-y-2 text-[15px] text-foreground">
         <li>
           Email:{" "}
           <a

@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { CheckCircle2, Loader2, MapPin, Send } from "lucide-react";
+import { CheckCircle2, Loader2, MapPin } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { countries } from "@/content/countries";
 import { sendLead } from "@/lib/send-lead";
+import { CTA_LABEL, WhatsAppLink } from "@/components/ui/cta";
 
 const serviceOptions = [
   "Digital Marketing",
@@ -34,13 +34,7 @@ function validatePhone(digits: string, lengths: number[]): string | undefined {
   return undefined;
 }
 
-export function HeroLeadForm({
-  defaultService,
-  branchName
-}: {
-  defaultService?: string;
-  branchName?: string;
-}) {
+export function HeroLeadForm({ defaultService, branchName }: { defaultService?: string; branchName?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [countryCode, setCountryCode] = useState(countries[0].code);
   const [name, setName] = useState("");
@@ -52,9 +46,7 @@ export function HeroLeadForm({
 
   const options = useMemo(
     () =>
-      defaultService && !serviceOptions.includes(defaultService)
-        ? [defaultService, ...serviceOptions]
-        : serviceOptions,
+      defaultService && !serviceOptions.includes(defaultService) ? [defaultService, ...serviceOptions] : serviceOptions,
     [defaultService]
   );
 
@@ -109,23 +101,13 @@ export function HeroLeadForm({
 
   if (status === "success") {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="gradient-border glass flex min-h-[420px] flex-col items-center justify-center gap-4 p-8 text-center shadow-soft"
-      >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
-          className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500"
-        >
-          <CheckCircle2 size={36} />
-        </motion.div>
-        <h3 className="font-display text-2xl text-foreground">Request received!</h3>
-        <p className="max-w-xs text-sm text-muted">
-          Our team will call you within one working day with a plan tailored to your goal.
+      <div className="rounded-2xl bg-surface px-6 py-12 text-center text-foreground" role="status">
+        <CheckCircle2 size={56} className="mx-auto text-[#0f9d58]" />
+        <h3 className="mt-4 font-display text-2xl font-bold">Got it. Thank you!</h3>
+        <p className="mx-auto mt-3 max-w-xs text-muted">
+          We will call you within one working day with a plan for your goal.
         </p>
+        <WhatsAppLink className="mt-6 w-full">Chat now on WhatsApp</WhatsAppLink>
         <button
           type="button"
           onClick={() => {
@@ -135,63 +117,60 @@ export function HeroLeadForm({
             setEmail("");
             setErrors({});
           }}
-          className="mt-2 text-xs uppercase tracking-[0.3em] text-accent-primary"
+          className="mt-2 min-h-[48px] w-full font-medium text-muted underline underline-offset-4"
         >
           Send another enquiry
         </button>
-      </motion.div>
+      </div>
     );
   }
 
-  const inputBase =
-    "mt-2 w-full rounded-2xl border bg-background/40 px-4 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm";
-  const inputState = (hasError?: string) =>
-    hasError
-      ? "border-red-500/70 focus:border-red-500 focus:ring-red-500/40"
-      : "border-border focus:border-accent-primary focus:ring-accent-primary/50";
+  const label = "mb-1.5 block text-[15px] font-medium";
+  const field = (error?: string) => `field ${error ? "field-error" : ""}`;
+  const errorText = (key: keyof Errors) =>
+    errors[key] ? (
+      <p id={fid(`${key}-error`)} className="mt-1.5 text-sm font-medium text-accent-primary" role="alert">
+        {errors[key]}
+      </p>
+    ) : null;
 
   return (
-    <div className="gradient-border glass p-6 shadow-soft sm:p-8">
-      <p className="text-xs uppercase tracking-[0.4em] text-muted">Free Strategy Session</p>
-      <h3 className="mt-2 font-display text-xl text-foreground sm:text-2xl">Get your growth plan</h3>
-      <p className="mt-1 text-sm text-muted">Tell us what you need — we respond within 24 hours.</p>
+    <div className="rounded-2xl bg-surface p-5 text-foreground sm:p-7">
+      <h3 className="pr-12 font-display text-xl font-bold leading-snug sm:text-2xl">Get your free plan</h3>
+      <p className="mt-1.5 pr-8 text-muted">Fill this in and we will call you within one working day.</p>
       {branchName && (
-        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-muted">
-          <MapPin size={13} className="text-accent-primary" />
-          Enquiry for <span className="text-foreground">{branchName}</span> branch
+        <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[15px]">
+          <MapPin size={16} className="text-accent-primary" />
+          {branchName} branch
         </p>
       )}
 
-      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
-        <input type="text" name="company" className="hidden" tabIndex={-1} autoComplete="off" />
+      <form className="mt-5 space-y-4" onSubmit={handleSubmit} noValidate>
+        <input type="text" name="company" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
         <div>
-          <label htmlFor={fid("name")} className="text-xs uppercase tracking-[0.3em] text-muted">
-            Name
+          <label htmlFor={fid("name")} className={label}>
+            Your name
           </label>
           <input
             id={fid("name")}
             name="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            onBlur={() => setErrors((prev) => ({ ...prev, name: validate().name }))}
+            onBlur={() => name && setErrors((prev) => ({ ...prev, name: validate().name }))}
             autoComplete="name"
-            placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
-            className={`${inputBase} ${inputState(errors.name)}`}
+            aria-describedby={errors.name ? fid("name-error") : undefined}
+            className={field(errors.name)}
           />
-          {errors.name && (
-            <p className="mt-1.5 text-xs text-red-500" role="alert">
-              {errors.name}
-            </p>
-          )}
+          {errorText("name")}
         </div>
 
         <div>
-          <label htmlFor={fid("phone")} className="text-xs uppercase tracking-[0.3em] text-muted">
-            Phone
+          <label htmlFor={fid("phone")} className={label}>
+            Phone number
           </label>
-          <div className="mt-2 flex gap-2">
+          <div className="flex gap-2">
             <select
               aria-label="Country code"
               value={countryCode}
@@ -199,9 +178,7 @@ export function HeroLeadForm({
                 setCountryCode(e.target.value);
                 setErrors((prev) => ({ ...prev, phone: undefined }));
               }}
-              className={`w-[104px] shrink-0 rounded-2xl border bg-background/40 px-3 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm ${inputState(
-                errors.phone
-              )}`}
+              className={`${field(errors.phone)} !w-[116px] shrink-0 !pl-3 !pr-8`}
             >
               {countries.map((c) => (
                 <option key={c.iso} value={c.code}>
@@ -216,24 +193,18 @@ export function HeroLeadForm({
               inputMode="numeric"
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/[^\d]/g, ""))}
-              onBlur={() => setErrors((prev) => ({ ...prev, phone: validate().phone }))}
-              autoComplete="tel"
-              placeholder="Phone number"
+              onBlur={() => phone && setErrors((prev) => ({ ...prev, phone: validate().phone }))}
+              autoComplete="tel-national"
               aria-invalid={Boolean(errors.phone)}
-              className={`w-full rounded-2xl border bg-background/40 px-4 py-3 text-base text-foreground focus:outline-none focus:ring-1 sm:text-sm ${inputState(
-                errors.phone
-              )}`}
+              aria-describedby={errors.phone ? fid("phone-error") : undefined}
+              className={`${field(errors.phone)} min-w-0 flex-1`}
             />
           </div>
-          {errors.phone && (
-            <p className="mt-1.5 text-xs text-red-500" role="alert">
-              {errors.phone}
-            </p>
-          )}
+          {errorText("phone")}
         </div>
 
         <div>
-          <label htmlFor={fid("email")} className="text-xs uppercase tracking-[0.3em] text-muted">
+          <label htmlFor={fid("email")} className={label}>
             Email
           </label>
           <input
@@ -242,21 +213,17 @@ export function HeroLeadForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            onBlur={() => setErrors((prev) => ({ ...prev, email: validate().email }))}
+            onBlur={() => email && setErrors((prev) => ({ ...prev, email: validate().email }))}
             autoComplete="email"
-            placeholder="you@company.com"
             aria-invalid={Boolean(errors.email)}
-            className={`${inputBase} ${inputState(errors.email)}`}
+            aria-describedby={errors.email ? fid("email-error") : undefined}
+            className={field(errors.email)}
           />
-          {errors.email && (
-            <p className="mt-1.5 text-xs text-red-500" role="alert">
-              {errors.email}
-            </p>
-          )}
+          {errorText("email")}
         </div>
 
         <div>
-          <label htmlFor={fid("service")} className="text-xs uppercase tracking-[0.3em] text-muted">
+          <label htmlFor={fid("service")} className={label}>
             What do you need?
           </label>
           <select
@@ -265,7 +232,7 @@ export function HeroLeadForm({
             required
             defaultValue={defaultService ?? options[0]}
             key={defaultService}
-            className="mt-2 w-full cursor-pointer rounded-2xl border border-border bg-background/40 px-4 py-3 text-base text-foreground focus:border-accent-primary focus:outline-none focus:ring-1 focus:ring-accent-primary/50 sm:text-sm"
+            className="field"
           >
             {options.map((option) => (
               <option key={option}>{option}</option>
@@ -273,29 +240,21 @@ export function HeroLeadForm({
           </select>
         </div>
 
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-6 py-3.5 font-semibold text-white shadow-glow transition hover:scale-[1.02] disabled:opacity-60"
-        >
+        <button type="submit" disabled={status === "loading"} className="btn btn-cta w-full">
           {status === "loading" ? (
             <>
-              <Loader2 size={18} className="animate-spin" /> Sending...
+              <Loader2 size={18} className="animate-spin" /> Sending
             </>
           ) : (
-            <>
-              <Send size={16} /> Get My Free Plan
-            </>
+            CTA_LABEL
           )}
         </button>
         {status === "error" && (
-          <p className="text-sm text-red-500" role="alert">
-            Something went wrong. Call us at +91 78922 18476 or email info@digitalhub360.in
+          <p className="text-[15px] font-medium text-accent-primary" role="alert">
+            That did not go through. Please call +91 78922 18476 or email info@digitalhub360.in
           </p>
         )}
-        <p className="text-center text-[10px] uppercase tracking-[0.2em] text-muted">
-          No spam. No obligation. Free consultation.
-        </p>
+        <p className="text-center text-sm text-muted">Free, with no obligation. We never spam.</p>
       </form>
     </div>
   );

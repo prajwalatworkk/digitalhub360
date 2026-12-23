@@ -91,22 +91,16 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <main className="px-6 py-24 min-h-screen relative overflow-hidden">
-      {/* Background ambient orbs */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="ambient-orb ambient-orb-navy" />
-        <div className="ambient-orb ambient-orb-red" />
-      </div>
-
-      <article className="mx-auto max-w-3xl relative z-10">
+    <main className="px-5 py-10 sm:px-6 sm:py-16">
+      <article className="mx-auto max-w-3xl">
         <Link
           href="/knowledge-hub"
-          className="text-xs uppercase tracking-[0.3em] text-muted hover:text-accent-primary transition-colors"
+          className="inline-flex min-h-[44px] items-center text-muted transition-colors hover:text-foreground"
         >
           ← Back to Knowledge Hub
         </Link>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted">
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
           {formattedDate && (
             <>
               <time dateTime={rawDate}>{formattedDate}</time>
@@ -122,7 +116,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <span>By {post.authorName || data.site?.name || "DigitalHub360"}</span>
         </div>
 
-        <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl font-bold tracking-tight">
+        <h1 className="mt-3 font-display text-[1.8rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
           {post.title}
         </h1>
 
@@ -137,7 +131,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {tagsArray.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-border px-3 py-1 text-[10px] uppercase tracking-[0.1em] text-accent-primary bg-accent-primary/5 font-semibold"
+                className="rounded-full border border-border px-3 py-1 text-sm text-accent-primary bg-accent-primary/5 font-semibold"
               >
                 {tag}
               </span>
@@ -146,13 +140,13 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
 
         {coverImage && (
-          <div className="mt-8 aspect-[21/9] w-full relative rounded-3xl overflow-hidden border border-border">
+          <div className="mt-8 aspect-[21/9] w-full relative rounded-2xl overflow-hidden border border-border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={coverImage} alt={post.title} className="object-cover w-full h-full" />
           </div>
         )}
 
-        <div className="cms-content mt-12 leading-relaxed" dangerouslySetInnerHTML={{ __html: contentHtml }} />
+        <div className="cms-content mt-8 leading-relaxed" dangerouslySetInnerHTML={{ __html: contentHtml }} />
       </article>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

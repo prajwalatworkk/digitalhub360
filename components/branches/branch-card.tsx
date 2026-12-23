@@ -1,34 +1,25 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, MessageSquare, Navigation, Phone, Star } from "lucide-react";
 import { useLeadModal } from "@/components/layout/lead-modal";
 import { telHref, type Branch } from "@/content/branches";
 
-export function BranchCard({ branch, index }: { branch: Branch; index: number }) {
+export function BranchCard({ branch }: { branch: Branch }) {
   const { open } = useLeadModal();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="glass flex h-full flex-col rounded-3xl p-6 sm:p-8"
-    >
+    <article className="glass flex h-full flex-col rounded-2xl p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl text-foreground">{branch.name}</h2>
-          <p className="mt-1 text-xs uppercase tracking-[0.3em] text-accent-primary">
-            {branch.label}
-          </p>
+          <h2 className="font-display text-2xl font-bold text-foreground">{branch.name}</h2>
+          <p className="mt-1 text-[15px] text-accent-primary">{branch.label}</p>
         </div>
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent-primary/15 to-accent-secondary/15 text-accent-primary">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-soft text-accent-primary">
           <MapPin size={20} />
         </span>
       </div>
 
-      <address className="mt-6 not-italic text-sm leading-relaxed text-muted">
+      <address className="mt-6 not-italic text-[15px] leading-relaxed text-muted">
         {branch.addressLines.map((line) => (
           <span key={line} className="block">
             {line}
@@ -43,7 +34,7 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
         </span>
       </address>
 
-      <ul className="mt-6 space-y-3 text-sm">
+      <ul className="mt-6 space-y-3 text-[15px]">
         <li>
           <a
             href={telHref(branch.phone)}
@@ -70,21 +61,12 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
         )}
       </ul>
 
-      <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-        <button
-          type="button"
-          onClick={() => open(undefined, branch.name)}
-          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:scale-[1.03]"
-        >
-          <MessageSquare size={16} /> Enquire here
+      <div className="mt-auto flex flex-col gap-3 pt-6">
+        <button type="button" onClick={() => open(undefined, branch.name)} className="btn btn-cta w-full">
+          <MessageSquare size={16} /> Get my free plan
         </button>
         {branch.mapsUrl && (
-          <a
-            href={branch.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold text-foreground transition hover:border-accent-primary hover:text-accent-primary"
-          >
+          <a href={branch.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-outline w-full">
             <Navigation size={16} /> Directions
           </a>
         )}
@@ -95,11 +77,11 @@ export function BranchCard({ branch, index }: { branch: Branch; index: number })
           href={branch.gmbUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-3 flex min-h-[42px] items-center justify-center gap-1.5 text-xs text-muted transition hover:text-accent-primary"
+          className="mt-3 flex min-h-[42px] items-center justify-center gap-1.5 text-[15px] text-muted transition hover:text-accent-primary"
         >
           <Star size={12} /> View on Google &amp; leave a review
         </a>
       )}
-    </motion.article>
+    </article>
   );
 }

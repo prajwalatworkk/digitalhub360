@@ -1,46 +1,53 @@
 import fs from "fs";
 import path from "path";
-import { CaseStudyCarousel } from "@/components/home/case-study-carousel";
-import { ClientLogoMarquee } from "@/components/home/client-logo-marquee";
+import { ClientLogos } from "@/components/home/client-logos";
 import { ContactSection } from "@/components/home/contact-section";
-import { CreativesShowcase } from "@/components/home/creatives-showcase";
+import { CreativesShowcase, type Creative } from "@/components/home/creatives-showcase";
+import { GoogleReviews } from "@/components/home/google-reviews";
 import { Hero } from "@/components/home/hero";
-import { QuickPulse } from "@/components/home/quick-pulse";
-import { ScrollProgressBar } from "@/components/home/scroll-progress-bar";
-import { SectionNav } from "@/components/home/section-nav";
 import { ServicesGrid } from "@/components/home/services-grid";
-import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { VideoAdShowcase } from "@/components/home/video-ad-showcase";
 
-const IMAGE_EXTENSIONS = /\.(png|jpe?g|webp|avif|gif)$/i;
+const CREATIVES_DIR = path.join(process.cwd(), "public", "creatives");
 
-function getCreatives(): string[] {
+/** Width and height from a JPEG header, so the strip never jumps while loading. */
+function jpegSize(file: Buffer): { width: number; height: number } | null {
+  if (file.readUInt16BE(0) !== 0xffd8) return null;
+  let i = 2;
+  while (i + 9 < file.length && file[i] === 0xff) {
+    const marker = file[i + 1];
+    const isFrame = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+    if (isFrame) return { height: file.readUInt16BE(i + 5), width: file.readUInt16BE(i + 7) };
+    i += 2 + file.readUInt16BE(i + 2);
+  }
+  return null;
+}
+
+function getCreatives(): Creative[] {
   try {
     return fs
-      .readdirSync(path.join(process.cwd(), "public", "creatives"))
-      .filter((file) => IMAGE_EXTENSIONS.test(file))
-      .sort();
+      .readdirSync(CREATIVES_DIR)
+      .filter((file) => /\.(png|jpe?g|webp|avif|gif)$/i.test(file))
+      .sort()
+      .map((file) => ({
+        src: `/creatives/${file}`,
+        ...(jpegSize(fs.readFileSync(path.join(CREATIVES_DIR, file))) ?? { width: 512, height: 640 })
+      }));
   } catch {
     return [];
   }
 }
 
 export default function Home() {
-  const creatives = getCreatives();
-
   return (
-    <div className="relative">
-      <ScrollProgressBar />
+    <main>
       <Hero />
-      <QuickPulse />
-      <ServicesGrid />
-      <ClientLogoMarquee />
+      <ClientLogos />
+      <GoogleReviews />
       <VideoAdShowcase />
-      <CreativesShowcase images={creatives} />
-      <CaseStudyCarousel />
-      <TestimonialCarousel />
+      <CreativesShowcase images={getCreatives()} />
+      <ServicesGrid />
       <ContactSection />
-      <SectionNav />
-    </div>
+    </main>
   );
 }

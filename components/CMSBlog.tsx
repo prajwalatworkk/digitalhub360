@@ -62,28 +62,17 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
   });
 
   return (
-    <main className="px-6 py-24 min-h-screen relative overflow-hidden">
-      {/* Background ambient orbs matching existing theme */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="ambient-orb ambient-orb-navy" />
-        <div className="ambient-orb ambient-orb-red" />
-      </div>
-
-      <div className="mx-auto max-w-4xl relative z-10">
-        <div className="mx-auto mb-16 max-w-2xl text-center">
-          <p className="text-xs uppercase tracking-[0.4em] text-accent-primary font-semibold">
-            {site?.name || "DigitalHub360"} Knowledge Hub
-          </p>
-          <h1 className="mt-4 font-display text-[2rem] leading-tight text-foreground sm:text-5xl font-bold tracking-tight">
+    <main className="px-5 py-10 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-4xl">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
             Playbooks &amp; Field Notes
           </h1>
-          <p className="mt-4 text-muted max-w-lg mx-auto">
-            Practical marketing, SEO, and growth breakdowns — direct from our CMS.
-          </p>
+          <p className="mt-4 text-muted max-w-lg mx-auto">Practical marketing and SEO advice for business owners.</p>
         </div>
 
         {normalizedPosts.length === 0 ? (
-          <div className="glass rounded-3xl p-12 text-center border border-border">
+          <div className="glass rounded-2xl px-6 py-10 text-center border border-border">
             <div className="w-16 h-16 bg-accent-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
               <svg className="w-8 h-8 text-accent-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -95,9 +84,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
               </svg>
             </div>
             <h3 className="font-display text-xl text-foreground mb-3">No articles published yet</h3>
-            <p className="text-muted max-w-md mx-auto">
-              Our content team is preparing updates and articles for you. Check back soon!
-            </p>
+            <p className="text-muted max-w-md mx-auto">Our first articles are on the way.</p>
           </div>
         ) : (
           <div className="grid gap-8">
@@ -105,7 +92,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
               <Link
                 key={post.id || post.slug}
                 href={`${basePath}/${post.slug}`}
-                className="group glass block rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft hover:border-accent-primary/30"
+                className="group glass block rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft hover:border-accent-primary/30"
               >
                 <div className="flex flex-col md:flex-row gap-6 items-start">
                   {post.coverImage && (
@@ -119,7 +106,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
                     </div>
                   )}
                   <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted">
+                    <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
                       <time dateTime={post.date || post.publishedAt || post.createdAt}>{post.formattedDate}</time>
                       {post.readingTime && (
                         <>
@@ -137,7 +124,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
                         {post.tagsArray.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full border border-border px-3 py-1 text-[10px] uppercase tracking-[0.1em] text-accent-primary bg-accent-primary/5 font-semibold"
+                            className="rounded-full border border-border px-3 py-1 text-sm text-accent-primary bg-accent-primary/5 font-semibold"
                           >
                             {tag}
                           </span>

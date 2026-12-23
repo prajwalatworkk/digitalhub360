@@ -1,57 +1,89 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { LeadButton } from "@/components/ui/cta";
+import { Modal } from "@/components/ui/modal";
 import { SectionHeading } from "./section-heading";
 
-// Continuously sliding wall of static creatives. Images are auto-discovered
-// from /public/creatives at build time (see app/page.tsx) — drop a file in,
-// redeploy, and it appears. Two rows drift in opposite directions.
+export type Creative = { src: string; width: number; height: number };
 
-export function CreativesShowcase({ images }: { images: string[] }) {
+// Images are picked up from /public/creatives at build time (see app/page.tsx):
+// drop a file in, redeploy, and it joins the strip.
+export function CreativesShowcase({ images }: { images: Creative[] }) {
+  const [active, setActive] = useState<Creative | null>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  // Fetch the whole strip a couple of screens early, so no tile slides in blank.
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), {
+      rootMargin: "1600px 0px"
+    });
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, []);
+
   if (images.length === 0) return null;
 
-  const mid = Math.ceil(images.length / 2);
-  const rows = images.length > 3 ? [images.slice(0, mid), images.slice(mid)] : [images];
-
   return (
-    <section className="px-5 py-12 sm:px-6 sm:py-20">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Design Studio" title="Creatives Designed for Our Clients">
-          Static ads, posters, and social creatives from our in-house design studio.
-        </SectionHeading>
-        <div className="space-y-6">
-          {rows.map((row, rowIndex) => {
-            const track = row.concat(row);
-            return (
-              <div key={rowIndex} className="marquee marquee-hover-pause">
-                <div
-                  className="marquee-track items-center"
-                  style={{
-                    animationDuration: `${Math.max(28, row.length * 9)}s`,
-                    animationDirection: rowIndex % 2 === 1 ? "reverse" : "normal"
-                  }}
-                >
-                  {track.map((src, index) => (
-                    <div
-                      key={`${src}-${index}`}
-                      className="group relative h-44 shrink-0 sm:h-64 overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1.5 hover:border-accent-primary/50 hover:shadow-glow"
-                    >
-                      <Image
-                        src={`/creatives/${src}`}
-                        alt="DigitalHub360 client creative"
-                        width={400}
-                        height={256}
-                        unoptimized
-                        className="h-full w-auto object-contain transition duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+    <section className="py-11 sm:py-20">
+      <div className="px-5 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading title="Creatives designed for our clients">
+            Posters and social ads from our design team. Tap any one to see it in full.
+          </SectionHeading>
         </div>
       </div>
+      <div ref={stripRef} className="slide-strip" style={{ ["--slide-duration" as string]: `${images.length * 6}s` }}>
+        <div className="slide-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
+              {images.map((image, index) => (
+                <li key={image.src} className="shrink-0">
+                  <button
+                    type="button"
+                    tabIndex={copy === 1 ? -1 : 0}
+                    aria-label={`Open client creative ${index + 1} of ${images.length}`}
+                    onClick={() => setActive(image)}
+                    className="block overflow-hidden rounded-xl border border-border bg-soft"
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      width={image.width}
+                      height={image.height}
+                      sizes="310px"
+                      loading={near ? "eager" : "lazy"}
+                      className="h-[290px] w-auto max-w-none sm:h-[380px]"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <div className="mt-6 hidden px-6 lg:block">
+        <div className="mx-auto max-w-6xl">
+          <LeadButton service="Branding & Creative Design" className="px-8" />
+        </div>
+      </div>
+
+      <Modal open={active !== null} onClose={() => setActive(null)} label="Client creative" className="!w-auto">
+        {active && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={active.src}
+            alt="Creative designed by DigitalHub360 for a client"
+            width={active.width}
+            height={active.height}
+            className="mt-16 block h-auto max-h-[calc(100dvh-6rem)] w-auto max-w-full rounded-2xl"
+          />
+        )}
+      </Modal>
     </section>
   );
 }

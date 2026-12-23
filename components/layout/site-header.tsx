@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, X } from "lucide-react";
+import { ChevronRight, Menu, Phone, X } from "lucide-react";
+import { LeadButton, PHONE_HREF, WhatsAppLink } from "@/components/ui/cta";
 import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
@@ -21,7 +21,6 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const resolveHref = (href: string) => (pathname === "/" ? href.replace("/#", "#") : href);
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   // The drawer is a full-height overlay on phones; lock the page behind it so
@@ -40,114 +39,101 @@ export function SiteHeader() {
     setMenuOpen(false);
   }, [pathname]);
 
+  const iconButton =
+    "flex h-11 w-11 items-center justify-center rounded-xl border border-border text-foreground transition active:scale-95";
+
   return (
-    <header className="fixed top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-6 sm:py-4">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 font-display text-lg font-semibold text-foreground sm:gap-3"
-        >
-          <Image
-            src="/logo-transparent.png"
-            alt="DigitalHub360 logo"
-            width={40}
-            height={40}
-            priority
-            className="rounded-xl p-0.5 dark:bg-white"
-          />
-          <span className="hidden sm:inline">DigitalHub360</span>
-        </Link>
-
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted lg:flex xl:gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={resolveHref(link.href)}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              className={`relative transition hover:text-accent-primary ${
-                isActive(link.href) ? "text-foreground" : ""
-              }`}
-            >
-              {link.label}
-              {isActive(link.href) && (
-                <motion.span
-                  layoutId="nav-underline"
-                  className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary"
-                />
-              )}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
+      <div className="px-5 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
           <Link
-            className="rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:scale-105"
-            href={resolveHref("/#contact")}
+            href="/"
+            aria-label="DigitalHub360 home"
+            className="shrink-0 rounded-lg dark:bg-white dark:px-2 dark:py-1"
           >
-            Book Strategy
+            <Image
+              src="/logo-wide.png"
+              alt="DigitalHub360"
+              width={339}
+              height={108}
+              priority
+              unoptimized
+              className="h-10 w-auto dark:h-9"
+            />
           </Link>
-        </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href="tel:+917892218476"
-            aria-label="Call DigitalHub360"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-accent-primary transition active:scale-95"
-          >
-            <Phone size={17} strokeWidth={2} />
-          </a>
-          <ThemeToggle />
-          <button
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground/80 transition active:scale-95"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          <nav aria-label="Main" className="hidden items-center gap-5 text-[15px] font-medium lg:flex xl:gap-7">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`border-b-2 py-1 transition-colors hover:text-foreground ${
+                  isActive(link.href) ? "border-accent-primary text-foreground" : "border-transparent text-muted"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <ThemeToggle />
+            <LeadButton className="!min-h-[44px] !text-[15px]" />
+          </div>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <a href={PHONE_HREF} aria-label="Call DigitalHub360" className={iconButton}>
+              <Phone size={19} />
+            </a>
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              className={iconButton}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={21} /> : <Menu size={21} />}
+            </button>
+          </div>
         </div>
       </div>
 
-      <AnimatePresence initial={false}>
-        {menuOpen && (
-          <motion.div
-            key="drawer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-t border-border bg-background lg:hidden"
-          >
-            <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto px-5 pb-5 pt-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={resolveHref(link.href)}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`flex min-h-[48px] items-center justify-between border-b border-border/60 text-[15px] transition active:scale-[0.99] ${
-                    isActive(link.href) ? "font-semibold text-accent-primary" : "text-foreground/80"
-                  }`}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {link.label}
-                  <span aria-hidden className="text-muted">
-                    &rsaquo;
-                  </span>
-                </Link>
-              ))}
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pb-8 pt-2 lg:hidden"
+        >
+          <nav aria-label="Main">
+            {navLinks.map((link) => (
               <Link
-                className="mt-4 flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 text-sm font-semibold text-white shadow-glow transition active:scale-95"
-                href={resolveHref("/#contact")}
+                key={link.label}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`flex min-h-[56px] items-center justify-between border-b border-border text-lg ${
+                  isActive(link.href) ? "font-semibold text-accent-primary" : "font-medium text-foreground"
+                }`}
                 onClick={() => setMenuOpen(false)}
               >
-                Book Free Strategy Call
+                {link.label}
+                <ChevronRight size={18} aria-hidden className="text-muted" />
               </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ))}
+          </nav>
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            <LeadButton className="col-span-2" />
+            <WhatsAppLink />
+            <a href={PHONE_HREF} className="btn btn-outline">
+              <Phone size={18} /> Call us
+            </a>
+          </div>
+          <div className="mt-6 flex items-center justify-between">
+            <span className="font-medium">Dark mode</span>
+            <ThemeToggle />
+          </div>
+        </div>
+      )}
     </header>
   );
 }

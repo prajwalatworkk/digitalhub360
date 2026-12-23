@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   darkMode: "class",
@@ -7,6 +8,10 @@ const config: Config = {
     extend: {
       colors: {
         background: "var(--bg)",
+        soft: "var(--bg-soft)",
+        cta: { DEFAULT: "var(--cta)", hover: "var(--cta-hover)", ink: "var(--cta-ink)" },
+        whatsapp: "var(--whatsapp)",
+        key: "#ffd23f",
         surface: "var(--bg-elevated)",
         foreground: "var(--text)",
         muted: "var(--text-muted)",
@@ -20,34 +25,21 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-unbounded)", "system-ui", "sans-serif"],
-        body: ["var(--font-space)", "system-ui", "sans-serif"]
+        body: ["var(--font-poppins)", "system-ui", "sans-serif"]
       },
       boxShadow: {
-        glow: "0 30px 80px var(--shadow-glow)",
-        pulse: "0 0 40px var(--shadow-pulse)"
-      },
-      keyframes: {
-        orbit: {
-          "0%": { transform: "translate(-50%, -50%) rotate(0deg) translateX(220px)" },
-          "100%": { transform: "translate(-50%, -50%) rotate(360deg) translateX(220px)" }
-        },
-        spinSlow: {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" }
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" }
-        }
-      },
-      animation: {
-        orbit: "orbit 12s linear infinite",
-        spinSlow: "spinSlow 36s linear infinite",
-        float: "float 6s ease-in-out infinite"
+        glow: "0 8px 24px -10px var(--shadow-pulse)",
+        pulse: "0 12px 32px -12px var(--shadow-pulse)"
       }
     }
   },
-  plugins: []
+  plugins: [
+    // Very narrow phones, and phones whose visible area is short (iPhone SE with toolbars).
+    plugin(({ addVariant }) => {
+      addVariant("tiny", "@media (max-width: 359px)");
+      addVariant("short", "@media (max-height: 600px) and (max-width: 639px)");
+    })
+  ]
 };
 
 export default config;

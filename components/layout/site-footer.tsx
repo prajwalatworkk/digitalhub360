@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { LeadButton } from "@/components/ui/cta";
 import { branches, formatAddress, primaryBranch } from "@/content/branches";
 
 // Brand icons inlined from Feather Icons (MIT) — this lucide-react version
@@ -74,8 +75,8 @@ const quickLinks = [
 const serviceLinks = [
   "SEO Services",
   "Google & Meta Ads",
-  "Social Media Marketing",
-  "Website Development",
+  "Social Media",
+  "Websites",
   "AI Video Creation",
   "WhatsApp Marketing"
 ];
@@ -88,23 +89,15 @@ const legalLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface/40 px-5 pb-8 pt-10 sm:px-6 sm:pt-14">
+    <footer data-hides-cta className="panel-ink on-colour px-5 pb-8 pt-12 sm:px-6 sm:pt-16">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.3fr_1fr_1fr_1.2fr] md:gap-10">
         {/* Brand */}
         <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="flex items-center gap-3">
-            <Image
-              src="/logo-transparent.png"
-              alt="DigitalHub360 logo"
-              width={44}
-              height={44}
-              className="rounded-xl p-0.5 dark:bg-white"
-            />
-            <span className="font-display text-lg font-semibold text-foreground">DigitalHub360</span>
+          <Link href="/" aria-label="DigitalHub360 home" className="inline-block rounded-lg bg-white px-3 py-2">
+            <Image src="/logo-wide.png" alt="DigitalHub360" width={339} height={108} unoptimized className="h-10 w-auto" />
           </Link>
-          <p className="mt-4 max-w-xs text-sm text-muted">
-            Bangalore&apos;s 360° growth studio — SEO, ads, websites, AI video, and automation engineered
-            to turn clicks into customers.
+          <p className="mt-4 max-w-xs text-[15px] text-white/80">
+            Digital marketing agency in Bangalore. Ads, websites, SEO, AI videos and creatives from one team.
           </p>
           <div className="mt-5 flex gap-3">
             {socials.map(({ label, href, Icon }) => (
@@ -115,7 +108,7 @@ export function SiteFooter() {
                 rel="noreferrer"
                 aria-label={label}
                 title={label}
-                className="group flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition duration-300 hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-br hover:from-accent-primary hover:to-accent-secondary hover:text-white hover:shadow-glow"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white hover:text-[#0a1130]"
               >
                 <Icon size={17} strokeWidth={1.8} />
               </a>
@@ -125,11 +118,11 @@ export function SiteFooter() {
 
         {/* Quick links */}
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">Explore</p>
-          <ul className="mt-3 text-sm sm:mt-4">
+          <p className="text-base font-semibold text-white">Explore</p>
+          <ul className="mt-3 text-[15px] sm:mt-4">
             {quickLinks.map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="flex min-h-[40px] items-center text-foreground/80 transition hover:text-accent-primary">
+                <Link href={link.href} className="flex min-h-[44px] items-center text-white/80 transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </li>
@@ -139,11 +132,11 @@ export function SiteFooter() {
 
         {/* Services */}
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">Services</p>
-          <ul className="mt-3 text-sm sm:mt-4">
+          <p className="text-base font-semibold text-white">Services</p>
+          <ul className="mt-3 text-[15px] sm:mt-4">
             {serviceLinks.map((service) => (
               <li key={service}>
-                <Link href="/services" className="flex min-h-[40px] items-center text-foreground/80 transition hover:text-accent-primary">
+                <Link href="/services" className="flex min-h-[44px] items-center text-white/80 transition-colors hover:text-white">
                   {service}
                 </Link>
               </li>
@@ -153,66 +146,61 @@ export function SiteFooter() {
 
         {/* Contact */}
         <div className="col-span-2 md:col-span-1">
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">Get In Touch</p>
-          <ul className="mt-2 space-y-2 text-sm sm:mt-4 sm:space-y-3.5">
+          <p className="text-base font-semibold text-white">Get in touch</p>
+          <ul className="mt-2 space-y-2 text-[15px] sm:mt-4 sm:space-y-3.5">
             <li>
               <a
                 href="mailto:info@digitalhub360.in"
-                className="flex min-h-[40px] items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
+                className="flex min-h-[44px] items-center gap-3 text-white/80 transition-colors hover:text-white"
               >
-                <Mail size={16} className="shrink-0 text-accent-primary" /> info@digitalhub360.in
+                <Mail size={16} className="shrink-0 text-key" /> info@digitalhub360.in
               </a>
             </li>
             <li>
               <a
                 href="tel:+917892218476"
-                className="flex min-h-[40px] items-center gap-3 text-foreground/80 transition hover:text-accent-primary"
+                className="flex min-h-[44px] items-center gap-3 text-white/80 transition-colors hover:text-white"
               >
-                <Phone size={16} className="shrink-0 text-accent-primary" /> +91 78922 18476
+                <Phone size={16} className="shrink-0 text-key" /> +91 78922 18476
               </a>
             </li>
             {branches.map((branch) => (
-              <li key={branch.slug} className="flex gap-3 text-foreground/80">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-accent-primary" />
+              <li key={branch.slug} className="flex gap-3 text-white/80">
+                <MapPin size={16} className="mt-0.5 shrink-0 text-key" />
                 <span>
-                  <span className="text-foreground">{branch.name}</span>
+                  <span className="font-medium text-white">{branch.name}</span>
                   <br />
-                  <span className="text-xs leading-relaxed text-muted">
+                  <span className="text-sm leading-relaxed text-white/70">
                     {formatAddress(branch)}
                   </span>
                 </span>
               </li>
             ))}
           </ul>
-          <Link
-            href="/branches"
-            className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary px-5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-glow transition hover:scale-105"
-          >
-            Book Free Strategy Call
-          </Link>
+          <LeadButton className="mt-5 w-full sm:w-auto" />
         </div>
       </div>
 
-      <div className="mx-auto mt-10 max-w-6xl border-t border-border pt-5 sm:mt-12 sm:pt-6">
+      <div className="mx-auto mt-10 max-w-6xl border-t border-white/20 pt-5 sm:mt-12 sm:pt-6">
         <nav
           aria-label="Legal"
-          className="flex flex-wrap items-center justify-center gap-x-5 text-xs md:justify-start"
+          className="flex flex-wrap items-center justify-center gap-x-5 text-sm md:justify-start"
         >
           {legalLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="flex min-h-[40px] items-center text-muted transition hover:text-accent-primary"
+              className="flex min-h-[44px] items-center text-white/75 transition-colors hover:text-white"
             >
               {link.label}
             </Link>
           ))}
         </nav>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-white/70">
           <p>© {new Date().getFullYear()} DigitalHub360. All rights reserved.</p>
           <p>
             Best Digital Marketing Agency in Bangalore ·{" "}
-            <span className="text-accent-primary">Made with ❤️ in HSR Layout</span>
+            Made in HSR Layout
           </p>
         </div>
       </div>
