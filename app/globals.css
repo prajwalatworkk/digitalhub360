@@ -93,17 +93,96 @@ p {
 /* --- Colour panels (still gradients, white text always passes AA) --- */
 
 .panel-blue {
-  background: linear-gradient(165deg, #2247ee 0%, #1226a8 100%);
+  background: linear-gradient(165deg, #1c3cae 0%, #0a1a5e 100%);
   color: #fff;
 }
-/* The hero's glow sits behind the cards at the bottom, never behind words. */
+/* Deep sapphire. The one light source sits behind the cards, never behind words. */
 .panel-hero {
-  background: radial-gradient(90% 50% at 50% 100%, #2f5cf5 0%, transparent 70%), linear-gradient(165deg, #2247ee 0%, #1226a8 100%);
+  background: radial-gradient(75% 38% at 50% 80%, #1f49c4 0%, transparent 100%),
+    linear-gradient(180deg, #081650 0%, #050d33 100%);
   color: #fff;
+  overflow-x: clip;
 }
 @media (min-width: 1024px) {
   .panel-hero {
-    background: radial-gradient(45% 80% at 76% 60%, #2f5cf5 0%, transparent 75%), linear-gradient(165deg, #2247ee 0%, #1226a8 100%);
+    background: radial-gradient(38% 62% at 75% 48%, #1f49c4 0%, transparent 100%),
+      linear-gradient(120deg, #081650 0%, #050d33 100%);
+  }
+}
+
+/* --- Hero deck: real 3D cards. Only the cards turn; the text stays still. --- */
+
+.deck-stage {
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+.deck-sway,
+.deck-tilt,
+.deck-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.deck-sway {
+  animation: deck-sway 9s ease-in-out infinite;
+}
+.deck-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-card {
+  inset: 2% auto 6% 50%;
+  aspect-ratio: 4 / 5;
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease-out;
+}
+.deck-face,
+.deck-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+}
+.deck-face {
+  overflow: hidden;
+  background: #fff;
+  backface-visibility: hidden;
+}
+/* Light that slides over the front card as it turns. */
+.deck-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 62%
+  );
+  transform: translateX(var(--shine, -70%));
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deck-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -1%;
+  height: 9%;
+  width: min(92%, 30rem);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(1, 4, 24, 0.75), transparent);
+}
+@keyframes deck-sway {
+  0%,
+  100% {
+    transform: rotateX(2deg) rotateY(-9deg);
+  }
+  50% {
+    transform: rotateX(-2deg) rotateY(9deg) translateY(-1.5%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-sway {
+    animation: none;
   }
 }
 .panel-red {

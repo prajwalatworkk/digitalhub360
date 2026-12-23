@@ -6,7 +6,7 @@ import { branches } from "@/content/branches";
 export const metadata: Metadata = {
   title: "Branches",
   description:
-    "Visit DigitalHub360 in Bengaluru — offices in BTM 1st Stage, Nagarbhavi, and HSR Layout. Call, email, or book a free strategy session at the location nearest you.",
+    "Visit DigitalHub360 in Bengaluru — offices in BTM 1st Stage, Nagarbhavi, and HSR Layout. Call, email, or book a strategy session at the location nearest you.",
   alternates: { canonical: "/branches" }
 };
 

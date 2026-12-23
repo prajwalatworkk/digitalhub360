@@ -17,7 +17,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1fr] lg:gap-x-12">
         <div className="lg:col-start-1 lg:row-start-1">
           <SectionHeading title="Let’s get you more customers" className="!mb-5">
-            Talk to a digital marketing team in Bangalore. The first plan is free.
+            Talk to a digital marketing team in Bangalore about what you want to grow.
           </SectionHeading>
         </div>
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">

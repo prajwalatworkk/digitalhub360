@@ -136,7 +136,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
 
   return (
     <div className="rounded-2xl bg-surface p-5 text-foreground sm:p-7">
-      <h3 className="pr-12 font-display text-xl font-bold leading-snug sm:text-2xl">Get your free plan</h3>
+      <h3 className="pr-12 font-display text-xl font-bold leading-snug sm:text-2xl">Get your growth plan</h3>
       <p className="mt-1.5 pr-8 text-muted">Fill this in and we will call you within one working day.</p>
       {branchName && (
         <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[15px]">
@@ -254,7 +254,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
             That did not go through. Please call +91 78922 18476 or email info@digitalhub360.in
           </p>
         )}
-        <p className="text-center text-sm text-muted">Free, with no obligation. We never spam.</p>
+        <p className="text-center text-sm text-muted">No spam. We only contact you about your enquiry.</p>
       </form>
     </div>
   );

@@ -33,11 +33,11 @@ export function Hero() {
             Ads, websites, SEO, videos and creatives, all from one team.
           </p>
           <div className="mt-4 flex gap-2 lg:mt-8 lg:gap-3">
-            <LeadButton className="flex-1 tiny:!px-2 tiny:!text-[15px] sm:flex-none sm:px-8" />
+            <LeadButton className="min-w-0 flex-1 !px-2 tiny:!text-[15px] sm:flex-none sm:!px-8" />
             <WhatsAppLink className="!px-4 tiny:!px-3 tiny:!text-[15px] tiny:[&>svg]:hidden sm:!px-6" />
           </div>
         </div>
-        <WorkDeck className="mt-5 min-h-[150px] flex-1 short:mt-3 short:min-h-[120px] sm:min-h-[340px] lg:mt-0 lg:h-[360px] lg:flex-none xl:h-[450px]" />
+        <WorkDeck className="mt-5 min-h-[150px] flex-1 short:mt-3 short:min-h-[120px] sm:min-h-[340px] lg:mt-0 lg:h-[360px] lg:flex-none xl:h-[415px]" />
       </div>
     </section>
   );

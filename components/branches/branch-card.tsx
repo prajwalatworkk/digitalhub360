@@ -63,7 +63,7 @@ export function BranchCard({ branch }: { branch: Branch }) {
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
         <button type="button" onClick={() => open(undefined, branch.name)} className="btn btn-cta w-full">
-          <MessageSquare size={16} /> Get my free plan
+          <MessageSquare size={16} /> Get my growth plan
         </button>
         {branch.mapsUrl && (
           <a href={branch.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-outline w-full">

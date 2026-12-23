@@ -19,7 +19,7 @@ export const sheetpilot: Product = {
   audience:
     "Bangalore SMEs across retail & garments, FMCG distribution, manufacturing, restaurants & hospitality, real estate, healthcare, e-commerce, and logistics.",
   pricing: [
-    { plan: "One-time setup", price: "₹9,999 – ₹49,999", note: "No recurring cost — runs on Google's free infrastructure" }
+    { plan: "One-time setup", price: "₹9,999 – ₹49,999", note: "No recurring cost — runs on Google's infrastructure" }
   ],
   status: "live"
 };

@@ -5,6 +5,16 @@ export const runtime = "nodejs";
 
 const mailEnv = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "MAIL_TO"];
 
+/**
+ * Google Sheets runs any cell text starting with = + - @ as a formula, so
+ * "+91 98..." became #ERROR! and a visitor could plant a formula in the sheet.
+ * A leading apostrophe makes Sheets keep it as plain text (it is not shown).
+ */
+function asSheetText(value: unknown): string {
+  const text = value === undefined || value === null ? "" : String(value);
+  return /^\s*[=+\-@]/.test(text) ? `'${text}` : text;
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -23,12 +33,12 @@ export async function POST(request: Request) {
     }
 
     const payload = {
-      name,
-      phone: phone ?? "",
-      email,
-      goal,
-      budget,
-      message,
+      name: asSheetText(name),
+      phone: asSheetText(phone),
+      email: asSheetText(email),
+      goal: asSheetText(goal),
+      budget: asSheetText(budget),
+      message: asSheetText(message),
       submittedAt: new Date().toISOString()
     };
 

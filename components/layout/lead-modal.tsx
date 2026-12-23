@@ -33,7 +33,7 @@ export function LeadModalProvider({ children }: { children: ReactNode }) {
   return (
     <LeadModalContext.Provider value={value}>
       {children}
-      <Modal open={isOpen} onClose={close} label="Get my free plan">
+      <Modal open={isOpen} onClose={close} label="Get my growth plan">
         <HeroLeadForm defaultService={service} branchName={branch} />
       </Modal>
     </LeadModalContext.Provider>

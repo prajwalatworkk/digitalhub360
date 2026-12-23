@@ -3,12 +3,12 @@
 import type { ReactNode } from "react";
 import { useLeadModal } from "@/components/layout/lead-modal";
 
-export const CTA_LABEL = "Get my free plan";
+export const CTA_LABEL = "Get my growth plan";
 export const PHONE_HREF = "tel:+917892218476";
 export const PHONE_TEXT = "+91 78922 18476";
 export const WHATSAPP_HREF =
   "https://wa.me/917892218476?text=" +
-  encodeURIComponent("Hi DigitalHub360, I want a free marketing plan for my business.");
+  encodeURIComponent("Hi DigitalHub360, I want a growth plan for my business.");
 
 /** The one main action on the site. Always yellow, always these words. */
 export function LeadButton({
