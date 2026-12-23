@@ -10,9 +10,9 @@ export default function RoiLabPage() {
     <main>
       <div className="mx-auto max-w-3xl px-5 pt-10 text-center sm:px-6 sm:pt-16">
         <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
-          ROI Lab
+          Ad budget calculator
         </h1>
-        <p className="mt-4 text-lg text-muted">See what your ad budget could bring back, before you spend a rupee.</p>
+        <p className="mt-4 text-lg text-muted">Move the slider to see how many enquiries and sales your ad budget could bring.</p>
       </div>
       <RoiLab roiLab={roiLab} />
     </main>

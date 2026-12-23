@@ -66,9 +66,9 @@ const socials = [
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "ROI Lab", href: "/roi-lab" },
-  { label: "SaaS Products", href: "/products" },
-  { label: "Knowledge Hub", href: "/knowledge-hub" },
+  { label: "Budget Calculator", href: "/roi-lab" },
+  { label: "Our Software", href: "/products" },
+  { label: "Blog", href: "/knowledge-hub" },
   { label: "Branches", href: "/branches" }
 ];
 
@@ -199,8 +199,7 @@ export function SiteFooter() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-white/70">
           <p>© {new Date().getFullYear()} DigitalHub360. All rights reserved.</p>
           <p>
-            Best Digital Marketing Agency in Bangalore ·{" "}
-            Made in HSR Layout
+            Digital marketing agency in Bangalore, made in HSR Layout
           </p>
         </div>
       </div>

@@ -8,7 +8,7 @@ import { SectionHeading } from "./section-heading";
 const steps = [
   { title: "You tell us your goal", copy: "Fill the form or send a WhatsApp message." },
   { title: "We call you", copy: "Within one working day, to understand your business." },
-  { title: "You get a plan", copy: "Which channels to use and where to spend. Then you decide." }
+  { title: "You get a plan", copy: "What to do first and where to spend your money. Then you decide." }
 ];
 
 export function ContactSection() {
@@ -17,7 +17,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1fr] lg:gap-x-12">
         <div className="lg:col-start-1 lg:row-start-1">
           <SectionHeading title="Let’s get you more customers" className="!mb-5">
-            Talk to a digital marketing team in Bangalore about what you want to grow.
+            Tell us what you want to grow. Our Bangalore team will take it from there.
           </SectionHeading>
         </div>
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">

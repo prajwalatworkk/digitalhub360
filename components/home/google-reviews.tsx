@@ -8,10 +8,11 @@ export function GoogleReviews() {
   return (
     <section id="reviews" className="scroll-mt-16 bg-soft px-5 py-11 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Don’t take our word for it">
-          Rated {googleRating.score} on Google across {googleRating.count} reviews. Here is what clients wrote.
+        <SectionHeading title="What our clients say">
+          Rated {googleRating.score} on Google from {googleRating.count} reviews. These are their own words.
         </SectionHeading>
 
+        <div className="rise">
         <SnapRow
           label="Google reviews"
           className="lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible"
@@ -34,6 +35,7 @@ export function GoogleReviews() {
             </figure>
           ))}
         </SnapRow>
+        </div>
 
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
           <LeadButton className="hidden px-8 lg:inline-flex" />

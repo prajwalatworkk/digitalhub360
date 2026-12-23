@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import { CMSBlogIndex } from "@/components/CMSBlog";
 
 export const metadata = {
-  title: "Knowledge Hub",
-  description: "Practical marketing, SEO, and growth playbooks from the DigitalHub360 team."
+  title: "Blog",
+  description: "Simple advice on ads, SEO and websites from the DigitalHub360 team."
 };
 
 export default async function KnowledgeHubPage() {

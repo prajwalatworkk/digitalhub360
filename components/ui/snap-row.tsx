@@ -25,6 +25,7 @@ export function SnapRow({
   const ref = useRef<HTMLUListElement>(null);
   const items = Children.toArray(children);
   const [range, setRange] = useState<[number, number]>([1, 1]);
+  const frame = useRef(0);
 
   const measure = () => {
     const row = ref.current;
@@ -35,13 +36,26 @@ export function SnapRow({
     if (step <= 0) return;
     const perView = Math.max(1, Math.round(row.clientWidth / step));
     const start = Math.round(row.scrollLeft / step);
-    setRange([start + 1, Math.min(items.length, start + perView)]);
+    const end = Math.min(items.length, start + perView);
+    setRange((prev) => (prev[0] === start + 1 && prev[1] === end ? prev : [start + 1, end]));
+  };
+
+  // Scrolling fires many times per frame; measure once per frame at most.
+  const onScroll = () => {
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      measure();
+    });
   };
 
   useEffect(() => {
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      cancelAnimationFrame(frame.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,7 +73,7 @@ export function SnapRow({
     <div role="region" aria-label={label}>
       <ul
         ref={ref}
-        onScroll={measure}
+        onScroll={onScroll}
         className={`snap-row flex snap-x snap-mandatory gap-3 overflow-x-auto ${className}`}
       >
         {items.map((item, index) => (

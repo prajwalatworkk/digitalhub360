@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           href="/knowledge-hub"
           className="inline-flex min-h-[44px] items-center text-muted transition-colors hover:text-foreground"
         >
-          ← Back to Knowledge Hub
+          ← Back to the blog
         </Link>
 
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">

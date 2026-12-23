@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ProductGrid } from "@/components/products/product-grid";
 
 export const metadata: Metadata = {
-  title: "Our Products",
-  description: "In-house SaaS products built by DigitalHub360 — SheetPilot, EmbedCMS, Weflux, and ShipTrack."
+  title: "Our Software",
+  description: "Software built by DigitalHub360 for small businesses: Weflux, SheetPilot, EmbedCMS and ShipTrack."
 };
 
 export default function ProductsPage() {
@@ -12,9 +12,9 @@ export default function ProductsPage() {
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
-            Our Products
+            Our software
           </h1>
-          <p className="mt-4 text-muted">We also build and run our own software for small businesses.</p>
+          <p className="mt-4 text-muted">Tools we built ourselves to save small businesses time.</p>
         </div>
         <ProductGrid />
       </div>

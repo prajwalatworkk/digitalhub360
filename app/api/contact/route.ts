@@ -48,7 +48,9 @@ export async function POST(request: Request) {
       body: JSON.stringify(payload)
     });
 
-    if (sheetResponse.status >= 400) {
+    // Apps Script answers 200 even when it could not write the row; it says so in the body.
+    const saved = await sheetResponse.json().catch(() => null);
+    if (!sheetResponse.ok || saved?.ok === false) {
       return NextResponse.json({ error: "Sheet request failed" }, { status: 502 });
     }
 

@@ -46,7 +46,7 @@ export default function BranchesPage() {
       <section className="px-5 pt-10 sm:px-6 sm:pt-16">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
-            Our Branches
+            Our branches
           </h1>
           <p className="mt-4 text-muted">
             {COUNT_WORDS[branches.length] ?? `${branches.length} offices`} across Bengaluru. Walk in, call, or send an

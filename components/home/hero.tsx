@@ -21,23 +21,18 @@ export function Hero() {
               {googleRating.score} on Google, {googleRating.count} reviews
             </span>
           </a>
-          <h1>
-            <span className="mt-1 block text-base font-medium text-white/90 lg:mt-4 lg:text-xl">
-              Digital marketing agency in Bangalore
-            </span>
-            <span className="mt-1.5 block font-display text-[clamp(1.7rem,8.7vw,2.5rem)] font-extrabold leading-[1.12] tracking-[-0.02em] sm:text-5xl lg:mt-4 xl:text-[3.5rem]">
-              Marketing that <span className="text-key">brings you customers.</span>
-            </span>
+          <h1 className="mt-1.5 font-display text-[clamp(1.35rem,7.1vw,2.5rem)] font-extrabold leading-[1.16] tracking-[-0.025em] lg:mt-4 lg:text-[2.6rem] xl:text-[2.9rem]">
+            One of Bangalore&rsquo;s <span className="text-key">most promising</span> digital marketing agencies
           </h1>
           <p className="mt-3 max-w-md text-base leading-normal text-white/90 lg:mt-5 lg:text-lg">
-            Ads, websites, SEO, videos and creatives, all from one team.
+            We bring you customers with ads, websites, SEO, videos and design.
           </p>
           <div className="mt-4 flex gap-2 lg:mt-8 lg:gap-3">
             <LeadButton className="min-w-0 flex-1 !px-2 tiny:!text-[15px] sm:flex-none sm:!px-8" />
             <WhatsAppLink className="!px-4 tiny:!px-3 tiny:!text-[15px] tiny:[&>svg]:hidden sm:!px-6" />
           </div>
         </div>
-        <WorkDeck className="mt-5 min-h-[150px] flex-1 short:mt-3 short:min-h-[120px] sm:min-h-[340px] lg:mt-0 lg:h-[360px] lg:flex-none xl:h-[415px]" />
+        <WorkDeck className="mt-5 min-h-[150px] flex-1 short:mt-3 short:min-h-[120px] sm:mt-9 sm:max-h-[430px] sm:min-h-[340px] lg:mt-0 lg:max-h-none lg:h-[360px] lg:flex-none xl:h-[415px]" />
       </div>
     </section>
   );

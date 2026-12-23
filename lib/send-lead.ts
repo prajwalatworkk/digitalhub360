@@ -5,7 +5,7 @@ export async function sendLead(payload: Record<string, unknown>) {
     body: JSON.stringify(payload)
   });
 
-  if (response.status >= 500) {
+  if (!response.ok) {
     throw new Error("Request failed");
   }
 

@@ -11,9 +11,9 @@ import { ThemeToggle } from "./theme-toggle";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "ROI Lab", href: "/roi-lab" },
-  { label: "SaaS Products", href: "/products" },
-  { label: "Knowledge Hub", href: "/knowledge-hub" },
+  { label: "Budget Calculator", href: "/roi-lab" },
+  { label: "Our Software", href: "/products" },
+  { label: "Blog", href: "/knowledge-hub" },
   { label: "Branches", href: "/branches" }
 ];
 
@@ -103,7 +103,7 @@ export function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pb-8 pt-2 lg:hidden"
+          className="menu-in h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background px-5 pb-8 pt-2 lg:hidden"
         >
           <nav aria-label="Main">
             {navLinks.map((link) => (

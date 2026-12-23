@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LeadButton } from "@/components/ui/cta";
 import { Modal } from "@/components/ui/modal";
 import { SectionHeading } from "./section-heading";
+import { useDrift } from "./use-drift";
 
 export type Creative = { src: string; width: number; height: number };
 
@@ -13,6 +14,7 @@ export type Creative = { src: string; width: number; height: number };
 export function CreativesShowcase({ images }: { images: Creative[] }) {
   const [active, setActive] = useState<Creative | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
   // Fetch the whole strip a couple of screens early, so no tile slides in blank.
@@ -26,6 +28,8 @@ export function CreativesShowcase({ images }: { images: Creative[] }) {
     return () => observer.disconnect();
   }, []);
 
+  useDrift(stripRef, trackRef, active !== null);
+
   if (images.length === 0) return null;
 
   return (
@@ -33,12 +37,12 @@ export function CreativesShowcase({ images }: { images: Creative[] }) {
       <div className="px-5 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <SectionHeading title="Creatives designed for our clients">
-            Posters and social ads from our design team. Tap any one to see it in full.
+            Posters and social media ads made by our design team. Swipe to see more, tap to open.
           </SectionHeading>
         </div>
       </div>
-      <div ref={stripRef} className="slide-strip" style={{ ["--slide-duration" as string]: `${images.length * 6}s` }}>
-        <div className="slide-track">
+      <div ref={stripRef} className="slide-strip">
+        <div ref={trackRef} className="slide-track">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3 sm:gap-4 sm:pr-4">
               {images.map((image, index) => (
@@ -48,13 +52,14 @@ export function CreativesShowcase({ images }: { images: Creative[] }) {
                     tabIndex={copy === 1 ? -1 : 0}
                     aria-label={`Open client creative ${index + 1} of ${images.length}`}
                     onClick={() => setActive(image)}
-                    className="block overflow-hidden rounded-xl border border-border bg-soft"
+                    className="block cursor-pointer overflow-hidden rounded-xl border border-border bg-soft"
                   >
                     <Image
                       src={image.src}
                       alt=""
                       width={image.width}
                       height={image.height}
+                      draggable={false}
                       sizes="310px"
                       loading={near ? "eager" : "lazy"}
                       className="h-[290px] w-auto max-w-none sm:h-[380px]"

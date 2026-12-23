@@ -13,9 +13,9 @@ export const serviceGroups = [
     short: "More leads",
     panel: "panel-red",
     services: [
-      { title: "Google & Meta Ads", copy: "Search, shopping and social ads aimed at people ready to buy." },
-      { title: "WhatsApp Marketing", copy: "Broadcasts, auto-replies and follow-ups on our own platform, Weflux." },
-      { title: "Marketing Automation & CRM", copy: "Every enquiry gets a follow-up, so none slips through." }
+      { title: "Google & Meta Ads", copy: "Your ads on Google, Instagram and Facebook, shown to people likely to buy." },
+      { title: "WhatsApp Marketing", copy: "Offers, automatic replies and follow-ups, sent from our own software, Weflux." },
+      { title: "Marketing Automation & CRM", copy: "Every enquiry gets saved and followed up, so none is forgotten." }
     ]
   },
   {
@@ -25,7 +25,7 @@ export const serviceGroups = [
     services: [
       { title: "SEO Services", copy: "Show up on Google when people nearby search for what you sell." },
       { title: "Social Media Marketing", copy: "Instagram, Facebook and LinkedIn planned, made and managed." },
-      { title: "E-commerce Marketing", copy: "Product feeds, marketplace ads and a store that converts." }
+      { title: "E-commerce Marketing", copy: "Bring more buyers to your online store and get more orders." }
     ]
   },
   {
@@ -34,7 +34,7 @@ export const serviceGroups = [
     panel: "panel-orange",
     services: [
       { title: "Website Design & Development", copy: "Fast websites and landing pages, built for phones first." },
-      { title: "App Development", copy: "iOS, Android and web apps." },
+      { title: "App Development", copy: "Apps for Android, iPhone and the web." },
       { title: "Analytics & Reporting", copy: "See what your marketing money brought back, in plain numbers." }
     ]
   },
@@ -44,7 +44,7 @@ export const serviceGroups = [
     panel: "panel-purple",
     services: [
       { title: "AI Video Creation", copy: "Video ads and reels made in-house, without a shoot." },
-      { title: "Branding & Creative Design", copy: "Logos, brand identity and ad creatives people remember." },
+      { title: "Branding & Creative Design", copy: "Logos, posters and a brand look people remember." },
       { title: "Digital Marketing Strategy", copy: "Where to spend, what to say and what to do first." }
     ]
   }

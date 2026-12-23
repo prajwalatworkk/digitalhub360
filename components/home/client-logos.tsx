@@ -6,7 +6,7 @@ export function ClientLogos() {
   return (
     <section className="px-5 py-11 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title="Businesses that trusted us">
+        <SectionHeading title="Businesses we have worked with">
           Real estate, jewellery, healthcare, insurance, education and pet care.
         </SectionHeading>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-3">
@@ -21,7 +21,6 @@ export function ClientLogos() {
                   alt={client.name}
                   width={200}
                   height={96}
-                  unoptimized
                   className="max-h-full w-auto max-w-full object-contain"
                 />
               ) : (

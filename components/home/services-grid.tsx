@@ -15,10 +15,10 @@ export function ServicesGrid({ showAll = false }: { showAll?: boolean }) {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="services" className="scroll-mt-16 bg-soft px-5 py-11 sm:px-6 sm:py-20">
+    <section id="services" className={`scroll-mt-16 px-5 py-11 sm:px-6 sm:py-20 ${showAll ? "bg-soft" : ""}`}>
       <div className="mx-auto max-w-6xl">
-        <SectionHeading title={showAll ? "Pick what you need" : "What do you want to fix first?"}>
-          Tap a service and tell us about your business. We will come back with a plan.
+        <SectionHeading title={showAll ? "Pick what you need" : "What do you need help with?"}>
+          Tap a service to ask us about it. We will call you within one working day.
         </SectionHeading>
 
         {!showAll && (
@@ -41,12 +41,16 @@ export function ServicesGrid({ showAll = false }: { showAll?: boolean }) {
           </div>
         )}
 
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+        <div className="rise grid gap-3 lg:grid-cols-2 lg:gap-4">
           {serviceGroups.map((group, index) => (
             <div
               key={group.title}
               className={`on-colour rounded-2xl p-5 sm:p-7 ${group.panel} ${
-                !showAll && active !== index ? "hidden lg:block" : ""
+                showAll
+                  ? ""
+                  : `col-start-1 row-start-1 transition-[opacity,visibility,transform] duration-300 ease-out lg:visible lg:col-auto lg:row-auto lg:translate-y-0 lg:opacity-100 ${
+                      active === index ? "" : "invisible translate-y-2 opacity-0"
+                    }`
               }`}
             >
               <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">{group.title}</h3>

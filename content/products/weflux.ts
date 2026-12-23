@@ -3,12 +3,12 @@ import type { Product } from "./types";
 export const weflux: Product = {
   slug: "weflux",
   name: "Weflux",
-  tagline: "Industry-grade WhatsApp Business SaaS platform",
+  tagline: "Run your business WhatsApp from one place",
   domain: "weflux.in",
   logo: "/logos/products/weflux.png",
   badge: "High Demand Product",
   description:
-    "Weflux turns WhatsApp into a full business channel — campaigns, automated conversations, and customer engagement managed from one industry-grade platform.",
+    "Weflux helps you send offers, reply automatically and talk to your customers on WhatsApp, all from one dashboard.",
   features: [],
   status: "live"
 };

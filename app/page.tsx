@@ -3,6 +3,7 @@ import path from "path";
 import { ClientLogos } from "@/components/home/client-logos";
 import { ContactSection } from "@/components/home/contact-section";
 import { CreativesShowcase, type Creative } from "@/components/home/creatives-showcase";
+import { Faq } from "@/components/home/faq";
 import { GoogleReviews } from "@/components/home/google-reviews";
 import { Hero } from "@/components/home/hero";
 import { ServicesGrid } from "@/components/home/services-grid";
@@ -44,9 +45,10 @@ export default function Home() {
       <Hero />
       <ClientLogos />
       <GoogleReviews />
+      <ServicesGrid />
       <VideoAdShowcase />
       <CreativesShowcase images={getCreatives()} />
-      <ServicesGrid />
+      <Faq />
       <ContactSection />
     </main>
   );

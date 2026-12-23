@@ -8,7 +8,7 @@ export type Client = {
 // individually verified — see project notes.
 export const clients: Client[] = [
   { name: "Fact Insure", logoPath: "/logos/clients/fact-insure.png" },
-  { name: "Akarsh Developers", logoPath: "/logos/clients/akarsh-developers.png" },
+  { name: "Aakarsh Developers", logoPath: "/logos/clients/akarsh-developers.png" },
   { name: "Clara Dental", logoPath: "/logos/clients/clara-dental.png" },
   { name: "Sri Ganesh Jewellers", logoPath: "/logos/clients/sri-ganesh-jewellers.png" },
   { name: "De Terrain Estates", logoPath: "/logos/clients/terrain-estates.png" },

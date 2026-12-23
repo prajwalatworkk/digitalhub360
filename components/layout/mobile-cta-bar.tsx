@@ -24,7 +24,9 @@ export function MobileCtaBar() {
     });
     blockers.forEach((el) => observer.observe(el));
     const onScroll = () => {
-      past = window.scrollY > 320;
+      const next = window.scrollY > 320;
+      if (next === past) return;
+      past = next;
       update();
     };
     onScroll();
@@ -38,7 +40,7 @@ export function MobileCtaBar() {
   return (
     <div
       inert={visible ? undefined : ("" as unknown as boolean)}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 transition-transform duration-200 ease-out after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-background lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-background lg:hidden ${
         visible ? "translate-y-0" : "translate-y-[calc(100%+7rem)]"
       }`}
     >

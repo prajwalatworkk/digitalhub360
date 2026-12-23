@@ -7,17 +7,18 @@ import type { AdShowcaseItem } from "@/content/ads/showcase";
 import { Modal } from "@/components/ui/modal";
 
 /**
- * Poster first. Only clips marked `preview` (small files) play silently while
- * on screen; the rest load when tapped, so a visit does not cost 48 MB of data.
+ * Poster first, then a tiny silent preview while on screen. The full video with
+ * sound loads only when tapped, so scrolling past costs very little data.
  */
 export function LazyVideo({ item }: { item: AdShowcaseItem }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [previewing, setPreviewing] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!item.preview || !boxRef.current) return;
+    if (!item.previewUrl || !boxRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (connection?.saveData) return;
@@ -34,7 +35,7 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
     );
     observer.observe(boxRef.current);
     return () => observer.disconnect();
-  }, [item.preview]);
+  }, [item.previewUrl]);
 
   if (!item.streamUrl) return null;
 
@@ -47,9 +48,11 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
         {previewing && (
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full object-cover"
-            src={item.streamUrl}
-            poster={item.posterUrl}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+              playing ? "opacity-100" : "opacity-0"
+            }`}
+            src={item.previewUrl}
+            onPlaying={() => setPlaying(true)}
             autoPlay
             playsInline
             muted
@@ -73,7 +76,7 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
 
       <Modal open={open} onClose={() => setOpen(false)} label={`${item.brand} video ad`} className="!w-auto">
         <video
-          className="block max-h-[calc(100dvh-2rem)] w-auto max-w-full rounded-2xl bg-black"
+          className="mx-auto block aspect-[9/16] h-[min(calc(100dvh-2rem),calc((100vw-2rem)*16/9))] rounded-2xl bg-black"
           src={item.streamUrl}
           poster={item.posterUrl}
           controls

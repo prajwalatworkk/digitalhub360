@@ -20,84 +20,137 @@ const SLOTS: Record<string, { transform: string; opacity: number }> = {
 };
 
 // Stacked behind the face, these give each card a real, visible thickness.
-const EDGES = [3, 6, 9, 12];
+const EDGES = [
+  { depth: 5, colour: "#c9d3ee" },
+  { depth: 10, colour: "#8d9cc9" }
+];
 
-/** Real client ads as solid 3D cards. They turn with the mouse, or a finger dragged across them. */
+const SWIPE = 36;
+
+/** Real client ads as solid 3D cards. They follow the mouse or a finger; a swipe or tap changes the ad. */
 export function WorkDeck({ className = "" }: { className?: string }) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const stageRef = useRef<HTMLButtonElement>(null);
+  const tiltRef = useRef<HTMLSpanElement>(null);
+  const press = useRef<{ x: number; swiped: boolean } | null>(null);
   const [index, setIndex] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
   const count = deck.length;
 
-  useEffect(() => {
-    const stage = ref.current;
-    const hero = stage?.closest("section");
-    if (!stage || !hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const step = (by: 1 | -1) => {
+    setTouched(true);
+    setIndex((i) => (i + by + count) % count);
+  };
 
-    const turn = (event: PointerEvent) => {
+  // Tilt eases towards the pointer once per frame, and the loop stops when it arrives.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const tilt = tiltRef.current;
+    const hero = stage?.closest("section");
+    if (!stage || !tilt || !hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const now = { x: 0, y: 0 };
+    const goal = { x: 0, y: 0 };
+    let frame = 0;
+    let last = 0;
+
+    const draw = (time: number) => {
+      const ease = 1 - Math.exp(-Math.min(time - last, 50) / 110);
+      last = time;
+      now.x += (goal.x - now.x) * ease;
+      now.y += (goal.y - now.y) * ease;
+      tilt.style.transform = `rotateX(${now.y * -9}deg) rotateY(${now.x * 16}deg)`;
+      const settled = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) < 0.002;
+      frame = settled ? 0 : requestAnimationFrame(draw);
+    };
+    const aim = (x: number, y: number) => {
+      goal.x = Math.max(-1, Math.min(1, x));
+      goal.y = Math.max(-1, Math.min(1, y));
+      if (!frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
+    };
+    const follow = (event: PointerEvent) => {
       // A finger only turns the cards while it is on them; elsewhere it is scrolling.
       if (event.pointerType !== "mouse" && !stage.contains(event.target as Node)) return;
       const box = stage.getBoundingClientRect();
-      const clamp = (value: number) => Math.max(-1, Math.min(1, value));
-      const x = clamp((event.clientX - box.left - box.width / 2) / (box.width / 2));
-      const y = clamp((event.clientY - box.top - box.height / 2) / (box.height / 2));
-      stage.style.setProperty("--tilt-y", `${x * 16}deg`);
-      stage.style.setProperty("--tilt-x", `${y * -9}deg`);
-      stage.style.setProperty("--shine", `${x * 70}%`);
+      aim(
+        (event.clientX - box.left - box.width / 2) / (box.width / 2),
+        (event.clientY - box.top - box.height / 2) / (box.height / 2)
+      );
     };
-    const rest = () => ["--tilt-x", "--tilt-y", "--shine"].forEach((name) => stage.style.removeProperty(name));
+    const rest = () => aim(0, 0);
 
-    hero.addEventListener("pointermove", turn);
+    hero.addEventListener("pointermove", follow);
     hero.addEventListener("pointerleave", rest);
     hero.addEventListener("pointercancel", rest);
     return () => {
-      hero.removeEventListener("pointermove", turn);
+      cancelAnimationFrame(frame);
+      hero.removeEventListener("pointermove", follow);
       hero.removeEventListener("pointerleave", rest);
       hero.removeEventListener("pointercancel", rest);
     };
   }, []);
 
+  // Nothing here runs once the cards are scrolled away.
   useEffect(() => {
-    if (touched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let onScreen = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-    });
-    if (ref.current) observer.observe(ref.current);
+    if (!stageRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(stageRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (touched || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      if (onScreen && !document.hidden) setIndex((i) => (i + 1) % count);
+      if (!document.hidden) setIndex((i) => (i + 1) % count);
     }, 3400);
-    return () => {
-      window.clearInterval(timer);
-      observer.disconnect();
-    };
-  }, [touched, count]);
+    return () => window.clearInterval(timer);
+  }, [touched, onScreen, count]);
 
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
       <button
-        ref={ref}
+        ref={stageRef}
         type="button"
         aria-label={`Ad we made for ${deck[index].client}. Show the next one.`}
-        onClick={() => {
-          setTouched(true);
-          setIndex((i) => (i + 1) % count);
+        onPointerDown={(event) => {
+          press.current = { x: event.clientX, swiped: false };
         }}
-        className="deck-stage relative min-h-0 w-full flex-1 cursor-pointer"
+        onPointerMove={(event) => {
+          const start = press.current;
+          if (!start || start.swiped || Math.abs(event.clientX - start.x) < SWIPE) return;
+          start.swiped = true;
+          step(event.clientX < start.x ? 1 : -1);
+        }}
+        onPointerCancel={() => {
+          press.current = null;
+        }}
+        onClick={() => {
+          const swiped = press.current?.swiped;
+          press.current = null;
+          if (!swiped) step(1);
+        }}
+        className="deck-stage relative min-h-0 w-full flex-1 cursor-pointer select-none"
       >
         <span className="deck-floor" />
-        <span className="deck-sway">
-          <span className="deck-tilt">
+        <span className="deck-sway" style={{ animationPlayState: onScreen ? "running" : "paused" }}>
+          <span ref={tiltRef} className="deck-tilt">
             {deck.map((item, i) => {
               const offset = (i - index + count) % count;
               const slot = offset === 0 ? "front" : offset === 1 ? "right" : offset === count - 1 ? "left" : "back";
               return (
-                <span key={item.src} className="deck-card" style={SLOTS[slot]}>
-                  {EDGES.map((depth) => (
+                <span
+                  key={item.src}
+                  className="deck-card"
+                  style={{ ...SLOTS[slot], visibility: slot === "back" ? "hidden" : "visible" }}
+                >
+                  {EDGES.map(({ depth, colour }) => (
                     <span
                       key={depth}
                       className="deck-edge"
-                      style={{ transform: `translateZ(-${depth}px)`, background: depth === 12 ? "#8d9cc9" : "#c9d3ee" }}
+                      style={{ transform: `translateZ(-${depth}px)`, background: colour }}
                     />
                   ))}
                   <span className="deck-face">
@@ -105,12 +158,12 @@ export function WorkDeck({ className = "" }: { className?: string }) {
                       src={item.src}
                       alt={slot === "front" ? `Ad designed for ${item.client}` : ""}
                       fill
-                      unoptimized
+                      draggable={false}
                       priority={i < 2 || i === count - 1}
-                      sizes="(min-width: 1024px) 380px, 220px"
+                      loading={i < 2 || i === count - 1 ? undefined : "eager"}
+                      sizes="(min-width: 1024px) 340px, 240px"
                       className="object-cover"
                     />
-                    {slot === "front" && <span className="deck-shine" />}
                   </span>
                 </span>
               );

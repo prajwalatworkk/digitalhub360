@@ -54,6 +54,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
   /* The body colour also fills the area behind Safari's toolbars. */
   background-color: var(--bg);
@@ -127,15 +128,15 @@ p {
   animation: deck-sway 9s ease-in-out infinite;
 }
 .deck-tilt {
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 .deck-card {
   inset: 2% auto 6% 50%;
   aspect-ratio: 4 / 5;
   transition:
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 400ms ease-out;
+    transform 800ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 450ms ease-out,
+    visibility 450ms;
 }
 .deck-face,
 .deck-edge {
@@ -147,19 +148,6 @@ p {
   overflow: hidden;
   background: #fff;
   backface-visibility: hidden;
-}
-/* Light that slides over the front card as it turns. */
-.deck-shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 38%,
-    rgba(255, 255, 255, 0.34) 50%,
-    transparent 62%
-  );
-  transform: translateX(var(--shine, -70%));
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .deck-floor {
   position: absolute;
@@ -289,28 +277,107 @@ p {
   box-shadow: 0 12px 32px -12px var(--shadow-pulse);
 }
 
-/* --- Sliding strip of creatives (moves beside text, never behind it) --- */
+/* --- Sliding strip of creatives. use-drift.ts moves it; a finger can push it. --- */
 
 .slide-strip {
   overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .slide-track {
   display: flex;
   width: max-content;
-  animation: slide-strip var(--slide-duration, 80s) linear infinite;
+  will-change: transform;
 }
-@media (hover: hover) {
-  .slide-strip:hover .slide-track {
-    animation-play-state: paused;
+
+/* --- Motion: short, soft, and never on text that is being read --- */
+
+/* Cards settle upwards as they enter. Runs off the main thread, and where a
+   browser lacks it the cards are simply there: nothing is ever hidden. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
-.slide-strip:active .slide-track,
-.slide-strip:focus-within .slide-track {
-  animation-play-state: paused;
+@keyframes rise {
+  from {
+    transform: translateY(44px);
+  }
 }
-@keyframes slide-strip {
+
+.modal::backdrop {
+  background: rgba(10, 17, 48, 0.8);
+  animation: fade-in 220ms ease-out;
+}
+.modal-body {
+  animation: modal-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal[data-leaving]::backdrop {
+  animation: fade-out 180ms ease-in forwards;
+}
+.modal[data-leaving] .modal-body {
+  animation: modal-out 180ms ease-in forwards;
+}
+.menu-in {
+  animation: menu-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
   to {
-    transform: translateX(-50%);
+    opacity: 0;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Questions open and close smoothly where the browser can; elsewhere they snap. */
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq-icon {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 320ms allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
   }
 }
 
@@ -342,9 +409,7 @@ p {
   }
   .slide-strip {
     overflow-x: auto;
-  }
-  .slide-track {
-    animation: none !important;
+    touch-action: auto;
   }
 }
 

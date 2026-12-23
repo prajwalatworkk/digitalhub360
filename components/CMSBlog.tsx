@@ -66,9 +66,9 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
-            Playbooks &amp; Field Notes
+            Marketing tips for business owners
           </h1>
-          <p className="mt-4 text-muted max-w-lg mx-auto">Practical marketing and SEO advice for business owners.</p>
+          <p className="mt-4 text-muted max-w-lg mx-auto">Simple advice on ads, SEO and websites that you can use yourself.</p>
         </div>
 
         {normalizedPosts.length === 0 ? (
