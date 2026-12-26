@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 /* Design rules for this site
-   - Three colours only: ink (a deeper shade of the logo's blue #003087), the logo's own orange, and a warm neutral.
-     Everything else that has colour is a photo, a client's logo or a client's design.
-   - Orange means "tap here", and it holds our clients' work in the hero. Small marks and icons are ink.
+   - The logo's two colours: blue and orange. Orange is the hero room, the rating panel, the stars
+     and every "tap here" button (--cta). Everything else sits on white and a very light blue,
+     with ink-blue words. Any other colour is a client's photo or design.
    - The only things that move are pictures of our work and client logos. Text never moves. */
 
 :root {
   color-scheme: light;
 
   --bg: #ffffff;
-  --bg-soft: #f4f1eb;
+  --bg-soft: #eef2f9;
   --bg-elevated: #ffffff;
   --text: #001d52;
   --text-muted: #4d5a78;
@@ -33,9 +33,9 @@
   --cta-ink: #001d52;
   --star: #f0941e;
 
-  --home-base: #f8f6f2;
-  --panel-soft: linear-gradient(170deg, #ffedd2, #fbf3e6);
-  --tile: linear-gradient(160deg, #ffebcd, #fcf4e6);
+  --home-base: #f5f7fb;
+  --panel-soft: linear-gradient(170deg, #e3ebf9, #f3f6fc);
+  --tile: linear-gradient(160deg, #dfe8f8, #f1f5fc);
 
   /* The hero's orange room for client work. */
   --stage: radial-gradient(70% 80% at 50% 0%, #ffd98a 0%, transparent 100%), linear-gradient(180deg, #ffbe55, #f7981d);

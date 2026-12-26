@@ -41,7 +41,7 @@ const SearchBar = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-const Line = ({ w }: { w: string }) => <span className="block h-[7px] rounded-full bg-[#ece7e2]" style={{ width: w }} />;
+const Line = ({ w }: { w: string }) => <span className="block h-[7px] rounded-full bg-[#dde5f3]" style={{ width: w }} />;
 
 const FiveStars = () => (
   <span className="flex gap-px text-[#f0941e]">
@@ -69,7 +69,7 @@ const visuals: Record<string, ReactNode> = {
           {["10:00 am", "11:30 am", "4:00 pm"].map((time, i) => (
             <p
               key={time}
-              className={`flex items-center justify-between rounded-lg px-2.5 py-[7px] text-[10px] font-semibold ${i === 1 ? "bg-[#f6ebe1] text-[#001d52]" : "bg-[#f6f4f2]"}`}
+              className={`flex items-center justify-between rounded-lg px-2.5 py-[7px] text-[10px] font-semibold ${i === 1 ? "bg-[#e8eef9] text-[#001d52]" : "bg-[#f1f5fb]"}`}
             >
               {time} {i === 1 && <Check size={11} strokeWidth={3} />}
             </p>
@@ -78,7 +78,7 @@ const visuals: Record<string, ReactNode> = {
         </div>
       </PhoneFrame>
       <div className={`${card} left-[168px] top-[52px] flex w-[146px] items-center gap-2.5 p-2.5`}>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f6ebe1] text-[#001d52]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8eef9] text-[#001d52]">
           <CalendarCheck size={17} />
         </span>
         <p className="text-[11px] font-bold leading-tight">
@@ -86,7 +86,7 @@ const visuals: Record<string, ReactNode> = {
         </p>
       </div>
       <div className={`${card} left-[182px] top-[120px] flex w-[128px] items-center gap-2.5 p-2.5`}>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f6ebe1] text-[#001d52]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8eef9] text-[#001d52]">
           <Bell size={17} />
         </span>
         <p className="text-[11px] font-bold leading-tight">Reminder sent</p>
@@ -97,7 +97,7 @@ const visuals: Record<string, ReactNode> = {
     <>
       <Site name="espoir" className="left-[66px] top-[14px]" />
       <div className={`${card} left-[162px] top-[74px] flex w-[142px] items-center gap-2.5 p-2.5`}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f6ebe1] text-[#001d52]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8eef9] text-[#001d52]">
           <ShoppingBag size={18} />
         </span>
         <p className="text-[12px] font-bold leading-tight">
@@ -166,7 +166,7 @@ const visuals: Record<string, ReactNode> = {
         <span className="mt-1.5 text-[10px] font-medium opacity-80">Your font</span>
       </div>
       <div className="absolute left-[24px] right-[24px] top-[144px] flex h-[38px] overflow-hidden rounded-xl shadow-[0_10px_28px_rgba(16,32,96,0.18)]">
-        {["#001d52", "#003087", "#f7981d", "#ffd79a", "#f6ebe1"].map((c) => (
+        {["#001d52", "#003087", "#f7981d", "#a9c1ee", "#e8eef9"].map((c) => (
           <span key={c} className="flex-1" style={{ background: c }} />
         ))}
       </div>
@@ -195,7 +195,7 @@ const visuals: Record<string, ReactNode> = {
         <p className="text-[10px] font-bold text-[#4d5a78]">Sponsored</p>
         <p className="mt-0.5 text-[15px] font-bold text-[#001d52]">Your business</p>
         <p className="text-[11px] text-[#4d5a78]">Shown first, right when they need you</p>
-        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#f6ebe1] px-3 py-1 text-[11px] font-bold text-[#001d52]">
+        <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#e8eef9] px-3 py-1 text-[11px] font-bold text-[#001d52]">
           <Phone size={12} /> Call now
         </p>
       </div>
@@ -273,7 +273,7 @@ const visuals: Record<string, ReactNode> = {
         </p>
         <p className="mt-2 flex gap-1.5 text-[10px] font-bold">
           <span className="rounded-full bg-[#001d52] px-2.5 py-1 text-white">Directions</span>
-          <span className="rounded-full bg-[#f6ebe1] px-2.5 py-1 text-[#001d52]">Call</span>
+          <span className="rounded-full bg-[#e8eef9] px-2.5 py-1 text-[#001d52]">Call</span>
         </p>
       </div>
     </>
@@ -296,9 +296,9 @@ const visuals: Record<string, ReactNode> = {
     <div className={`${card} left-[26px] top-[16px] w-[288px] overflow-hidden`}>
       <p className="border-b border-[#e6eaf5] px-3.5 py-2.5 text-[12px] font-bold">Today&rsquo;s leads</p>
       {[
-        ["From Instagram ad", "New", "#f6ebe1", "#001d52"],
-        ["From your website", "Call at 4 pm", "#f6ebe1", "#001d52"],
-        ["From WhatsApp", "Customer", "#f6ebe1", "#001d52"]
+        ["From Instagram ad", "New", "#e8eef9", "#001d52"],
+        ["From your website", "Call at 4 pm", "#e8eef9", "#001d52"],
+        ["From WhatsApp", "Customer", "#e8eef9", "#001d52"]
       ].map(([from, status, bg, fg]) => (
         <p key={from} className="flex items-center gap-2.5 border-b border-[#eef1f9] px-3.5 py-[9px] text-[12px] font-medium last:border-0">
           <span className="h-6 w-6 rounded-full" style={{ background: bg }} />
