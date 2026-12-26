@@ -10,8 +10,9 @@ const config: Config = {
         background: "var(--bg)",
         soft: "var(--bg-soft)",
         cta: { DEFAULT: "var(--cta)", hover: "var(--cta-hover)", ink: "var(--cta-ink)" },
-        whatsapp: "var(--whatsapp)",
-        key: "#ffd23f",
+        key: "#ffb84d",
+        brand: "var(--brand)",
+        danger: "var(--danger)",
         surface: "var(--bg-elevated)",
         foreground: "var(--text)",
         muted: "var(--text-muted)",
@@ -24,8 +25,8 @@ const config: Config = {
         }
       },
       fontFamily: {
-        display: ["var(--font-unbounded)", "system-ui", "sans-serif"],
-        body: ["var(--font-poppins)", "system-ui", "sans-serif"]
+        display: ["var(--font-heading)", "system-ui", "sans-serif"],
+        body: ["var(--font-manrope)", "system-ui", "sans-serif"]
       },
       boxShadow: {
         glow: "0 8px 24px -10px var(--shadow-pulse)",

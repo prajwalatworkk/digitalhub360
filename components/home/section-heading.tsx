@@ -11,11 +11,11 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={`mb-6 max-w-2xl sm:mb-9 ${className}`}>
-      <h2 className="font-display text-[1.65rem] font-extrabold leading-[1.18] tracking-[-0.015em] sm:text-4xl">
+    <div className={`mb-5 max-w-2xl sm:mb-9 ${className}`}>
+      <h2 className="font-display text-[1.85rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[3.1rem]">
         {title}
       </h2>
-      {children ? <p className="mt-3 text-base opacity-85 sm:text-lg">{children}</p> : null}
+      {children ? <p className="mt-2.5 text-base opacity-80 sm:text-lg">{children}</p> : null}
     </div>
   );
 }

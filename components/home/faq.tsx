@@ -15,18 +15,18 @@ const schema = {
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-16 bg-soft px-5 py-11 sm:px-6 sm:py-20">
+    <section id="faq" className="scroll-mt-16 px-5 py-9 sm:px-6 sm:pb-24 sm:pt-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-12">
-        <SectionHeading title="Questions people ask us">Tap a question to see the answer.</SectionHeading>
-        <div className="grid gap-2.5">
+      <div className="mx-auto max-w-6xl rounded-3xl bg-surface p-5 sm:p-10 lg:grid lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:p-14">
+        <SectionHeading title="Questions you may have">Straight answers, before you call us.</SectionHeading>
+        <div className="self-start">
           {faqs.map((faq) => (
-            <details key={faq.question} className="faq rounded-xl border border-border bg-surface">
-              <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-4 px-4 py-3 text-[17px] font-semibold leading-snug sm:px-5">
+            <details key={faq.question} className="faq border-b border-border last:border-0">
+              <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-4 py-3.5 text-[17px] font-semibold leading-snug sm:text-lg">
                 <span className="min-w-0 flex-1">{faq.question}</span>
                 <Plus size={22} aria-hidden className="faq-icon shrink-0 text-accent-tertiary" />
               </summary>
-              <div className="px-4 pb-5 sm:px-5">
+              <div className="pb-5">
                 <p className="text-muted">{faq.answer}</p>
                 {faq.link && (
                   <Link

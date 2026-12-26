@@ -41,7 +41,7 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
 
   return (
     <>
-      <div ref={boxRef} className="relative aspect-[9/16] overflow-hidden rounded-xl bg-[#1a2350]">
+      <div ref={boxRef} className="relative aspect-[9/16] overflow-hidden rounded-xl bg-[#001d52]">
         {item.posterUrl && (
           <Image src={item.posterUrl} alt="" fill sizes="(min-width: 1024px) 220px, 45vw" className="object-cover" />
         )}
@@ -66,7 +66,7 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
           className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/10 to-transparent p-3 text-left"
         >
           <span className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#0a1130]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#001d52]">
               <Play size={18} fill="currentColor" className="ml-0.5" />
             </span>
             <span className="min-w-0 text-[15px] font-semibold leading-tight text-white">{item.brand}</span>

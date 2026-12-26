@@ -132,11 +132,11 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
           </details>
         </div>
 
-        <div className="panel-blue on-colour rounded-2xl p-5 sm:p-7" aria-live="polite">
+        <div className="panel-blue rounded-2xl p-5 sm:p-7" aria-live="polite">
           <p className="font-medium">Estimated sales per month</p>
-          <p className="mt-1 text-4xl font-bold tabular-nums text-key">{formatCurrency(metrics.revenue)}</p>
+          <p className="mt-1 text-4xl font-bold tabular-nums">{formatCurrency(metrics.revenue)}</p>
           {metrics.roi > 0 && metrics.roi <= 30 && (
-            <p className="mt-1 text-white/90">That is {metrics.roi}x your ad budget.</p>
+            <p className="mt-1 text-muted">That is {metrics.roi}x your ad budget.</p>
           )}
           <dl className="mt-6 space-y-4">
             {funnel.map((step) => (
@@ -145,16 +145,16 @@ export function RoiLab({ roiLab }: { roiLab: RoiLabState }) {
                   <dt>{step.label}</dt>
                   <dd className="text-lg font-semibold tabular-nums">{step.value}</dd>
                 </div>
-                <div className="mt-1.5 h-3 rounded-full bg-white/20">
+                <div className="mt-1.5 h-3 rounded-full bg-[var(--border)]">
                   <div
-                    className="h-full rounded-full bg-white transition-[width] duration-300"
+                    className="h-full rounded-full bg-cta transition-[width] duration-300"
                     style={{ width: `${Math.max(3, step.share * 100)}%` }}
                   />
                 </div>
               </div>
             ))}
           </dl>
-          <p className="mt-6 text-[15px] text-white/90">
+          <p className="mt-6 text-[15px] text-muted">
             This is an estimate, not a promise. It uses example figures for your industry until you add your own.
           </p>
         </div>

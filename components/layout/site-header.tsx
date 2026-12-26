@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronRight, Menu, Phone, X } from "lucide-react";
-import { LeadButton, PHONE_HREF, WhatsAppLink } from "@/components/ui/cta";
+import { LeadButton, PHONE_HREF, PHONE_TEXT, WhatsAppLink } from "@/components/ui/cta";
 import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
@@ -19,7 +19,17 @@ const navLinks = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  // At the top of the home page the header is part of the hero; after that it is a white bar.
+  const blended = pathname === "/" && !scrolled && !menuOpen;
+
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 12);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -40,25 +50,38 @@ export function SiteHeader() {
   }, [pathname]);
 
   const iconButton =
-    "flex h-11 w-11 items-center justify-center rounded-xl border border-border text-foreground transition active:scale-95";
+    "flex h-11 w-11 items-center justify-center rounded-xl text-foreground transition active:scale-95";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 ${
+        blended ? "border-transparent bg-transparent" : "border-border bg-background"
+      }`}
+    >
       <div className="px-5 sm:px-6">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="DigitalHub360 home"
-            className="shrink-0 rounded-lg dark:bg-white dark:px-2 dark:py-1"
+            className="shrink-0 rounded-lg"
           >
             <Image
-              src="/logo-wide.png"
+              src="/logo-site.png"
               alt="DigitalHub360"
               width={339}
               height={108}
               priority
               unoptimized
-              className="h-10 w-auto dark:h-9"
+              className="h-[42px] w-auto dark:hidden"
+            />
+            <Image
+              src="/logo-site-dark.png"
+              alt="DigitalHub360"
+              width={339}
+              height={108}
+              loading="lazy"
+              unoptimized
+              className="hidden h-[42px] w-auto dark:block"
             />
           </Link>
 
@@ -79,12 +102,23 @@ export function SiteHeader() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
-            <LeadButton className="!min-h-[44px] !text-[15px]" />
+            {/* The hero already shows the main button, so up there the header offers the phone number instead. */}
+            {blended ? (
+              <a href={PHONE_HREF} className="flex h-11 w-[164px] items-center justify-end gap-2 text-[15px] font-semibold">
+                <Phone size={17} /> {PHONE_TEXT}
+              </a>
+            ) : (
+              <LeadButton className="!min-h-[44px] w-[164px] !px-0 !text-[15px]" />
+            )}
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
-            <a href={PHONE_HREF} aria-label="Call DigitalHub360" className={iconButton}>
-              <Phone size={19} />
+          <div className="-mr-2.5 flex items-center gap-1 lg:hidden">
+            <a
+              href={PHONE_HREF}
+              aria-label="Call DigitalHub360"
+              className={iconButton}
+            >
+              <Phone size={22} />
             </a>
             <button
               type="button"
@@ -94,7 +128,7 @@ export function SiteHeader() {
               className={iconButton}
               onClick={() => setMenuOpen((prev) => !prev)}
             >
-              {menuOpen ? <X size={21} /> : <Menu size={21} />}
+              {menuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
         </div>

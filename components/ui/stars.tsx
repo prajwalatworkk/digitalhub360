@@ -1,4 +1,4 @@
-export function Stars({ size = 18, className = "text-[#ffb800]" }: { size?: number; className?: string }) {
+export function Stars({ size = 18, className = "text-[var(--star)]" }: { size?: number; className?: string }) {
   return (
     <span className={`inline-flex gap-0.5 ${className}`} role="img" aria-label="5 out of 5 stars">
       {[0, 1, 2, 3, 4].map((i) => (

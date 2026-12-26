@@ -17,6 +17,13 @@ export const adShowcase: AdShowcaseItem[] = [
     posterUrl: "/videos/posters/pets-unlimited.jpg"
   },
   {
+    id: "grow-inn-steps",
+    brand: "Grow Inn Steps",
+    streamUrl: "/videos/grow-inn-steps.mp4",
+    previewUrl: "/videos/previews/grow-inn-steps.mp4",
+    posterUrl: "/videos/posters/grow-inn-steps.jpg"
+  },
+  {
     id: "jr-enterprises",
     brand: "JR Enterprises",
     streamUrl: "/videos/jr-enterprises.mp4",

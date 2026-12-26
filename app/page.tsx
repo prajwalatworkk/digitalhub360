@@ -2,12 +2,13 @@ import fs from "fs";
 import path from "path";
 import { ClientLogos } from "@/components/home/client-logos";
 import { ContactSection } from "@/components/home/contact-section";
-import { CreativesShowcase, type Creative } from "@/components/home/creatives-showcase";
+import type { Creative } from "@/components/home/creative-strip";
 import { Faq } from "@/components/home/faq";
 import { GoogleReviews } from "@/components/home/google-reviews";
 import { Hero } from "@/components/home/hero";
-import { ServicesGrid } from "@/components/home/services-grid";
-import { VideoAdShowcase } from "@/components/home/video-ad-showcase";
+import { Industries } from "@/components/home/industries";
+import { Services } from "@/components/home/services";
+import { Work } from "@/components/home/work";
 
 const CREATIVES_DIR = path.join(process.cwd(), "public", "creatives");
 
@@ -41,13 +42,13 @@ function getCreatives(): Creative[] {
 
 export default function Home() {
   return (
-    <main>
+    <main className="shades home">
       <Hero />
       <ClientLogos />
+      <Services />
+      <Work images={getCreatives()} />
+      <Industries />
       <GoogleReviews />
-      <ServicesGrid />
-      <VideoAdShowcase />
-      <CreativesShowcase images={getCreatives()} />
       <Faq />
       <ContactSection />
     </main>

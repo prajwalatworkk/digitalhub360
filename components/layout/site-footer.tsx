@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { LeadButton } from "@/components/ui/cta";
+import { serviceHref, services } from "@/content/services";
 import { branches, formatAddress, primaryBranch } from "@/content/branches";
 
 // Brand icons inlined from Feather Icons (MIT) — this lucide-react version
@@ -72,14 +72,16 @@ const quickLinks = [
   { label: "Branches", href: "/branches" }
 ];
 
-const serviceLinks = [
-  "SEO Services",
-  "Google & Meta Ads",
-  "Social Media",
-  "Websites",
-  "AI Video Creation",
-  "WhatsApp Marketing"
+const footerServices = [
+  "website-development",
+  "app-development",
+  "video-production",
+  "reel-creation",
+  "google-ads",
+  "facebook-instagram-ads",
+  "seo"
 ];
+const serviceLinks = services.filter((service) => footerServices.includes(service.slug));
 
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -89,15 +91,15 @@ const legalLinks = [
 
 export function SiteFooter() {
   return (
-    <footer data-hides-cta className="panel-ink on-colour px-5 pb-8 pt-12 sm:px-6 sm:pt-16">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.3fr_1fr_1fr_1.2fr] md:gap-10">
+    <footer data-hides-cta className="panel-foot on-colour px-5 pb-8 pt-12 sm:px-6 sm:pt-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
         {/* Brand */}
-        <div className="col-span-2 md:col-span-1">
-          <Link href="/" aria-label="DigitalHub360 home" className="inline-block rounded-lg bg-white px-3 py-2">
-            <Image src="/logo-wide.png" alt="DigitalHub360" width={339} height={108} unoptimized className="h-10 w-auto" />
+        <div className="col-span-2 lg:col-span-1">
+          <Link href="/" aria-label="DigitalHub360 home" className="inline-block rounded-lg">
+            <Image src="/logo-site-dark.png" alt="DigitalHub360" width={339} height={108} unoptimized className="h-12 w-auto" />
           </Link>
           <p className="mt-4 max-w-xs text-[15px] text-white/80">
-            Digital marketing agency in Bangalore. Ads, websites, SEO, AI videos and creatives from one team.
+            Digital marketing agency in Bangalore for SEO, Google Ads, Meta ads, websites, AI videos and social media.
           </p>
           <div className="mt-5 flex gap-3">
             {socials.map(({ label, href, Icon }) => (
@@ -108,7 +110,7 @@ export function SiteFooter() {
                 rel="noreferrer"
                 aria-label={label}
                 title={label}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white hover:text-[#0a1130]"
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 text-white transition-colors hover:bg-white hover:text-[#001d52]"
               >
                 <Icon size={17} strokeWidth={1.8} />
               </a>
@@ -135,9 +137,9 @@ export function SiteFooter() {
           <p className="text-base font-semibold text-white">Services</p>
           <ul className="mt-3 text-[15px] sm:mt-4">
             {serviceLinks.map((service) => (
-              <li key={service}>
-                <Link href="/services" className="flex min-h-[44px] items-center text-white/80 transition-colors hover:text-white">
-                  {service}
+              <li key={service.slug}>
+                <Link href={serviceHref(service.slug)} className="flex min-h-[44px] items-center text-white/80 transition-colors hover:text-white">
+                  {service.title}
                 </Link>
               </li>
             ))}
@@ -145,9 +147,9 @@ export function SiteFooter() {
         </div>
 
         {/* Contact */}
-        <div className="col-span-2 md:col-span-1">
+        <div className="col-span-2 lg:col-span-1">
           <p className="text-base font-semibold text-white">Get in touch</p>
-          <ul className="mt-2 space-y-2 text-[15px] sm:mt-4 sm:space-y-3.5">
+          <ul className="mt-2 text-[15px] sm:mt-4 sm:space-y-3.5">
             <li>
               <a
                 href="mailto:info@digitalhub360.in"
@@ -164,8 +166,14 @@ export function SiteFooter() {
                 <Phone size={16} className="shrink-0 text-key" /> +91 78922 18476
               </a>
             </li>
+            <li className="sm:hidden">
+              <Link href="/branches" className="flex min-h-[44px] items-center gap-3 text-white/80">
+                <MapPin size={16} className="shrink-0 text-key" />
+                {branches.map((branch) => branch.name).join(", ")}
+              </Link>
+            </li>
             {branches.map((branch) => (
-              <li key={branch.slug} className="flex gap-3 text-white/80">
+              <li key={branch.slug} className="hidden gap-3 sm:flex text-white/80">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-key" />
                 <span>
                   <span className="font-medium text-white">{branch.name}</span>
@@ -177,14 +185,13 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <LeadButton className="mt-5 w-full sm:w-auto" />
         </div>
       </div>
 
-      <div className="mx-auto mt-10 max-w-6xl border-t border-white/20 pt-5 sm:mt-12 sm:pt-6">
+      <div className="mx-auto mt-7 max-w-6xl border-t border-white/20 pt-5 sm:mt-12 sm:pt-6">
         <nav
           aria-label="Legal"
-          className="flex flex-wrap items-center justify-center gap-x-5 text-sm md:justify-start"
+          className="flex flex-wrap items-center gap-x-5 text-sm"
         >
           {legalLinks.map((link) => (
             <Link
@@ -198,9 +205,7 @@ export function SiteFooter() {
         </nav>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-white/70">
           <p>© {new Date().getFullYear()} DigitalHub360. All rights reserved.</p>
-          <p>
-            Digital marketing agency in Bangalore, made in HSR Layout
-          </p>
+          <p>Made in Bangalore</p>
         </div>
       </div>
     </footer>

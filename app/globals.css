@@ -3,50 +3,73 @@
 @tailwind utilities;
 
 /* Design rules for this site
-   - Nothing moves behind text. Backgrounds are flat or a still gradient.
-   - Yellow (--cta) means "tap here". It is the only button fill for the main action.
-   - Colour comes in whole panels (blue, ink, red...), the same palette as our social posts. */
+   - Three colours only: ink (a deeper shade of the logo's blue #003087), the logo's own orange, and a warm neutral.
+     Everything else that has colour is a photo, a client's logo or a client's design.
+   - Orange means "tap here", and it holds our clients' work in the hero. Small marks and icons are ink.
+   - The only things that move are pictures of our work and client logos. Text never moves. */
 
 :root {
   color-scheme: light;
 
   --bg: #ffffff;
-  --bg-soft: #fff5ea;
+  --bg-soft: #f4f1eb;
   --bg-elevated: #ffffff;
-  --text: #0a1130;
-  --text-muted: #465069;
-  --border: rgba(10, 17, 48, 0.14);
-  --field-border: rgba(10, 17, 48, 0.32);
+  --text: #001d52;
+  --text-muted: #4d5a78;
+  --border: rgba(0, 29, 82, 0.12);
+  --field-border: rgba(0, 29, 82, 0.32);
   --glass-bg: #ffffff;
 
-  --accent-primary: #cf1230;
-  --accent-secondary: #b4540a;
-  --accent-tertiary: #2142d6;
+  --accent-primary: #001d52;
+  --accent-secondary: #001d52;
+  --accent-tertiary: #001d52;
+  --danger: #cf1230;
+  --brand: #001d52;
+  /* The logo's own blue. Only the footer uses it, so the page stays light. */
+  --foot: #003087;
 
-  --cta: #ffc928;
-  --cta-hover: #ffd755;
-  --cta-ink: #0a1130;
-  --whatsapp: #0b7a43;
+  --cta: #f7981d;
+  --cta-hover: #ffab3d;
+  --cta-ink: #001d52;
+  --star: #f0941e;
 
-  --shadow-glow: rgba(10, 17, 48, 0.1);
-  --shadow-pulse: rgba(10, 17, 48, 0.14);
+  --home-base: #f8f6f2;
+  --panel-soft: linear-gradient(170deg, #ffedd2, #fbf3e6);
+  --tile: linear-gradient(160deg, #ffebcd, #fcf4e6);
+
+  /* The hero's orange room for client work. */
+  --stage: radial-gradient(70% 80% at 50% 0%, #ffd98a 0%, transparent 100%), linear-gradient(180deg, #ffbe55, #f7981d);
+  --stage-ink: #001d52;
+  --hero-edge: #ffe6b8;
+  --hero-shadow: rgba(95, 50, 0, 0.42);
+  --hero-fog: #f3ab4a;
+  --stage-button: rgba(255, 255, 255, 0.92);
+
+  --shadow-glow: rgba(0, 29, 82, 0.08);
+  --shadow-pulse: rgba(0, 29, 82, 0.14);
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg: #0a1130;
-  --bg-soft: #10183f;
-  --bg-elevated: #161f4b;
-  --text: #f5f7ff;
-  --text-muted: #bcc4e0;
+  --bg: #1f2638;
+  --bg-soft: #283046;
+  --bg-elevated: #2b344b;
+  --text: #eceef3;
+  --text-muted: #bdc4d4;
   --border: rgba(255, 255, 255, 0.16);
   --field-border: rgba(255, 255, 255, 0.36);
-  --glass-bg: #161f4b;
+  --glass-bg: #2b344b;
 
-  --accent-primary: #ff8791;
-  --accent-secondary: #ffb35c;
-  --accent-tertiary: #9db6ff;
+  --accent-primary: #eceef3;
+  --accent-secondary: #eceef3;
+  --accent-tertiary: #eceef3;
+  --danger: #ff8791;
+  --brand: #4a587c;
+  --foot: #181e2d;
+  --panel-soft: #283046;
+
+  --home-base: #1f2638;
 
   --shadow-glow: rgba(0, 0, 0, 0.3);
   --shadow-pulse: rgba(0, 0, 0, 0.4);
@@ -78,8 +101,8 @@ p {
 }
 
 ::selection {
-  background: #2450ff;
-  color: #fff;
+  background: var(--cta);
+  color: var(--cta-ink);
 }
 
 :focus-visible {
@@ -91,107 +114,257 @@ p {
   outline-color: #fff;
 }
 
-/* --- Colour panels (still gradients, white text always passes AA) --- */
+/* --- Panels: soft and light. The rating is orange, the footer is the logo blue. --- */
 
 .panel-blue {
-  background: linear-gradient(165deg, #1c3cae 0%, #0a1a5e 100%);
-  color: #fff;
+  background: var(--panel-soft);
 }
-/* Deep sapphire. The one light source sits behind the cards, never behind words. */
-.panel-hero {
-  background: radial-gradient(75% 38% at 50% 80%, #1f49c4 0%, transparent 100%),
-    linear-gradient(180deg, #081650 0%, #050d33 100%);
-  color: #fff;
-  overflow-x: clip;
+.hero {
+  background: var(--home-base);
+}
+/* The coloured room behind the client work. It starts lower than the cards, so they stand out of it. */
+.hero-stage {
+  position: relative;
+  color: var(--stage-ink);
+}
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 13% 0 0;
+  border-radius: 2rem 2rem 0 0;
+  background: var(--stage);
 }
 @media (min-width: 1024px) {
-  .panel-hero {
-    background: radial-gradient(38% 62% at 75% 48%, #1f49c4 0%, transparent 100%),
-      linear-gradient(120deg, #081650 0%, #050d33 100%);
+  .hero-stage {
+    width: min(100% - 2rem, 88rem);
+    margin-inline: auto;
+  }
+  .hero-stage::before {
+    inset: 16% 0 0;
+    border-radius: 2.5rem;
+  }
+}
+.panel-work {
+  background: var(--panel-soft);
+}
+.panel-rating {
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+.trade-panel {
+  display: flex;
+  min-height: 210px;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+.trade-art {
+  position: relative;
+  height: 168px;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 34px rgba(16, 32, 96, 0.28);
+}
+@media (max-width: 359px) {
+  .trade-art:has(+ figure) {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .trade-panel {
+    min-height: 420px;
+    gap: 2rem;
+    padding: 2.25rem;
+  }
+  .trade-art {
+    height: 330px;
+  }
+}
+@media (min-width: 1024px) {
+  .trade-panel {
+    min-height: 460px;
   }
 }
 
-/* --- Hero deck: real 3D cards. Only the cards turn; the text stays still. --- */
+/* One soft sheet of colour runs down the whole page behind the white cards, so sections
+   melt into each other instead of sitting in separate boxes. */
+main:not(.shades) {
+  background: var(--home-base);
+}
+.shades {
+  background: var(--home-base);
+}
 
-.deck-stage {
-  perspective: 1100px;
+/* --- Services page: one picture per service --- */
+
+.svc-panel {
+  position: relative;
+  height: 166px;
+  overflow: hidden;
+}
+.svc-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  height: 200px;
+  transform: translate(-50%, -50%) scale(var(--svc-scale, 0.84));
+}
+@media (max-width: 359px) {
+  .svc-panel {
+    --svc-scale: 0.78;
+  }
+}
+@media (min-width: 640px) {
+  .svc-panel {
+    height: 300px;
+  }
+  .svc-panel {
+    --svc-scale: 1.45;
+  }
+}
+@media (min-width: 1024px) {
+  .svc-panel {
+    height: 100%;
+    min-height: 400px;
+  }
+  .svc-panel {
+    --svc-scale: 1.3;
+  }
+}
+.svc-build,
+.svc-create,
+.svc-ads,
+.svc-search {
+  background: var(--tile);
+}
+
+/* Home page tiles reuse the same pictures at their own size. */
+.tile .svc-panel {
+  --svc-scale: 0.52;
+  height: 118px;
+  min-height: 0;
+}
+.tile-wide .svc-panel {
+  --svc-scale: 0.96;
+  height: 186px;
+}
+.tile .svc-stage {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .tile:hover .svc-stage {
+    transform: translate(-50%, -50%) scale(calc(var(--svc-scale) * 1.05));
+  }
+}
+@media (min-width: 640px) {
+  .tile .svc-panel {
+    --svc-scale: 0.98;
+    height: 230px;
+  }
+  .tile-wide .svc-panel {
+    --svc-scale: 1.45;
+    height: 290px;
+  }
+}
+@media (min-width: 1024px) {
+  .tile .svc-panel {
+    --svc-scale: 1.04;
+    height: 280px;
+  }
+  .tile-wide .svc-panel {
+    --svc-scale: 1.38;
+  }
+}
+.svc-nav {
+  scrollbar-width: none;
+}
+.svc-nav::-webkit-scrollbar {
+  display: none;
+}
+.hero-title {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: clamp(2.3rem, 12vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: clamp(3.8rem, 5.5vw, 5rem);
+  }
+}
+.panel-close {
+  background: var(--panel-soft);
+}
+.panel-foot {
+  background: var(--foot);
+  color: #fff;
+}
+
+/* --- Showcase: a room of solid cards (components/home/showcase.tsx places them) --- */
+
+.stage {
+  perspective: 1150px;
+  perspective-origin: 50% 42%;
   touch-action: pan-y;
 }
-.deck-sway,
-.deck-tilt,
-.deck-card {
+.stage-room {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: room-in 1000ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.deck-sway {
-  animation: deck-sway 9s ease-in-out infinite;
-}
-.deck-tilt {
-  will-change: transform;
-}
-.deck-card {
-  inset: 2% auto 6% 50%;
+.stage-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 94%;
   aspect-ratio: 4 / 5;
-  transition:
-    transform 800ms cubic-bezier(0.3, 0.9, 0.3, 1),
-    opacity 450ms ease-out,
-    visibility 450ms;
+  transform-style: preserve-3d;
+  cursor: pointer;
 }
-.deck-face,
-.deck-edge {
+.stage-face,
+.stage-edge {
   position: absolute;
   inset: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
 }
-.deck-face {
+.stage-face {
   overflow: hidden;
   background: #fff;
-  backface-visibility: hidden;
 }
-.deck-floor {
+/* Cards further back sit in shadow, so the front one is always the clear one. */
+.stage-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hero-fog);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.stage-edge {
+  background: var(--hero-edge);
+  transform: translateZ(-10px);
+}
+.stage-floor {
   position: absolute;
   left: 50%;
-  bottom: -1%;
-  height: 9%;
-  width: min(92%, 30rem);
+  bottom: -2%;
+  width: min(120%, 60rem);
+  height: 13%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(1, 4, 24, 0.75), transparent);
+  background: radial-gradient(closest-side, var(--hero-shadow), transparent);
 }
-@keyframes deck-sway {
-  0%,
-  100% {
-    transform: rotateX(2deg) rotateY(-9deg);
+@keyframes room-in {
+  from {
+    transform: translateY(40px) rotateX(16deg) scale(0.9);
   }
-  50% {
-    transform: rotateX(-2deg) rotateY(9deg) translateY(-1.5%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .deck-sway {
-    animation: none;
-  }
-}
-.panel-red {
-  background: linear-gradient(165deg, #d9152f 0%, #a30a22 100%);
-  color: #fff;
-}
-.panel-green {
-  background: linear-gradient(165deg, #067a4c 0%, #04422f 100%);
-  color: #fff;
-}
-.panel-orange {
-  background: linear-gradient(165deg, #ffb545 0%, #ff8f2b 100%);
-  color: #0a1130;
-}
-.panel-purple {
-  background: linear-gradient(165deg, #6d1cd0 0%, #350c92 100%);
-  color: #fff;
-}
-.panel-ink {
-  background: #0a1130;
-  color: #fff;
 }
 
 /* --- Buttons --- */
@@ -203,17 +376,26 @@ p {
   .btn-cta {
     background-color: var(--cta);
     color: var(--cta-ink);
-    box-shadow: 0 2px 0 rgba(10, 17, 48, 0.28);
   }
   .btn-cta:hover {
     background-color: var(--cta-hover);
   }
+/* Every second button is white: only the orange one asks to be tapped first. */
   .btn-whatsapp {
-    background-color: var(--whatsapp);
-    color: #fff;
+    background-color: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1.5px var(--field-border);
   }
   .btn-whatsapp:hover {
-    background-color: #0d8c4d;
+    background-color: var(--bg-soft);
+  }
+  .on-colour .btn-whatsapp {
+    background-color: transparent;
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+  }
+  .on-colour .btn-whatsapp:hover {
+    background-color: rgba(255, 255, 255, 0.12);
   }
   .btn-outline {
     border: 1.5px solid var(--field-border);
@@ -223,8 +405,8 @@ p {
     background-color: var(--bg-soft);
   }
   .btn-on-colour {
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
     color: #fff;
   }
   .btn-on-colour:hover {
@@ -249,7 +431,7 @@ p {
   }
   .field-error,
   .field-error:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--danger);
   }
   /* iOS draws its own grey select; take it over so every field matches. */
   select.field {
@@ -415,21 +597,21 @@ p {
 
 /* --- CMS content typography --- */
 .cms-content h1 {
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-heading), system-ui, sans-serif;
   margin-top: 2.5rem;
   font-size: 2.25rem;
   font-weight: 700;
   color: var(--text);
 }
 .cms-content h2 {
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-heading), system-ui, sans-serif;
   margin-top: 2.5rem;
   font-size: 1.5rem;
   color: var(--text);
   scroll-margin-top: 7rem;
 }
 .cms-content h3 {
-  font-family: var(--font-unbounded), system-ui, sans-serif;
+  font-family: var(--font-heading), system-ui, sans-serif;
   margin-top: 2rem;
   font-size: 1.25rem;
   color: var(--text);
@@ -493,3 +675,10 @@ p {
   color: var(--text);
 }
 
+
+/* Links inside running text are ink, so they carry an underline. */
+main p a.text-accent-primary,
+main li a.text-accent-primary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,21 +1,13 @@
 "use client";
 
+import { services } from "@/content/services";
 import { CheckCircle2, Loader2, MapPin } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { countries } from "@/content/countries";
 import { sendLead } from "@/lib/send-lead";
 import { CTA_LABEL, WhatsAppLink } from "@/components/ui/cta";
 
-const serviceOptions = [
-  "Digital Marketing",
-  "Website Development",
-  "Social Media Management",
-  "Performance Marketing",
-  "AI Video Creation",
-  "SEO & Content",
-  "App Development",
-  "Marketing Automation & CRM"
-];
+const serviceOptions = ["Digital Marketing", ...services.map((service) => service.title)];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -102,7 +94,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
   if (status === "success") {
     return (
       <div className="rounded-2xl bg-surface px-6 py-12 text-center text-foreground" role="status">
-        <CheckCircle2 size={56} className="mx-auto text-[#0f9d58]" />
+        <CheckCircle2 size={56} className="mx-auto text-foreground" />
         <h3 className="mt-4 font-display text-2xl font-bold">Got it. Thank you!</h3>
         <p className="mx-auto mt-3 max-w-xs text-muted">
           We will call you within one working day with a plan for your goal.
@@ -129,7 +121,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
   const field = (error?: string) => `field ${error ? "field-error" : ""}`;
   const errorText = (key: keyof Errors) =>
     errors[key] ? (
-      <p id={fid(`${key}-error`)} className="mt-1.5 text-sm font-medium text-accent-primary" role="alert">
+      <p id={fid(`${key}-error`)} className="mt-1.5 text-sm font-medium text-danger" role="alert">
         {errors[key]}
       </p>
     ) : null;
@@ -140,7 +132,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
       <p className="mt-1.5 pr-8 text-muted">Fill this in and we will call you within one working day.</p>
       {branchName && (
         <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[15px]">
-          <MapPin size={16} className="text-accent-primary" />
+          <MapPin size={16} className="text-accent-tertiary" />
           {branchName} branch
         </p>
       )}
@@ -250,7 +242,7 @@ export function HeroLeadForm({ defaultService, branchName }: { defaultService?: 
           )}
         </button>
         {status === "error" && (
-          <p className="text-[15px] font-medium text-accent-primary" role="alert">
+          <p className="text-[15px] font-medium text-danger" role="alert">
             That did not go through. Please call +91 78922 18476 or email info@digitalhub360.in
           </p>
         )}

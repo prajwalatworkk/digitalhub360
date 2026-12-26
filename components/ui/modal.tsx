@@ -73,7 +73,7 @@ export function Modal({
               type="button"
               aria-label="Close"
               onClick={leave}
-              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0a1130] shadow-glow transition active:scale-95"
+              className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#001d52] shadow-glow transition active:scale-95"
             >
               <X size={20} />
             </button>

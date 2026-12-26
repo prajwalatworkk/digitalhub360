@@ -17,16 +17,9 @@ export type Review = {
 
 export const reviews: Review[] = [
   {
-    result: "Qualified leads, site visits and closures",
-    quote: "…team gave me qualified leads got huge site visits and few closures in very short period of time.",
-    name: "manju r",
-    business: "Real estate",
-    url: NAGARBHAVI
-  },
-  {
     result: "More footfall and orders",
     quote:
-      "From better social media presence to campaigns that actually brought in more footfall and orders, their team was super responsive, creative, and understood our brand perfectly.",
+      "…campaigns that actually brought in more footfall and orders, their team was super responsive, creative, and understood our brand perfectly.",
     name: "Vamshi Krishna",
     business: "Swagruha's Nati Style Biryani",
     url: NAGARBHAVI
@@ -47,7 +40,7 @@ export const reviews: Review[] = [
   {
     result: "Better SEO rankings and lead quality",
     quote:
-      "The team is honest, transparent, and clearly explains every strategy before execution. I personally saw improvement in SEO rankings and lead quality within a short time.",
+      "I personally saw improvement in SEO rankings and lead quality within a short time.",
     name: "Srujan M",
     url: NAGARBHAVI
   },
@@ -57,6 +50,13 @@ export const reviews: Review[] = [
       "We at Marga Cabs are extremely happy with the professional and well-designed website created by Digital Hub 360. Excellent work and great support throughout the project.",
     name: "Marga Cabs",
     business: "Cab service",
+    url: NAGARBHAVI
+  },
+  {
+    result: "Qualified leads, site visits and closures",
+    quote: "…team gave me qualified leads got huge site visits and few closures in very short period of time.",
+    name: "manju r",
+    business: "Real estate",
     url: NAGARBHAVI
   }
 ];
