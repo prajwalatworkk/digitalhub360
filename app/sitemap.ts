@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/content/products";
-
-const BASE_URL = "https://digitalhub360.in";
+import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -15,15 +14,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms-and-conditions",
     "/data-deletion"
   ].map((route) => ({
-    url: `${BASE_URL}${route}`,
-    lastModified: new Date()
+    url: `${SITE_URL}${route}`
   }));
 
   const productRoutes = products
-    .filter((product) => product.status === "live")
+    // Same rule as the "Learn more" link: a product with no features listed has no page of its own.
+    .filter((product) => product.status === "live" && product.features.length > 0)
     .map((product) => ({
-      url: `${BASE_URL}/products/${product.slug}`,
-      lastModified: new Date()
+      url: `${SITE_URL}/products/${product.slug}`
     }));
 
   let postRoutes: MetadataRoute.Sitemap = [];
@@ -40,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       postRoutes = posts.map((post: any) => {
         const rawDate = post.date || post.publishedAt || post.createdAt || new Date().toISOString();
         return {
-          url: `${BASE_URL}/knowledge-hub/${post.slug}`,
+          url: `${SITE_URL}/knowledge-hub/${post.slug}`,
           lastModified: new Date(rawDate)
         };
       });

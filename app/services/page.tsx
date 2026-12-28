@@ -11,7 +11,8 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "Digital Marketing Services in Bangalore",
   description:
-    "Website development, app development, video production, reel creation, AI video ads, Google Ads, Facebook and Instagram ads, SEO, branding and social media marketing in Bangalore."
+    "Website development, app development, video production, reel creation, AI video ads, Google Ads, Facebook and Instagram ads, SEO, branding and social media marketing in Bangalore.",
+  alternates: { canonical: "/services" }
 };
 
 const icons: Record<string, LucideIcon> = {

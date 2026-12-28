@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import type { Metadata } from "next";
 import { ClientLogos } from "@/components/home/client-logos";
 import { ContactSection } from "@/components/home/contact-section";
 import type { Creative } from "@/components/home/creative-strip";
@@ -9,6 +10,10 @@ import { Hero } from "@/components/home/hero";
 import { Industries } from "@/components/home/industries";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" }
+};
 
 const CREATIVES_DIR = path.join(process.cwd(), "public", "creatives");
 

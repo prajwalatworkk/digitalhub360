@@ -4,7 +4,8 @@ import { ProductDetail } from "@/components/products/product-detail";
 
 export const metadata: Metadata = {
   title: embedcms.name,
-  description: embedcms.description
+  description: embedcms.description,
+  alternates: { canonical: "/products/embedcms" }
 };
 
 export default function EmbedCmsPage() {

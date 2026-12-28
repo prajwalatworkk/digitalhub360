@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BranchCard } from "@/components/branches/branch-card";
 import { ContactSection } from "@/components/home/contact-section";
 import { branches } from "@/content/branches";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Branches",
@@ -17,14 +18,14 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": branches.map((branch) => ({
     "@type": "LocalBusiness",
-    "@id": `https://digitalhub360.in/branches#${branch.slug}`,
+    "@id": `${SITE_URL}/branches#${branch.slug}`,
     name: `DigitalHub360 — ${branch.name}`,
     description:
       "Digital marketing agency in Bengaluru offering SEO, Google and Meta ads, social media marketing, website development, and AI video production.",
-    url: "https://digitalhub360.in/branches",
+    url: `${SITE_URL}/branches`,
     telephone: branch.phone,
     email: branch.email,
-    image: "https://digitalhub360.in/logo-transparent.png",
+    image: `${SITE_URL}/logo-transparent.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: branch.addressLines.join(", ") || branch.locality,

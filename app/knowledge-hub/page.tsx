@@ -3,7 +3,8 @@ import { CMSBlogIndex } from "@/components/CMSBlog";
 
 export const metadata = {
   title: "Blog",
-  description: "Simple advice on ads, SEO and websites from the DigitalHub360 team."
+  description: "Simple advice on ads, SEO and websites from the DigitalHub360 team.",
+  alternates: { canonical: "/knowledge-hub" }
 };
 
 export default async function KnowledgeHubPage() {

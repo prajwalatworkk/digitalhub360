@@ -4,7 +4,8 @@ import { ProductDetail } from "@/components/products/product-detail";
 
 export const metadata: Metadata = {
   title: sheetpilot.name,
-  description: sheetpilot.description
+  description: sheetpilot.description,
+  alternates: { canonical: "/products/sheetpilot" }
 };
 
 export default function SheetPilotPage() {

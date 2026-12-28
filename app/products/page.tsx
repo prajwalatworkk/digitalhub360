@@ -3,7 +3,8 @@ import { ProductGrid } from "@/components/products/product-grid";
 
 export const metadata: Metadata = {
   title: "Our Software",
-  description: "Software built by DigitalHub360 for small businesses: Weflux, SheetPilot, EmbedCMS and ShipTrack."
+  description: "Software built by DigitalHub360 for small businesses: Weflux, SheetPilot, EmbedCMS and ShipTrack.",
+  alternates: { canonical: "/products" }
 };
 
 export default function ProductsPage() {
