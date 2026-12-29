@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Ad Budget Calculator",
   description:
-    "See how many leads, customers and sales your monthly ad budget could bring. A simple ROI calculator for Google and Meta ads in India.",
+    "See how many enquiries and customers your ad budget could bring on Google or Meta, with 18% GST and the cost of one customer. For businesses in India.",
   alternates: { canonical: "/roi-lab" }
 };
 
