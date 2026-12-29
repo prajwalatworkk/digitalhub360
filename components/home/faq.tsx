@@ -29,7 +29,18 @@ export function Faq({
           {items.map((faq) => (
             <details key={faq.question} className="faq border-b border-border last:border-0">
               <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-4 py-3.5 text-[17px] font-semibold leading-snug sm:text-lg">
-                <span className="min-w-0 flex-1">{faq.question}</span>
+                <span className="min-w-0 flex-1">
+                  {/* Keeps "e-commerce" from breaking after the "e-". */}
+                  {faq.question.split(/(e-commerce)/i).map((part, i) =>
+                    i % 2 ? (
+                      <span key={i} className="whitespace-nowrap">
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    )
+                  )}
+                </span>
                 <Plus size={22} aria-hidden className="faq-icon shrink-0 text-accent-tertiary" />
               </summary>
               <div className="pb-5">

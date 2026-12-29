@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { serviceHref, services } from "@/content/services";
+import { industryPages, serviceHref, services } from "@/content/services";
 import { branches, formatAddress, primaryBranch } from "@/content/branches";
 
 // Brand icons inlined from Feather Icons (MIT) — this lucide-react version
@@ -78,11 +78,13 @@ const footerServices = [
   "video-production",
   "reel-creation",
   "ai-video-ads",
+  "social-media-marketing",
   "google-ads",
   "facebook-instagram-ads",
-  "seo"
+  "seo",
+  "local-seo"
 ];
-const serviceLinks = services.filter((service) => footerServices.includes(service.slug));
+const serviceLinks = [...services.filter((service) => footerServices.includes(service.slug)), ...industryPages];
 
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
@@ -139,7 +141,7 @@ export function SiteFooter() {
           <ul className="mt-3 text-[15px] sm:mt-4">
             {serviceLinks.map((service) => (
               <li key={service.slug}>
-                <Link href={serviceHref(service.slug)} className="flex min-h-[44px] items-center text-white/80 transition-colors hover:text-white">
+                <Link href={serviceHref(service.slug)} className="flex min-h-[44px] items-center py-1.5 leading-snug text-white/80 transition-colors hover:text-white">
                   {service.title}
                 </Link>
               </li>

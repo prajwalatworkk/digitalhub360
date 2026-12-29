@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import {
   AppWindow, Bot, Brush, ChartNoAxesColumn, Clapperboard, Film, Globe, Image as ImageIcon, MapPin, MessageCircle,
-  Search, Share2, ShoppingBag, Smartphone, Target, Users, type LucideIcon
+  ArrowRight, Search, Share2, ShoppingBag, Smartphone, Target, Users, type LucideIcon
 } from "lucide-react";
 import { ContactSection } from "@/components/home/contact-section";
+import Link from "next/link";
 import { ServiceNav } from "@/components/services/service-nav";
 import { ServiceSection } from "@/components/services/service-section";
-import { services } from "@/content/services";
+import { industryPages, serviceHref, services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Digital Marketing Services in Bangalore",
@@ -64,6 +65,19 @@ export default function ServicesPage() {
         <div className="mt-4 grid gap-5 sm:gap-8 lg:mt-0">
           {services.map((service) => (
             <ServiceSection key={service.slug} service={service} />
+          ))}
+          {industryPages.map((page) => (
+            <Link
+              key={page.slug}
+              href={serviceHref(page.slug)}
+              className="flex min-h-[72px] items-center gap-4 rounded-3xl bg-surface p-5 sm:p-7 lg:p-9"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-xl font-bold leading-snug sm:text-2xl">{page.title}</span>
+                <span className="mt-1 block leading-snug text-muted sm:text-lg">{page.line}</span>
+              </span>
+              <ArrowRight size={22} aria-hidden className="shrink-0 text-accent-tertiary" />
+            </Link>
           ))}
         </div>
       </div>

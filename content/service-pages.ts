@@ -22,7 +22,7 @@ export type ServicePageContent = {
   faqs: Faq[];
   /** Reviewer name in content/reviews/reviews.ts. */
   review?: string;
-  work?: { title: string; line: string; kind: "sites" | "videos" | "designs" };
+  work?: { title: string; line: string; kind: "sites" | "videos" | "designs"; /** Client names, in order. */ only?: string[] };
 };
 
 // Words come from Google's own search suggestions for Bangalore (Dec 2026). Use each one where it reads naturally;
@@ -101,7 +101,7 @@ export const servicePages: ServicePageContent[] = [
         question: "Is Google Maps part of SEO?",
         answer:
           "Yes. For shops, clinics and local services, the Maps listing is often the first thing people see. If Maps is all you need, you can take it as a separate service.",
-        link: { label: "See Local SEO & Google Maps", href: "/services#local-seo" }
+        link: { label: "See Local SEO & Google Maps", href: "/services/local-seo" }
       }
     ],
     review: "Srujan M"
@@ -257,7 +257,7 @@ export const servicePages: ServicePageContent[] = [
           "Yes. We can show ads only to people near your shop, with your offer and a button for directions, a call or WhatsApp."
       }
     ],
-    review: "Vamshi Krishna",
+    review: "Afthaz Mohammed",
     work: { title: "Designs we made for clients", line: "Made to be understood in one look.", kind: "designs" }
   },
   {
@@ -413,5 +413,291 @@ export const servicePages: ServicePageContent[] = [
       }
     ],
     work: { title: "AI videos for real clients", line: "Tap any video to play it with sound.", kind: "videos" }
+  },
+  {
+    slug: "social-media-marketing",
+    metaTitle: "Social Media Marketing Agency in Bangalore",
+    metaDescription:
+      "Social media marketing agency in Bangalore. Social media management for Instagram, Facebook and LinkedIn with content plan, designs, reels and captions.",
+    heading: "Social media marketing agency in Bangalore",
+    intro:
+      "We plan, design and post for you on Instagram, Facebook and LinkedIn, so your page is never silent. You get one team for ideas, posters, reels and captions, and a page that makes people trust you before they call.",
+    topic: "social media",
+    fitTitle: "Is social media right for you?",
+    includes: [
+      { title: "Monthly content plan", copy: "You see what will be posted and when, before the month starts." },
+      { title: "Posts and posters", copy: "Designs in your colours for offers, festivals and everyday posts." },
+      { title: "Reels", copy: "Ideas, scripts, editing and captions, made for people who scroll fast." },
+      { title: "Captions that sound human", copy: "Short, clear words that tell people what to do next." },
+      { title: "A page that looks ready", copy: "Profile photo, bio, highlights and contact buttons set up properly." },
+      { title: "Monthly report", copy: "What people liked, saved and asked about, and what we will do more of." }
+    ],
+    kinds: {
+      title: "Social media services we offer",
+      items: [
+        { title: "Instagram marketing", copy: "Posts, reels and stories for shops, clinics, restaurants and brands." },
+        { title: "Social media management", copy: "We look after the full calendar, so you don't have to think of a new post every day." },
+        { title: "LinkedIn marketing", copy: "For companies that sell to other companies, and founders who want to be known." },
+        { title: "Social media advertising", copy: "Paid ads that take your best posts to new people in your area.", link: { label: "See Facebook and Instagram ads", slug: "facebook-instagram-ads" } }
+      ]
+    },
+    steps: [
+      { title: "We learn your business", copy: "What you sell, who buys it and what they ask you every day." },
+      { title: "We plan the month", copy: "You get the content plan and tell us what to change." },
+      { title: "We design and post", copy: "You approve the designs, and we put them up on time." },
+      { title: "We learn and improve", copy: "Next month has more of what worked and less of what did not." }
+    ],
+    goodFor: [
+      "People check your Instagram before they buy from you",
+      "You have good work to show, but no time to post",
+      "You want people to remember your name"
+    ],
+    notYet: [
+      { copy: "You need enquiries quickly. Posts alone are slow.", link: { label: "Start with Meta Ads", slug: "facebook-instagram-ads" } },
+      { copy: "Customers search on Google when they need you.", link: { label: "Start with Local SEO", slug: "local-seo" } }
+    ],
+    faqs: [
+      {
+        question: "How much does social media marketing cost in India?",
+        answer:
+          "It depends on how many posts and reels you need each month, and on how many platforms. Tell us your goal and we will give you a clear monthly cost before we start. Ad budget, if you want ads, is separate."
+      },
+      {
+        question: "How many posts should my business put up every month?",
+        answer:
+          "Fewer good posts are better than many weak ones. A steady plan you can keep for months works better than posting every day for two weeks and then stopping."
+      },
+      {
+        question: "How do I choose the best social media marketing agency in Bangalore?",
+        answer:
+          "Look at the work they have done for other businesses and check that it does not all look the same. Ask who writes the content, who approves it and what the report will show."
+      },
+      {
+        question: "Will social media bring me customers?",
+        answer:
+          "It builds trust and keeps your name in front of people, which helps them choose you later. For quick enquiries, posts work best together with ads."
+      },
+      {
+        question: "Do I need to be in the videos?",
+        answer:
+          "No. We can use your products, your place, designs or AI videos. If you are happy to be on camera, even short clips from your phone help people trust you.",
+        link: { label: "See AI video ads", href: "/services/ai-video-ads" }
+      }
+    ],
+    review: "Vamshi Krishna",
+    work: { title: "Posts we designed for clients", line: "Each brand has its own look.", kind: "designs", only: ["Vanatva", "Incept Living", "Hanket", "Astro Siddhi"] }
+  },
+  {
+    slug: "local-seo",
+    metaTitle: "Local SEO & Google Maps Services in Bangalore",
+    metaDescription:
+      "Local SEO services in Bangalore. Google Business Profile (Google My Business) setup, photos, posts and review replies, so nearby customers find you on Maps.",
+    heading: "Local SEO services in Bangalore",
+    intro:
+      "Local SEO helps your business show up on Google Maps and in \"near me\" searches when people in your area need you. We set up and look after your Google Business Profile, your photos, your reviews and the pages on your website that Google checks.",
+    topic: "local SEO",
+    fitTitle: "Is local SEO right for you?",
+    includes: [
+      { title: "Google Business Profile", copy: "Right category, services, timings, area and contact details, filled in completely." },
+      { title: "Photos that help people decide", copy: "Your place, your work and your team, added regularly." },
+      { title: "Regular posts", copy: "Offers and updates on your profile, so it never looks closed." },
+      { title: "Reviews and replies", copy: "A simple way to ask happy customers for a review, and a polite reply to each one." },
+      { title: "Same details everywhere", copy: "Your name, address and phone number match on Google, your website and listing sites." },
+      { title: "Pages for your areas", copy: "Website pages for the places you really serve, with useful details for each." }
+    ],
+    kinds: {
+      title: "Local SEO for nearby customers",
+      items: [
+        { title: "Google Maps ranking", copy: "Google looks at how near you are, how well you match the search and how well known you are. We work on the last two." },
+        { title: "Google My Business setup", copy: "It is now called Google Business Profile. We create it, or fix the one you have." },
+        { title: "More than one branch", copy: "Each real office or shop gets its own profile, with its own photos and reviews." },
+        { title: "Local website pages", copy: "Your website and your Maps listing support each other.", link: { label: "See SEO services", slug: "seo" } }
+      ]
+    },
+    steps: [
+      { title: "We check your listing", copy: "What is missing, what is wrong and who shows up above you nearby." },
+      { title: "We fix the basics", copy: "Category, services, photos, timings and matching details everywhere." },
+      { title: "We keep it active", copy: "New photos, posts and review replies, month after month." },
+      { title: "We show you the result", copy: "Calls, direction requests and the searches that found you." }
+    ],
+    goodFor: [
+      "You have a shop, clinic, office or restaurant people visit",
+      "You serve certain areas, like repairs, cabs or home services",
+      "Your competitors show up on Maps and you don't"
+    ],
+    notYet: [
+      { copy: "You only sell online, all over India.", link: { label: "Look at SEO", slug: "seo" } },
+      { copy: "You need calls this week.", link: { label: "Start with Google Ads", slug: "google-ads" } }
+    ],
+    faqs: [
+      {
+        question: "How do I get my business to the top of Google Maps?",
+        answer:
+          "Complete your profile, choose the right category, add real photos, collect genuine reviews and reply to them. How close the customer is also matters, so nobody can be first for every person in every area."
+      },
+      {
+        question: "How much does local SEO cost?",
+        answer:
+          "It depends on the number of branches and what shape your profile and website are in. We check them first and tell you the monthly cost before we start."
+      },
+      {
+        question: "Can you get me more Google reviews?",
+        answer:
+          "We make it easy for your real customers to leave one, with a link or QR code and a short message. We don't buy or write reviews. Google removes fake ones and can suspend the profile."
+      },
+      {
+        question: "My Google listing is suspended or has the wrong details. Can you help?",
+        answer:
+          "Yes. We check the reason, correct the details and send the request to Google with the right papers. Google makes the final decision."
+      },
+      {
+        question: "Do I need a website for local SEO?",
+        answer:
+          "You can start without one. But a simple website with your services and areas gives Google more to trust, and gives customers a reason to call you.",
+        link: { label: "See website development", href: "/services/website-development" }
+      }
+    ],
+    review: "Sreenivaas Kalaivani"
+  },
+  {
+    slug: "ecommerce-website",
+    metaTitle: "E-commerce Website Development in Bangalore",
+    metaDescription:
+      "E-commerce website design and development in Bangalore. Online stores with product pages, cart, payment gateway, order alerts and stock, made for phones.",
+    heading: "E-commerce website development in Bangalore",
+    intro:
+      "We design and build online stores where people can find a product, trust it and buy it in a few taps. Your store comes with product pages, cart, online payments and order alerts, and you can add new products without calling us.",
+    topic: "online stores",
+    fitTitle: "Do you need an online store?",
+    includes: [
+      { title: "Product pages that sell", copy: "Clear photos, price, benefits and answers to the doubts people have before buying." },
+      { title: "Cart and checkout", copy: "As few steps as possible, because every extra step loses buyers." },
+      { title: "Payment gateway", copy: "UPI, cards and wallets, connected to your own account." },
+      { title: "Orders and stock", copy: "See new orders, and stop selling what has run out." },
+      { title: "Shipping settings", copy: "Delivery charges and areas set the way your business works." },
+      { title: "Ready for Google and ads", copy: "Product pages that Google can read and your ads can send people to." }
+    ],
+    kinds: {
+      title: "Online stores we design and build",
+      items: [
+        { title: "Single-product stores", copy: "One or two products with a strong story. Good for a new brand." },
+        { title: "Full e-commerce websites", copy: "Many products with categories, search and filters." },
+        { title: "Product catalogues", copy: "For wholesalers and manufacturers. Buyers pick a product and ask for a price on WhatsApp." },
+        { title: "Marketing for your store", copy: "A store needs visitors. We can run the ads too.", link: { label: "See Facebook and Instagram ads", slug: "facebook-instagram-ads" } }
+      ]
+    },
+    steps: [
+      { title: "You show us your products", copy: "How many, how they are packed and sent, and who buys them." },
+      { title: "We plan the store", copy: "Categories, product page and checkout, agreed before design starts." },
+      { title: "We design and build", copy: "You try it on your phone and place a test order yourself." },
+      { title: "We open the store", copy: "Payments, order alerts and delivery charges are tested before the first customer." }
+    ],
+    goodFor: [
+      "You sell on Instagram or WhatsApp and orders are getting hard to manage",
+      "You sell on marketplaces and want your own customers too",
+      "Your product can be packed and delivered"
+    ],
+    notYet: [
+      { copy: "You sell a service, not a product.", link: { label: "Look at a business website", slug: "website-development" } },
+      { copy: "You want to test whether people want your product.", link: { label: "Start with Meta Ads", slug: "facebook-instagram-ads" } }
+    ],
+    faqs: [
+      {
+        question: "How much does an e-commerce website cost in India?",
+        answer:
+          "It depends on the number of products and the features you need. A store with a few products costs much less than one with hundreds. Tell us what you sell and we will give you a fixed price before we start."
+      },
+      {
+        question: "Which payment gateway should I use?",
+        answer:
+          "The common ones in India support UPI, cards and wallets. They usually charge a small fee on each payment and need your business papers. We help you choose one and connect it."
+      },
+      {
+        question: "Can I add products myself?",
+        answer: "Yes. We show you how to add products, change prices and update stock. If you prefer, we can do it for you."
+      },
+      {
+        question: "How do I choose the best e-commerce website development company in Bangalore?",
+        answer:
+          "Try to buy something on a store they built, using your phone. Then ask what happens after launch: who fixes problems, who adds products and what it costs every year."
+      },
+      {
+        question: "Will I get orders as soon as the store is live?",
+        answer:
+          "Not by itself. A new store has no visitors, so plan for ads, Instagram or SEO from the start. We tell you honestly what your product needs first."
+      }
+    ],
+    work: { title: "Selling online, three ways", line: "An online store, a product catalogue and a page that takes orders on WhatsApp.", kind: "sites", only: ["Espoir", "Xcellent Chairs", "Sattva Saara"] }
+  },
+  {
+    slug: "digital-marketing-for-educational-institutes",
+    metaTitle: "Digital Marketing for Educational Institutes",
+    metaDescription:
+      "Digital marketing for schools, preschools, colleges and coaching institutes in Bangalore. Admission enquiries from Google, Instagram, videos and website.",
+    heading: "Digital marketing for educational institutes",
+    intro:
+      "We help schools, preschools, colleges and coaching institutes get more admission enquiries. Parents and students search on Google, check your Instagram and compare before they visit. We help them find you, trust you and book a visit.",
+    topic: "admission marketing",
+    fitTitle: "Is this right for your institute?",
+    includes: [
+      { title: "Admission ads", copy: "Google, Facebook and Instagram ads for parents and students in the areas you serve." },
+      { title: "Admission page", copy: "One clear page with courses or classes, timings, location and a short enquiry form." },
+      { title: "Campus and class videos", copy: "Short videos that answer what parents want to know: safety, teachers and a normal day." },
+      { title: "Google Maps and reviews", copy: "Show up when parents search for a school nearby, with real reviews and photos." },
+      { title: "Social media", copy: "Events, results, activities and admission dates, posted regularly." },
+      { title: "Fast follow-up", copy: "Enquiries reach your team on WhatsApp or in a sheet, so nobody waits for a call." }
+    ],
+    kinds: {
+      title: "Who we can help",
+      items: [
+        { title: "Preschools and schools", copy: "Parents choose with their heart and their map. We show your care, your safety and your location." },
+        { title: "Colleges", copy: "Students compare courses, fees and placements. We answer these clearly before they ask." },
+        { title: "Coaching institutes", copy: "Batches must fill on time. Ads run before each batch, in the right areas." },
+        { title: "Academies and online courses", copy: "Music, art, skills and online classes, promoted to people who already show interest.", link: { label: "See AI video ads", slug: "ai-video-ads" } }
+      ]
+    },
+    steps: [
+      { title: "We understand your admissions", copy: "How many seats, which classes or courses, and where your students come from." },
+      { title: "We plan the season", copy: "What runs before, during and after your admission dates." },
+      { title: "We make and launch", copy: "Ads, videos and the admission page, approved by you first." },
+      { title: "We track every enquiry", copy: "Which ad brought it, whether they visited and what to improve." }
+    ],
+    goodFor: [
+      "You have seats to fill in the coming season",
+      "Parents don't know about you, though those who visit like you",
+      "Your team can call back every enquiry the same day"
+    ],
+    notYet: [
+      { copy: "Your website does not show classes, location or contact clearly.", link: { label: "Start with a website", slug: "website-development" } },
+      { copy: "Parents nearby can't find you on Google Maps.", link: { label: "Start with Local SEO", slug: "local-seo" } }
+    ],
+    faqs: [
+      {
+        question: "When should a school start its admission campaign?",
+        answer:
+          "Start before parents begin to compare, not when admissions open. A few months early gives you time to build trust, collect reviews and learn which ads bring real visits."
+      },
+      {
+        question: "Which works better for schools, Google Ads or Instagram?",
+        answer:
+          "Google reaches parents who are already searching for a school. Instagram and Facebook show your school to parents nearby who have not started yet. Preschools often need both. Coaching institutes often start with Google."
+      },
+      {
+        question: "How much does digital marketing for a school or college cost?",
+        answer:
+          "It depends on the number of seats, the area and how much work your website and videos need. Your ad budget is paid directly to Google or Meta. We explain the full cost before you start."
+      },
+      {
+        question: "Can we show children in our ads?",
+        answer:
+          "Only with written permission from their parents. If you don't have it, we can show classrooms, teachers and activities, or use scenes made with AI."
+      },
+      {
+        question: "We get many enquiries but few admissions. What is wrong?",
+        answer:
+          "Often it is slow follow-up, an unclear fee answer or ads shown in the wrong area. We look at the whole path from ad to visit, and fix the weakest step first."
+      }
+    ],
+    work: { title: "Videos for education clients", line: "Made with AI for Grow Inn Steps, a preschool, and EduVyapar, an education platform. Tap to play with sound.", kind: "videos", only: ["Grow Inn Steps", "EduVyapar"] }
   }
 ];

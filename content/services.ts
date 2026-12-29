@@ -37,7 +37,8 @@ export const services: ServiceItem[] = [
     short: "Online stores",
     group: "build",
     line: "An online store where people can find a product and buy it in a few taps.",
-    points: ["Product pages that sell", "Cart, payments and order alerts", "Easy to add new products"]
+    points: ["Product pages that sell", "Cart, payments and order alerts", "Easy to add new products"],
+    page: true
   },
   {
     slug: "video-production",
@@ -86,7 +87,8 @@ export const services: ServiceItem[] = [
     short: "Social media",
     group: "create",
     line: "We plan, design and post for you, so your page is never silent.",
-    points: ["Monthly content plan", "Posts, reels and stories", "Instagram, Facebook and LinkedIn"]
+    points: ["Monthly content plan", "Posts, reels and stories", "Instagram, Facebook and LinkedIn"],
+    page: true
   },
   {
     slug: "google-ads",
@@ -121,7 +123,8 @@ export const services: ServiceItem[] = [
     short: "Google Maps",
     group: "search",
     line: "Show up on Google Maps when people nearby need you.",
-    points: ["Google Business Profile set up", "Photos, posts and review replies", "More calls and direction requests"]
+    points: ["Google Business Profile set up", "Photos, posts and review replies", "More calls and direction requests"],
+    page: true
   },
   {
     slug: "whatsapp-marketing",
@@ -141,6 +144,22 @@ export const services: ServiceItem[] = [
   }
 ];
 
+/** Pages for one kind of customer. They use the service page layout but are not in the list of services. */
+export const industryPages: ServiceItem[] = [
+  {
+    slug: "digital-marketing-for-educational-institutes",
+    title: "Digital Marketing for Education",
+    short: "Schools & colleges",
+    group: "ads",
+    line: "More admission enquiries for schools, colleges and coaching institutes.",
+    points: ["Ads before every admission season", "Videos parents trust", "Every enquiry followed up"],
+    page: true
+  }
+];
+
+/** Everything that has its own page at /services/<slug>. */
+export const ownPages = [...services, ...industryPages].filter((service) => service.page);
+
 /** The service's own page when it has one, otherwise its section on /services. */
 export const serviceHref = (slug: string) =>
-  services.some((service) => service.slug === slug && service.page) ? `/services/${slug}` : `/services#${slug}`;
+  ownPages.some((service) => service.slug === slug) ? `/services/${slug}` : `/services#${slug}`;

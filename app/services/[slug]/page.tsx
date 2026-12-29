@@ -15,7 +15,7 @@ import { adShowcase } from "@/content/ads/showcase";
 import { branches, primaryBranch, telHref } from "@/content/branches";
 import { reviews } from "@/content/reviews/reviews";
 import { servicePages, type ServicePageContent } from "@/content/service-pages";
-import { serviceHref, services } from "@/content/services";
+import { ownPages, serviceHref, services } from "@/content/services";
 import { SITE_URL } from "@/lib/site";
 
 type Props = { params: { slug: string } };
@@ -45,23 +45,42 @@ const designs = [
   { src: "/creatives/img-3565.jpg", name: "SPNS Furniture" },
   { src: "/creatives/img-3569.jpg", name: "Shrego" },
   { src: "/creatives/pets-unlimited-ad-creatives-1.jpg", name: "Pets Unlimited" },
-  { src: "/creatives/img-3560.jpg", name: "Zaveri Bros" }
+  { src: "/creatives/img-3560.jpg", name: "Zaveri Bros" },
+  { src: "/creatives/img-3562.jpg", name: "Vanatva" },
+  { src: "/creatives/img-3564.jpg", name: "Incept Living" },
+  { src: "/creatives/img-3561.jpg", name: "Hanket" },
+  { src: "/creatives/creative-4.jpg", name: "Astro Siddhi" }
 ];
+/** The clients a page asks for, in its own order; otherwise the first few. */
+const pick = <T,>(items: T[], nameOf: (item: T) => string, only?: string[], count = 4) =>
+  only
+    ? only.map((name) => items.find((item) => nameOf(item) === name)).filter((item): item is T => !!item)
+    : items.slice(0, count);
 
 function WorkRow({ work }: { work: NonNullable<ServicePageContent["work"]> }) {
-  const pictures = work.kind === "sites" ? sites : designs;
+  const pictures = pick(work.kind === "sites" ? sites : designs, (item) => item.name, work.only);
+  const videos = pick(adShowcase, (item) => item.brand, work.only, adShowcase.length);
+  const few = work.kind === "videos" && videos.length < 3;
   return (
     <section className="sm:px-4">
       <div className="panel-work mx-auto max-w-[88rem] px-5 py-11 sm:rounded-[2.5rem] sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl">
+        <div className={`mx-auto max-w-6xl ${few ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-16" : ""}`}>
           <SectionHeading title={work.title}>{work.line}</SectionHeading>
-          {work.kind === "videos" ? (
+          {few ? (
+            <ul className="grid max-w-[560px] grid-cols-2 gap-3 sm:gap-5">
+              {videos.map((item) => (
+                <li key={item.id}>
+                  <LazyVideo item={item} />
+                </li>
+              ))}
+            </ul>
+          ) : work.kind === "videos" ? (
             <SnapRow
               label={work.title}
               className="lg:gap-4"
               itemClassName="w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-5rem)/6)]"
             >
-              {adShowcase.map((item) => (
+              {videos.map((item) => (
                 <LazyVideo key={item.id} item={item} />
               ))}
             </SnapRow>
@@ -95,12 +114,12 @@ function WorkRow({ work }: { work: NonNullable<ServicePageContent["work"]> }) {
 
 export default function ServicePage({ params }: Props) {
   const page = servicePages.find((p) => p.slug === params.slug);
-  const service = services.find((s) => s.slug === params.slug);
+  const service = ownPages.find((s) => s.slug === params.slug);
   if (!page || !service) notFound();
 
   const url = `${SITE_URL}/services/${page.slug}`;
   const review = reviews.find((r) => r.name === page.review);
-  const others = services.filter((s) => s.page && s.slug !== page.slug);
+  const others = ownPages.filter((s) => s.slug !== page.slug);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -209,7 +228,7 @@ export default function ServicePage({ params }: Props) {
       <section className="px-5 py-9 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-6xl">
           <SectionHeading title={page.kinds.title}>
-            For businesses across Bengaluru, from our{" "}
+            Across Bengaluru, from our{" "}
             <Link href="/branches" className="font-semibold underline underline-offset-4">
               offices in {branches.map((branch) => branch.name).join(", ").replace(/, ([^,]*)$/, " and $1")}
             </Link>

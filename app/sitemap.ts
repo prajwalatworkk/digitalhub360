@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/content/products";
-import { services } from "@/content/services";
+import { ownPages } from "@/content/services";
 import { SITE_URL } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -18,9 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${SITE_URL}${route}`
   }));
 
-  const serviceRoutes = services
-    .filter((service) => service.page)
-    .map((service) => ({ url: `${SITE_URL}/services/${service.slug}` }));
+  const serviceRoutes = ownPages.map((service) => ({ url: `${SITE_URL}/services/${service.slug}` }));
 
   const productRoutes = products
     // Same rule as the "Learn more" link: a product with no features listed has no page of its own.

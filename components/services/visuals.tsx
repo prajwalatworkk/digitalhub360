@@ -204,6 +204,20 @@ const visuals: Record<string, ReactNode> = {
       </div>
     </>
   ),
+  "digital-marketing-for-educational-institutes": (
+    <>
+      <div className="absolute left-[176px] top-[8px] h-[184px] w-[106px] overflow-hidden rounded-xl shadow-[0_14px_34px_rgba(16,32,96,0.3)]">
+        <Clip name="grow-inn-steps" className="absolute inset-0" />
+      </div>
+      <div className={`${card} left-[26px] top-[36px] w-[138px] p-3`}>
+        <p className="text-[10px] font-semibold text-[#4d5a78]">New enquiry</p>
+        <p className="mt-1 text-[12px] font-bold leading-snug">Admission for my daughter, age 4</p>
+      </div>
+      <div className={`${card} left-[40px] top-[128px] flex items-center gap-2 px-3 py-2.5 text-[11px] font-bold`}>
+        <CalendarCheck size={16} /> School visit booked
+      </div>
+    </>
+  ),
   "facebook-instagram-ads": (
     <>
       <div className={`${card} left-[74px] top-[10px] w-[164px] overflow-hidden`}>

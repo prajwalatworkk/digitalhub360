@@ -4,7 +4,7 @@ import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LeadButton, PHONE_HREF, WHATSAPP_HREF, WhatsAppIcon, whatsappHref } from "@/components/ui/cta";
-import { services } from "@/content/services";
+import { ownPages } from "@/content/services";
 
 /**
  * Phone-only action bar, docked full width at the bottom. It stays away while
@@ -12,7 +12,7 @@ import { services } from "@/content/services";
  */
 export function MobileCtaBar() {
   const pathname = usePathname();
-  const service = services.find(({ slug }) => pathname === `/services/${slug}`)?.title;
+  const service = ownPages.find(({ slug }) => pathname === `/services/${slug}`)?.title;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
