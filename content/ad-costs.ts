@@ -23,6 +23,9 @@
  *   hotel       one Indian resort, all of 2026: Google 331 rupees a lead and 5.6% booked, Meta 1.7% booked (vishnums.com)
  *   travel      2-5% (tourify.in); 47 bookings from 1,840 leads (codingclave.com)
  *   shop        cost is per click, buyers are orders per 100 visitors: 1-3% overall, paid traffic 0.6-2% (makemeconvert.com, customfit.ai, coact.biz)
+ *               Facebook clicks 4-15 rupees (itsanay.com). Checked against 502 rupees an order on Meta and 650 on Google (clickpost.ai)
+ *   solar       quickestimate.co and solarcalculators.in: Google 400-1,500 rupees, 10-18% buy; Meta 150-600, 5-10% buy.
+ *               Lowered because mocaup.in gives 2-5% for paid ads
  *   events      20-35% meet, 20-30% of meetings book (betadigitalmarketing.com, Bangalore)
  *   repairs     15% Google and 8% Facebook example (pipelineon.com, US), plumbing 30-45% (contractormag.com, US)
  *   studyAbroad 3% (growthsparx.com); immigration leads 46-120 rupees on Meta (socialmasla.com)
@@ -143,7 +146,7 @@ export const industries = define({
     words: { enquiry: "visitor", enquiries: "visitors", customer: "order", customers: "orders" },
     note: "Cash on delivery returns are not counted, so take them out of your profit.",
     google: { enquiryCost: [6, 25], buyers: [1, 3] },
-    meta: { enquiryCost: [5, 25], buyers: [0.6, 2] }
+    meta: { enquiryCost: [4, 15], buyers: [0.6, 2] }
   },
   vehicles: {
     label: "Car or bike showroom",
@@ -159,6 +162,12 @@ export const industries = define({
     rough: true,
     google: { enquiryCost: [150, 600], buyers: [15, 35] },
     meta: { enquiryCost: [80, 250], buyers: [8, 20] }
+  },
+  solar: {
+    label: "Solar panel installer",
+    group: "Home and property",
+    google: { enquiryCost: [400, 1400], buyers: [5, 15] },
+    meta: { enquiryCost: [150, 600], buyers: [2, 8] }
   },
   studyAbroad: {
     label: "Study abroad or visa consultant",
