@@ -12,7 +12,7 @@ import { SnapRow } from "@/components/ui/snap-row";
 import { Stars } from "@/components/ui/stars";
 import { LazyVideo } from "@/components/video/lazy-video";
 import { adShowcase } from "@/content/ads/showcase";
-import { primaryBranch, telHref } from "@/content/branches";
+import { branches, primaryBranch, telHref } from "@/content/branches";
 import { reviews } from "@/content/reviews/reviews";
 import { servicePages, type ServicePageContent } from "@/content/service-pages";
 import { serviceHref, services } from "@/content/services";
@@ -28,7 +28,8 @@ export function generateMetadata({ params }: Props): Metadata {
   const page = servicePages.find((p) => p.slug === params.slug);
   if (!page) return {};
   return {
-    title: page.metaTitle,
+    // Long titles go out without the brand name, so Google does not cut them.
+    title: page.metaTitle.length > 45 ? { absolute: page.metaTitle } : page.metaTitle,
     description: page.metaDescription,
     alternates: { canonical: `/services/${page.slug}` }
   };
@@ -204,6 +205,34 @@ export default function ServicePage({ params }: Props) {
       </section>
 
       {page.work && <WorkRow work={page.work} />}
+
+      <section className="px-5 py-9 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading title={page.kinds.title}>
+            For businesses across Bengaluru, from our{" "}
+            <Link href="/branches" className="font-semibold underline underline-offset-4">
+              offices in {branches.map((branch) => branch.name).join(", ").replace(/, ([^,]*)$/, " and $1")}
+            </Link>
+            .
+          </SectionHeading>
+          <ul className="grid gap-x-12 gap-y-6 sm:grid-cols-2 sm:gap-y-10">
+            {page.kinds.items.map((item) => (
+              <li key={item.title} className="border-t-2 border-foreground pt-3.5 sm:pt-5">
+                <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">{item.title}</h3>
+                <p className="mt-1 leading-snug text-muted sm:mt-2 sm:text-lg">{item.copy}</p>
+                {item.link && (
+                  <Link
+                    href={serviceHref(item.link.slug)}
+                    className="inline-flex min-h-[44px] items-center gap-1 font-semibold text-accent-tertiary underline underline-offset-4"
+                  >
+                    {item.link.label} <ChevronRight size={18} aria-hidden />
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {review && (
         <section className="px-5 py-9 sm:px-6 sm:py-14">

@@ -13,6 +13,8 @@ export type ServicePageContent = {
   topic: string;
   fitTitle: string;
   includes: { title: string; copy: string }[];
+  /** The different names people search for this service by. Only kinds of work we really do. */
+  kinds: { title: string; items: { title: string; copy: string; link?: { label: string; slug: string } }[] };
   steps: { title: string; copy: string }[];
   goodFor: string[];
   /** When something else is the better first step. Honest, with a link to it. */
@@ -23,16 +25,18 @@ export type ServicePageContent = {
   work?: { title: string; line: string; kind: "sites" | "videos" | "designs" };
 };
 
+// Words come from Google's own search suggestions for Bangalore (Dec 2026). Use each one where it reads naturally;
+// repeating them lowers the ranking. "Best" and "company" appear only as questions, never as claims about us.
 // Rules: only true things, no prices, no promised results or dates, short sentences.
 export const servicePages: ServicePageContent[] = [
   {
     slug: "seo",
-    metaTitle: "SEO Services in Bangalore",
+    metaTitle: "SEO Services in Bangalore | SEO Agency",
     metaDescription:
-      "SEO services in Bangalore for local businesses. Keyword plan, website fixes, service pages, articles and Google Maps, with a clear monthly report.",
+      "SEO agency in Bangalore for small and local businesses. Local SEO, e-commerce SEO, website fixes, content and Google Maps, with a clear monthly report.",
     heading: "SEO services in Bangalore",
     intro:
-      "SEO helps people find you on Google when they search for what you sell. We fix your website, write the pages customers look for and improve your Google Maps listing, so you get enquiries without paying for every click.",
+      "We are an SEO agency in Bangalore that helps people find you on Google when they search for what you sell. We fix your website, write the pages customers look for and improve your Google Maps listing.",
     topic: "SEO",
     fitTitle: "Is SEO right for you?",
     includes: [
@@ -43,6 +47,15 @@ export const servicePages: ServicePageContent[] = [
       { title: "Google Maps", copy: "Your Business Profile, photos and review replies, so people nearby can find you." },
       { title: "Monthly report", copy: "Your rankings, visitors and enquiries, in words you can understand." }
     ],
+    kinds: {
+      title: "SEO for your kind of business",
+      items: [
+        { title: "Local SEO", copy: "For shops, clinics and services that want customers from nearby areas and Google Maps.", link: { label: "See Local SEO", slug: "local-seo" } },
+        { title: "E-commerce SEO", copy: "Product and category pages that show up when people search for what you sell online." },
+        { title: "Small business SEO", copy: "We start with the few searches that can bring enquiries, not a hundred that look good in a report." },
+        { title: "AI search (AI SEO)", copy: "Clear answers and correct business details, so ChatGPT, Gemini and Google's AI answers can understand you." }
+      ]
+    },
     steps: [
       { title: "We check where you stand", copy: "Your website, your Maps listing and the businesses that rank above you." },
       { title: "We agree on the keywords", copy: "You know your customers best, so you see the list before we start." },
@@ -75,6 +88,11 @@ export const servicePages: ServicePageContent[] = [
           "It depends on the size of your website, the number of services and how strong the competition is. We check these first and tell you the cost before any work starts."
       },
       {
+        question: "How do I choose the best SEO company in Bangalore?",
+        answer:
+          "Ask to see their work, what they will do each month and how they report it. Be careful with anyone who promises the first position or a fixed date. A good SEO company also tells you when SEO is not what you need first."
+      },
+      {
         question: "Can SEO help my business show up in ChatGPT and Gemini?",
         answer:
           "It can help. These tools often use web pages to answer people, so clear pages, correct business details and good reviews give them something to use. No one can promise that they will mention you."
@@ -90,9 +108,9 @@ export const servicePages: ServicePageContent[] = [
   },
   {
     slug: "google-ads",
-    metaTitle: "Google Ads Agency in Bangalore",
+    metaTitle: "Google Ads Agency in Bangalore | PPC Services",
     metaDescription:
-      "Google Ads agency in Bangalore. We plan, write and manage Search, Maps and YouTube ads, track every call and lead, and show you where your budget goes.",
+      "Google Ads and PPC agency in Bangalore. Google Ads management for Search, Maps and YouTube, with lead generation, call tracking and clear reports.",
     heading: "Google Ads agency in Bangalore",
     intro:
       "Google Ads puts your business in front of people at the moment they search for what you sell. We choose the keywords, write the ads, track calls and leads, and keep improving the campaign so less of your budget is wasted.",
@@ -106,6 +124,15 @@ export const servicePages: ServicePageContent[] = [
       { title: "Budget and bid control", copy: "Money moves from what is not working to what is." },
       { title: "Clear report", copy: "What you spent, what you got and what we changed." }
     ],
+    kinds: {
+      title: "Google Ads services we offer",
+      items: [
+        { title: "Search ads (PPC)", copy: "Text ads on Google Search. You pay per click, only when someone taps your ad." },
+        { title: "Lead generation", copy: "Performance marketing built around calls, forms and WhatsApp enquiries, for services and real estate." },
+        { title: "Maps and local ads", copy: "Show up when people nearby look for a business like yours." },
+        { title: "YouTube ads", copy: "Short videos shown to people in the areas and age groups you choose.", link: { label: "We can make the video too", slug: "ai-video-ads" } }
+      ]
+    },
     steps: [
       { title: "We learn what a good lead is", copy: "What you sell, where you sell it and which customers you want more of." },
       { title: "We set up tracking and ads", copy: "Calls, forms and WhatsApp taps are counted from the first day." },
@@ -139,6 +166,11 @@ export const servicePages: ServicePageContent[] = [
           "Most often the keywords are too wide, or the campaign counts the wrong thing as a lead. We block unwanted searches, tighten the keywords and check what is being counted."
       },
       {
+        question: "How do I choose the best Google Ads agency in Bangalore?",
+        answer:
+          "Ask how they track leads, how often they check the search terms and whether you can see where the money goes. A good Google Ads expert talks about enquiries and customers, not only clicks."
+      },
+      {
         question: "Can you take over my existing Google Ads account?",
         answer:
           "Yes. We first check what is already working, so we don't throw away useful history. Then we fix the tracking and the wasted spend."
@@ -153,12 +185,12 @@ export const servicePages: ServicePageContent[] = [
   },
   {
     slug: "facebook-instagram-ads",
-    metaTitle: "Facebook & Instagram Ads Agency in Bangalore",
+    metaTitle: "Meta Ads Agency in Bangalore | Facebook & Instagram",
     metaDescription:
-      "Meta Ads agency in Bangalore for Facebook and Instagram. Ad designs, videos, audiences, lead forms and WhatsApp enquiries, planned and managed by one team.",
+      "Meta Ads agency in Bangalore. Facebook ads and Instagram ads for leads, WhatsApp enquiries and sales, with designs, videos and reports from one team.",
     heading: "Facebook and Instagram ads in Bangalore",
     intro:
-      "Facebook and Instagram ads, also called Meta Ads, show your business to the right people in your area before they start searching. We make the designs and videos, choose who sees them and bring the enquiries to your WhatsApp, form or website.",
+      "We are a Meta Ads agency in Bangalore. We show your business to the right people on Facebook and Instagram, before they start searching. We make the designs and videos, choose who sees them and bring enquiries to your WhatsApp, form or website.",
     topic: "Meta Ads",
     fitTitle: "Are Meta Ads right for you?",
     includes: [
@@ -169,6 +201,15 @@ export const servicePages: ServicePageContent[] = [
       { title: "Testing", copy: "A few versions run together. The best one gets the budget." },
       { title: "Clear report", copy: "What you spent, how many enquiries came and which ad brought them." }
     ],
+    kinds: {
+      title: "Facebook and Instagram ads we run",
+      items: [
+        { title: "Instagram ads", copy: "Reels, stories and posts that reach people beyond your followers." },
+        { title: "Facebook ads", copy: "Good for local offers and for reaching families and older buyers." },
+        { title: "Lead generation ads", copy: "A short form opens inside the app, so people can enquire in a few taps." },
+        { title: "WhatsApp ads", copy: "One tap on the ad opens a chat with your business.", link: { label: "See WhatsApp marketing", slug: "whatsapp-marketing" } }
+      ]
+    },
     steps: [
       { title: "We pick one goal", copy: "Messages, leads, store visits or online sales. One goal works better than four." },
       { title: "We make the ads", copy: "You see the designs and the words before anything goes live." },
@@ -186,7 +227,7 @@ export const servicePages: ServicePageContent[] = [
     ],
     faqs: [
       {
-        question: "How much do Facebook and Instagram ads cost?",
+        question: "How much do Facebook and Instagram ads cost in India?",
         answer:
           "You pay the ad budget directly to Meta, and our fee is separate. You decide the daily budget and can change it. We tell you our fee before we start.",
         link: { label: "Open the ad budget calculator", href: "/roi-lab" }
@@ -200,6 +241,11 @@ export const servicePages: ServicePageContent[] = [
         question: "Why are my Meta leads not picking up the phone?",
         answer:
           "Lead forms are easy to fill, so some people forget they did. Better questions in the form, a clearer ad and a call within a few minutes make a big difference."
+      },
+      {
+        question: "How do I choose the best Meta Ads agency in Bangalore?",
+        answer:
+          "Look at the ads they have made, ask how they test them and what they count as a result. Likes and views are nice, but enquiries and sales are what you are paying for."
       },
       {
         question: "Do you make the designs and videos too?",
@@ -216,12 +262,12 @@ export const servicePages: ServicePageContent[] = [
   },
   {
     slug: "website-development",
-    metaTitle: "Website Development in Bangalore",
+    metaTitle: "Website Design & Development in Bangalore",
     metaDescription:
-      "Website development in Bangalore for shops, clinics and service businesses. Fast on phones, easy to read, with WhatsApp, call and enquiry form built in.",
-    heading: "Website development in Bangalore",
+      "Website design and development in Bangalore for small businesses, shops and clinics. Business websites, e-commerce stores, landing pages and redesigns.",
+    heading: "Website design and development in Bangalore",
     intro:
-      "We build fast, simple websites that explain your business and make it easy to contact you. Every site works well on phones, has WhatsApp, call and enquiry buttons, and is built so Google can read it.",
+      "We design and build fast, simple websites that explain your business and make it easy to contact you. Every site works well on phones, has WhatsApp, call and enquiry buttons, and is built so Google can read it.",
     topic: "websites",
     fitTitle: "Do you need a website?",
     includes: [
@@ -232,6 +278,15 @@ export const servicePages: ServicePageContent[] = [
       { title: "Map and photos", copy: "Your location, your work and your reviews, all in one place." },
       { title: "Room to grow", copy: "Add pages, a blog or an online store later without starting again." }
     ],
+    kinds: {
+      title: "Websites we design and develop",
+      items: [
+        { title: "Business websites", copy: "Your services, work, reviews and contact details on a few clear pages." },
+        { title: "E-commerce websites", copy: "An online store with products, cart and payments.", link: { label: "See e-commerce websites", slug: "ecommerce-website" } },
+        { title: "Landing pages", copy: "One page for one offer, made for your Google or Instagram ads." },
+        { title: "Website redesign", copy: "A new design for an old website, without losing the pages that already work." }
+      ]
+    },
     steps: [
       { title: "You tell us about your business", copy: "What you sell, who buys it and which websites you like." },
       { title: "We plan the pages", copy: "You see what goes where, before we design anything." },
@@ -249,7 +304,7 @@ export const servicePages: ServicePageContent[] = [
     ],
     faqs: [
       {
-        question: "How much does a website cost in Bangalore?",
+        question: "How much does website development cost in Bangalore?",
         answer:
           "It depends on the number of pages and what the site must do. A simple business website costs much less than an online store. Tell us what you need and we will give you a fixed price before we start."
       },
@@ -270,6 +325,11 @@ export const servicePages: ServicePageContent[] = [
         link: { label: "See our SEO services", href: "/services/seo" }
       },
       {
+        question: "How do I choose the best website development company in Bangalore?",
+        answer:
+          "Open their websites on your phone first. Check that they load fast, read clearly and make it easy to call. Then ask who writes the content, what the price covers and who helps you after it goes live."
+      },
+      {
         question: "Can you redesign my old website?",
         answer:
           "Yes. We keep what works, such as pages that already get visitors from Google, and rebuild the rest."
@@ -280,12 +340,12 @@ export const servicePages: ServicePageContent[] = [
   },
   {
     slug: "ai-video-ads",
-    metaTitle: "AI Video Ads in Bangalore",
+    metaTitle: "AI Video Production & Ads in Bangalore",
     metaDescription:
-      "AI video ads in Bangalore for Instagram, Facebook and YouTube. Script, scenes, voice-over, music and captions without a shoot. Watch real client videos.",
+      "AI video production agency in Bangalore. AI video ads, product videos, explainers and reels with script, voice-over and captions. Watch real client videos.",
     heading: "AI video ads in Bangalore",
     intro:
-      "We make professional video ads with AI, so you don't need a camera, actors or a location. You tell us what you sell. We write the script, create the scenes, add the voice, music and captions, and give you a video ready to post.",
+      "We are an AI video production agency in Bangalore. You tell us what you sell. We write the script, create the scenes with AI, add the voice, music and captions, and give you a video ready to post. No camera, actors or location needed.",
     topic: "AI video ads",
     fitTitle: "Is an AI video right for you?",
     includes: [
@@ -296,6 +356,15 @@ export const servicePages: ServicePageContent[] = [
       { title: "Your logo and offer", copy: "Your name, contact details and what to do next." },
       { title: "The right size", copy: "Tall for reels and stories, wide for YouTube and your website." }
     ],
+    kinds: {
+      title: "AI videos we make",
+      items: [
+        { title: "AI ads for Instagram and Facebook", copy: "Short videos with one clear offer, made to stop the scroll." },
+        { title: "AI product videos", copy: "Your product shown in use, in places that would be costly to film." },
+        { title: "AI explainer videos", copy: "A simple story that explains your service or app." },
+        { title: "AI reels", copy: "Regular videos for your page, in the same style and voice.", link: { label: "See reel creation", slug: "reel-creation" } }
+      ]
+    },
     steps: [
       { title: "You share the idea", copy: "Your product, your offer and who should see it." },
       { title: "We write the script", copy: "You read it and tell us what to change." },
@@ -331,6 +400,11 @@ export const servicePages: ServicePageContent[] = [
         question: "How much does an AI video ad cost?",
         answer:
           "It depends mainly on the length and the number of scenes. There is no crew, location or equipment to pay for. We tell you the price before we begin."
+      },
+      {
+        question: "Do you make AI videos for businesses outside Bangalore?",
+        answer:
+          "Yes. There is no shoot, so everything can be shared online. We can make AI video ads for businesses anywhere in India."
       },
       {
         question: "Which languages can you make videos in?",
