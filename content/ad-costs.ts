@@ -16,6 +16,9 @@
  *   interiors   15-30% meet, 15-30% of meetings sign (betadigitalmarketing.com, Bangalore); 1-3% for cold social enquiries
  *   fitness     3-6% of paid enquiries join (keepme.ai), about 10% for small studios; Google set higher by our judgement
  *   insurance   2-5% for digital enquiries (convin.ai), 5-10% (upGrowth)
+ *   saas        about 1.2% from paid search (revopsforb2bsaas.com), 2.6% for small-business software (thebuildersclub.me, global),
+ *               4% (growthsparx.com example); Facebook set lower by our judgement. Costs: upsocially.in, leads24.biz,
+ *               digital-advertisers.com. Indian buyers take about 5.6 months to choose software (Capterra 2025).
  *
  * No official body publishes these numbers. Real results from our own campaigns are better: replace when we have them.
  */
@@ -30,7 +33,9 @@ export const platforms: Record<Platform, { label: string; company: string }> = {
 
 type Costs = { enquiryCost: Range; buyers: Range };
 
-const define = <K extends string>(list: Record<K, { label: string } & Record<Platform, Costs>>) => list;
+type Business = { label: string; profitLabel?: string; note?: string } & Record<Platform, Costs>;
+
+const define = <K extends string>(list: Record<K, Business>): Record<K, Business> => list;
 
 export const industries = define({
   education: {
@@ -62,5 +67,12 @@ export const industries = define({
     label: "Insurance or loans",
     google: { enquiryCost: [500, 2000], buyers: [4, 10] },
     meta: { enquiryCost: [350, 1200], buyers: [2, 5] }
+  },
+  saas: {
+    label: "SaaS or software product",
+    profitLabel: "Your profit from one customer in the first year (₹)",
+    note: "Businesses often take months to choose software, so these customers may join later. An enquiry here means a demo request or a sign-up.",
+    google: { enquiryCost: [1000, 3500], buyers: [1, 4] },
+    meta: { enquiryCost: [800, 2000], buyers: [0.5, 2] }
   }
 });

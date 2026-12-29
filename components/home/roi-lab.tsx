@@ -24,7 +24,8 @@ export function RoiLab() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "invalid">("idle");
   const uid = useId();
 
-  const typical = industries[industry][platform];
+  const business = industries[industry];
+  const typical = business[platform];
   const cost = typedNumber(ownCost, 100000);
   const buyers = typedNumber(ownBuyers, 100);
   const profit = typedNumber(profitText, 100000000);
@@ -67,7 +68,7 @@ export function RoiLab() {
         budget: rupees(budget),
         message: [
           `Ads on: ${platforms[platform].label}`,
-          `Business: ${industries[industry].label}`,
+          `Business: ${business.label}`,
           `Monthly bill with GST: ${rupees(result.paid)}`,
           `Enquiries: ${countRange(result.enquiries)}`,
           `Customers: ${countRange(result.customers)}`,
@@ -181,11 +182,12 @@ export function RoiLab() {
                 ? `This budget may take about ${months} months to bring one customer. Each customer should earn you more than about ${breakEven}, or the ads lose money.`
                 : `Each customer should earn you more than about ${breakEven}, or the ads lose money.`}
             </p>
+            {business.note && <p className="mt-3 text-[15px] text-muted">{business.note}</p>}
           </div>
 
           <div className="mt-5">
             <NumberField
-              label="Your profit from one customer (₹)"
+              label={business.profitLabel ?? "Your profit from one customer (₹)"}
               value={profitText}
               onChange={setProfitText}
               placeholder="Type it to check"
@@ -203,8 +205,8 @@ export function RoiLab() {
         </div>
 
         <p className="text-[15px] text-muted lg:col-span-2">
-          This is an estimate, not a promise. The ranges come from Indian ad cost guides published by marketing companies,
-          collected in December 2026. No official average exists. Your area, offer, page and how fast you call back can
+          This is an estimate, not a promise. The ranges come from ad cost guides published by marketing companies, mostly
+          Indian, collected in December 2026. No official average exists. Your area, offer, page and how fast you call back can
           change the result a lot. Our fee is not included.
         </p>
 
