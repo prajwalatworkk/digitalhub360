@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ContactSection } from "@/components/home/contact-section";
+import { SITE_URL } from "@/lib/site";
 
 interface PageProps {
   params: {
@@ -77,7 +79,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     tagsArray = post.tags.split(",").map((t: string) => t.trim());
   }
 
-  const contentHtml = post.content || post.body || post.html || "";
+  // EmbedCMS sends the finished article as `contentHtml`.
+  const contentHtml = post.contentHtml || post.content || post.body || post.html || "";
+  const author = post.author || post.authorName || data.site?.name || "DigitalHub360";
   const coverImage = post.coverImage || post.image || post.ogImage;
 
   const jsonLd = {
@@ -86,13 +90,15 @@ export default async function BlogPostPage({ params }: PageProps) {
     headline: post.title,
     description: post.description || post.excerpt || post.summary || "",
     datePublished: rawDate,
-    author: { "@type": "Organization", name: data.site?.name || "DigitalHub360" },
+    mainEntityOfPage: `${SITE_URL}/knowledge-hub/${slug}`,
+    author: { "@type": "Organization", name: "DigitalHub360", url: `${SITE_URL}/` },
+    publisher: { "@type": "Organization", name: "DigitalHub360", url: `${SITE_URL}/` },
     image: coverImage ? [coverImage] : []
   };
 
   return (
-    <main className="px-5 py-10 sm:px-6 sm:py-16">
-      <article className="mx-auto max-w-3xl">
+    <main>
+      <article className="mx-auto max-w-3xl px-5 pb-12 pt-6 sm:px-6 sm:pb-20 sm:pt-12">
         <Link
           href="/knowledge-hub"
           className="inline-flex min-h-[44px] items-center text-muted transition-colors hover:text-foreground"
@@ -109,11 +115,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           )}
           {post.readingTime && (
             <>
-              <span>{post.readingTime} read</span>
+              <span>{post.readingTime} min read</span>
               <span>·</span>
             </>
           )}
-          <span>By {post.authorName || data.site?.name || "DigitalHub360"}</span>
+          <span>By {author}</span>
         </div>
 
         <h1 className="mt-3 font-display text-[1.8rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
@@ -148,6 +154,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         <div className="cms-content mt-8 leading-relaxed" dangerouslySetInnerHTML={{ __html: contentHtml }} />
       </article>
+      <ContactSection />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </main>

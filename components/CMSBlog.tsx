@@ -111,7 +111,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
                       {post.readingTime && (
                         <>
                           <span>·</span>
-                          <span>{post.readingTime} read</span>
+                          <span>{post.readingTime} min read</span>
                         </>
                       )}
                     </div>
