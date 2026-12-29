@@ -2,7 +2,7 @@
 
 import { Loader2 } from "lucide-react";
 import { useId, useState } from "react";
-import { industries, platforms, type Industry, type Platform, type Range } from "@/content/ad-costs";
+import { industries, industryGroups, platforms, type Industry, type Platform, type Range, type Words } from "@/content/ad-costs";
 import { countRange, estimateAds, roughly, rupeeRange, rupees } from "@/lib/ad-estimate";
 import { sendLead } from "@/lib/send-lead";
 
@@ -13,6 +13,9 @@ function typedNumber(text: string, max: number) {
   const value = Number(text.replace(/[,₹\s]/g, ""));
   return text.trim() && Number.isFinite(value) && value > 0 && value <= max ? value : null;
 }
+
+const defaultWords: Words = { enquiry: "enquiry", enquiries: "enquiries", customer: "customer", customers: "customers" };
+const capital = (word: string) => word[0].toUpperCase() + word.slice(1);
 
 export function RoiLab() {
   const [platform, setPlatform] = useState<Platform>("google");
@@ -26,6 +29,7 @@ export function RoiLab() {
 
   const business = industries[industry];
   const typical = business[platform];
+  const words = { ...defaultWords, ...business.words };
   const cost = typedNumber(ownCost, 100000);
   const buyers = typedNumber(ownBuyers, 100);
   const profit = typedNumber(profitText, 100000000);
@@ -70,12 +74,12 @@ export function RoiLab() {
           `Ads on: ${platforms[platform].label}`,
           `Business: ${business.label}`,
           `Monthly bill with GST: ${rupees(result.paid)}`,
-          `Enquiries: ${countRange(result.enquiries)}`,
-          `Customers: ${countRange(result.customers)}`,
-          `Cost of one customer: ${rupeeRange(result.costPerCustomer)}`,
-          cost && `Their own cost per enquiry: ${rupees(cost)}`,
-          buyers && `Their own customers per 100 enquiries: ${buyers}`,
-          profit && `Their profit from one customer: ${rupees(profit)}`
+          `${capital(words.enquiries)}: ${countRange(result.enquiries)}`,
+          `${capital(words.customers)}: ${countRange(result.customers)}`,
+          `Cost of one ${words.customer}: ${rupeeRange(result.costPerCustomer)}`,
+          cost && `Their own cost per ${words.enquiry}: ${rupees(cost)}`,
+          buyers && `Their own ${words.customers} per 100 ${words.enquiries}: ${buyers}`,
+          profit && `Their profit from one ${words.customer}: ${rupees(profit)}`
         ]
           .filter(Boolean)
           .join("\n")
@@ -122,10 +126,14 @@ export function RoiLab() {
             value={industry}
             onChange={(event) => choose(() => setIndustry(event.target.value as Industry))}
           >
-            {(Object.keys(industries) as Industry[]).map((key) => (
-              <option key={key} value={key}>
-                {industries[key].label}
-              </option>
+            {industryGroups.map(({ group, keys }) => (
+              <optgroup key={group} label={group}>
+                {keys.map((key) => (
+                  <option key={key} value={key}>
+                    {industries[key].label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
 
@@ -152,14 +160,14 @@ export function RoiLab() {
             <summary className="min-h-[52px] cursor-pointer py-3 font-medium">I know my own numbers</summary>
             <div className="grid gap-4 pb-5 pt-2">
               <NumberField
-                label="What one enquiry costs you, before GST (₹)"
+                label={`What one ${words.enquiry} costs you, before GST (₹)`}
                 value={ownCost}
                 onChange={setOwnCost}
                 placeholder={`Usually ${typical.enquiryCost[0]} to ${typical.enquiryCost[1]}`}
                 wrong={Boolean(ownCost.trim()) && !cost}
               />
               <NumberField
-                label="Out of 100 enquiries, how many buy?"
+                label={`Out of 100 ${words.enquiries}, how many buy or book?`}
                 value={ownBuyers}
                 onChange={setOwnBuyers}
                 placeholder={`Usually ${typical.buyers[0]} to ${typical.buyers[1]}`}
@@ -171,23 +179,29 @@ export function RoiLab() {
 
         <div className="panel-blue rounded-2xl p-5 sm:p-7">
           <div aria-live="polite">
-            <p className="font-medium">Customers in a month</p>
+            <p className="font-medium">{capital(words.customers)} in a month</p>
             <p className="mt-1 text-4xl font-bold tabular-nums">{countRange(result.customers)}</p>
             <dl className="mt-5 divide-y divide-border border-y border-border">
-              <Row label="Enquiries in a month" value={countRange(result.enquiries)} />
-              <Row label="Cost of one customer, with GST" value={rupeeRange(result.costPerCustomer)} />
+              <Row label={`${capital(words.enquiries)} in a month`} value={countRange(result.enquiries)} />
+              <Row label={`Cost of one ${words.customer}, with GST`} value={rupeeRange(result.costPerCustomer)} />
             </dl>
             <p className="mt-5">
               {months > 1
-                ? `This budget may take about ${months} months to bring one customer. Each customer should earn you more than about ${breakEven}, or the ads lose money.`
-                : `Each customer should earn you more than about ${breakEven}, or the ads lose money.`}
+                ? `This budget may take about ${months} months to bring one ${words.customer}. Each ${words.customer} should earn you more than about ${breakEven}, or the ads lose money.`
+                : `Each ${words.customer} should earn you more than about ${breakEven}, or the ads lose money.`}
             </p>
             {business.note && <p className="mt-3 text-[15px] text-muted">{business.note}</p>}
+            {business.rough && !buyers && (
+              <p className="mt-3 text-[15px] text-muted">
+                Little is published about how many {words.enquiries} turn into {words.customers} for this business, so treat
+                this as a rough guide.
+              </p>
+            )}
           </div>
 
           <div className="mt-5">
             <NumberField
-              label={business.profitLabel ?? "Your profit from one customer (₹)"}
+              label={business.profitLabel ?? `Your profit from one ${words.customer} (₹)`}
               value={profitText}
               onChange={setProfitText}
               placeholder="Type it to check"
