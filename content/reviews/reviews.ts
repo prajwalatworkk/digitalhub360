@@ -1,10 +1,11 @@
 // Real reviews from our two Google Business Profiles, copied word for word
-// (shortened with … where cut). Read on 23 Dec 2026: Nagarbhavi 5.0 from 33,
+// (shortened with … where cut). Read on 29 Dec 2026: Nagarbhavi 5.0 from 34,
 // BTM 1st Stage 5.0 from 6. Update the counts when new reviews come in.
 
 const NAGARBHAVI = "https://share.google/c5AXq6kxwGveXOKTs";
+const BTM = "https://share.google/QT7P8w3jhjwsZ1woW";
 
-export const googleRating = { score: "5.0", count: 39, url: NAGARBHAVI };
+export const googleRating = { score: "5.0", count: 40, url: NAGARBHAVI };
 
 export type Review = {
   /** Our short summary of the result, shown above the client's own words. */
@@ -58,5 +59,20 @@ export const reviews: Review[] = [
     name: "manju r",
     business: "Real estate",
     url: NAGARBHAVI
+  },
+  {
+    result: "Better visibility on Google",
+    quote:
+      "Their team helped us with Google Business Profile SEO and improving our online visibility. They are professional, supportive and responsive.",
+    name: "Prashanth Malnad",
+    business: "Ideal Tech Elevators",
+    url: NAGARBHAVI
+  },
+  {
+    result: "More leads for a tourism agency",
+    quote: "We run a tourism agency in Dandeli, and Digital Hub 360 played a key role in boosting our leads and visibility.",
+    name: "Shet Arpita",
+    business: "Tourism agency",
+    url: BTM
   }
 ];

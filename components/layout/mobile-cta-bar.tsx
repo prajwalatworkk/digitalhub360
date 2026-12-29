@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LeadButton, PHONE_HREF, WHATSAPP_HREF, WhatsAppIcon, whatsappHref } from "@/components/ui/cta";
+import { branches } from "@/content/branches";
 import { ownPages } from "@/content/services";
 
 /**
@@ -13,6 +14,7 @@ import { ownPages } from "@/content/services";
 export function MobileCtaBar() {
   const pathname = usePathname();
   const service = ownPages.find(({ slug }) => pathname === `/services/${slug}`)?.title;
+  const branch = branches.find(({ slug }) => pathname === `/branches/${slug}`)?.name;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -51,7 +53,13 @@ export function MobileCtaBar() {
           <Phone size={20} />
         </a>
         <a
-          href={service ? whatsappHref(`Hi DigitalHub360, I want to know about ${service}.`) : WHATSAPP_HREF}
+          href={
+            service
+              ? whatsappHref(`Hi DigitalHub360, I want to know about ${service}.`)
+              : branch
+                ? whatsappHref(`Hi DigitalHub360, I want to talk to your ${branch} office.`)
+                : WHATSAPP_HREF
+          }
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp DigitalHub360"
@@ -59,7 +67,7 @@ export function MobileCtaBar() {
         >
           <WhatsAppIcon size={22} />
         </a>
-        <LeadButton service={service} className="min-w-0 flex-1" />
+        <LeadButton service={service} branch={branch} className="min-w-0 flex-1" />
       </div>
     </div>
   );

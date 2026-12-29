@@ -2,42 +2,18 @@ import type { Metadata } from "next";
 import { BranchCard } from "@/components/branches/branch-card";
 import { ContactSection } from "@/components/home/contact-section";
 import { branches } from "@/content/branches";
-import { SITE_URL } from "@/lib/site";
+import { branchSchema } from "@/lib/branch-schema";
 
 export const metadata: Metadata = {
   title: "Branches",
   description:
-    "Visit DigitalHub360 in Bengaluru — offices in BTM 1st Stage, Nagarbhavi, and HSR Layout. Call, email, or book a strategy session at the location nearest you.",
+    "DigitalHub360 offices in Bengaluru: BTM 1st Stage, Nagarbhavi and HSR Layout. See addresses, opening hours and directions, or call us.",
   alternates: { canonical: "/branches" }
 };
 
 const COUNT_WORDS = ["", "One office", "Two offices", "Three offices", "Four offices"];
 
-// LocalBusiness entries help Google associate the brand with both addresses.
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@graph": branches.map((branch) => ({
-    "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/branches#${branch.slug}`,
-    name: `DigitalHub360 — ${branch.name}`,
-    description:
-      "Digital marketing agency in Bengaluru offering SEO, Google and Meta ads, social media marketing, website development, and AI video production.",
-    url: `${SITE_URL}/branches`,
-    telephone: branch.phone,
-    email: branch.email,
-    image: `${SITE_URL}/logo-transparent.png`,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: branch.addressLines.join(", ") || branch.locality,
-      addressLocality: branch.locality,
-      addressRegion: branch.state,
-      ...(branch.postalCode ? { postalCode: branch.postalCode } : {}),
-      addressCountry: "IN"
-    },
-    areaServed: "Bengaluru, Karnataka, India",
-    ...(branch.gmbUrl ? { hasMap: branch.gmbUrl, sameAs: [branch.gmbUrl] } : {})
-  }))
-};
+const localBusinessSchema = { "@context": "https://schema.org", "@graph": branches.map(branchSchema) };
 
 export default function BranchesPage() {
   return (

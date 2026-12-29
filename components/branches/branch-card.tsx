@@ -1,11 +1,14 @@
 "use client";
 
-import { Clock, Mail, MapPin, MessageSquare, Navigation, Phone, Star } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight, Clock, Mail, MapPin, MessageSquare, Navigation, Phone, Star } from "lucide-react";
 import { useLeadModal } from "@/components/layout/lead-modal";
 import { telHref, type Branch } from "@/content/branches";
+import { branchPages } from "@/content/branch-pages";
 
 export function BranchCard({ branch }: { branch: Branch }) {
   const { open } = useLeadModal();
+  const hasPage = branchPages.some((page) => page.slug === branch.slug);
 
   return (
     <article className="glass flex h-full flex-col rounded-2xl p-6 sm:p-8">
@@ -54,12 +57,20 @@ export function BranchCard({ branch }: { branch: Branch }) {
           </a>
         </li>
         {branch.hours && (
-          <li className="flex items-center gap-3 text-foreground/85">
-            <Clock size={16} className="shrink-0 text-accent-primary" />
+          <li className="flex gap-3 py-2 leading-snug text-foreground/85">
+            <Clock size={16} className="mt-0.5 shrink-0 text-accent-primary" />
             {branch.hours}
           </li>
         )}
       </ul>
+      {hasPage && (
+        <Link
+          href={`/branches/${branch.slug}`}
+          className="mt-2 inline-flex min-h-[44px] items-center gap-1 self-start font-semibold text-accent-tertiary underline underline-offset-4"
+        >
+          More about our {branch.name} office <ChevronRight size={18} aria-hidden className="shrink-0" />
+        </Link>
+      )}
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
         <button type="button" onClick={() => open(undefined, branch.name)} className="btn btn-cta w-full">

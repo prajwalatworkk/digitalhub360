@@ -11,11 +11,15 @@ export type Branch = {
   country: string;
   phone: string;
   email: string;
-  /** Google Maps link for the "Directions" button (turn-by-turn). */
+  /** "Directions" button. destination_place_id opens the exact listing: the BTM address also has an empty duplicate. */
   mapsUrl?: string;
   /** Verified Google Business Profile — listing, photos, and reviews. */
   gmbUrl?: string;
   hours?: string;
+  /** The same hours for Google, e.g. "Mo-Sa 09:00-21:00". */
+  openingHours?: string[];
+  /** The point on the map, from the branch's Google listing. */
+  geo?: { latitude: number; longitude: number };
   isPrimary?: boolean;
 };
 
@@ -36,8 +40,11 @@ export const branches: Branch[] = [
     phone: PHONE,
     email: EMAIL,
     mapsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Digital+Hub+360%2C+97%2C+10th+Main+Rd%2C+KEB+Colony%2C+1st+Stage%2C+BTM+1st+Stage%2C+Bengaluru%2C+Karnataka+560029",
+      "https://www.google.com/maps/dir/?api=1&destination=Digital+Hub+360%2C+97%2C+10th+Main+Rd%2C+KEB+Colony%2C+1st+Stage%2C+BTM+1st+Stage%2C+Bengaluru%2C+Karnataka+560029&destination_place_id=ChIJ2xifa_YVrjsRk1MZscdZR3Y",
     gmbUrl: "https://share.google/QT7P8w3jhjwsZ1woW",
+    hours: "Monday to Saturday, 9 AM to 9 PM",
+    openingHours: ["Mo-Sa 09:00-21:00"],
+    geo: { latitude: 12.9192593, longitude: 77.6072715 },
     isPrimary: true
   },
   {
@@ -53,8 +60,11 @@ export const branches: Branch[] = [
     phone: PHONE,
     email: EMAIL,
     mapsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=KGS+Arcade%2C+60+Feet+Rd%2C+11th+Block%2C+Marilingappa+Extension%2C+Nagarbhavi%2C+Bengaluru%2C+Karnataka+560072",
-    gmbUrl: "https://share.google/c5AXq6kxwGveXOKTs"
+      "https://www.google.com/maps/dir/?api=1&destination=KGS+Arcade%2C+60+Feet+Rd%2C+11th+Block%2C+Marilingappa+Extension%2C+Nagarbhavi%2C+Bengaluru%2C+Karnataka+560072&destination_place_id=ChIJo90eW4A9rjsRSNVQCKJarL4",
+    gmbUrl: "https://share.google/c5AXq6kxwGveXOKTs",
+    hours: "Monday to Friday, 9 AM to 7 PM. Saturday, 9 AM to 2 PM",
+    openingHours: ["Mo-Fr 09:00-19:00", "Sa 09:00-14:00"],
+    geo: { latitude: 12.9733557, longitude: 77.5106694 },
   },
   {
     slug: "hsr-layout",

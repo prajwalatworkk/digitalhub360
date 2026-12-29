@@ -557,7 +557,7 @@ export const servicePages: ServicePageContent[] = [
         link: { label: "See website development", href: "/services/website-development" }
       }
     ],
-    review: "Sreenivaas Kalaivani"
+    review: "Prashanth Malnad"
   },
   {
     slug: "ecommerce-website",

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { industryPages, serviceHref, services } from "@/content/services";
+import { branchPages } from "@/content/branch-pages";
 import { branches, formatAddress, primaryBranch } from "@/content/branches";
 
 // Brand icons inlined from Feather Icons (MIT) — this lucide-react version
@@ -179,7 +180,13 @@ export function SiteFooter() {
               <li key={branch.slug} className="hidden gap-3 sm:flex text-white/80">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-key" />
                 <span>
-                  <span className="font-medium text-white">{branch.name}</span>
+                  {branchPages.some((page) => page.slug === branch.slug) ? (
+                    <Link href={`/branches/${branch.slug}`} className="font-medium text-white hover:underline">
+                      {branch.name}
+                    </Link>
+                  ) : (
+                    <span className="font-medium text-white">{branch.name}</span>
+                  )}
                   <br />
                   <span className="text-sm leading-relaxed text-white/70">
                     {formatAddress(branch)}

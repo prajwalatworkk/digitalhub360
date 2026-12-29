@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { branchPages } from "@/content/branch-pages";
 import { products } from "@/content/products";
 import { ownPages } from "@/content/services";
 import { SITE_URL } from "@/lib/site";
@@ -19,6 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const serviceRoutes = ownPages.map((service) => ({ url: `${SITE_URL}/services/${service.slug}` }));
+
+  const branchRoutes = branchPages.map((page) => ({ url: `${SITE_URL}/branches/${page.slug}` }));
 
   const productRoutes = products
     // Same rule as the "Learn more" link: a product with no features listed has no page of its own.
@@ -50,5 +53,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Failed to fetch posts for sitemap", e);
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...productRoutes, ...postRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...branchRoutes, ...productRoutes, ...postRoutes];
 }
