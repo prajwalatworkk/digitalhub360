@@ -81,7 +81,6 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // EmbedCMS sends the finished article as `contentHtml`.
   const contentHtml = post.contentHtml || post.content || post.body || post.html || "";
-  const author = post.author || post.authorName || data.site?.name || "DigitalHub360";
   const coverImage = post.coverImage || post.image || post.ogImage;
 
   const jsonLd = {
@@ -119,7 +118,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <span>·</span>
             </>
           )}
-          <span>By {author}</span>
+          <span>By DigitalHub360</span>
         </div>
 
         <h1 className="mt-3 font-display text-[1.8rem] font-extrabold leading-tight tracking-[-0.02em] text-foreground sm:text-5xl">
