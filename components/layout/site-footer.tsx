@@ -77,6 +77,7 @@ const footerServices = [
   "app-development",
   "video-production",
   "reel-creation",
+  "ai-video-ads",
   "google-ads",
   "facebook-instagram-ads",
   "seo"

@@ -6,7 +6,7 @@ import { useLeadModal } from "@/components/layout/lead-modal";
 export const CTA_LABEL = "Get my growth plan";
 export const PHONE_HREF = "tel:+917892218476";
 export const PHONE_TEXT = "+91 78922 18476";
-const whatsappHref = (message: string) => `https://wa.me/917892218476?text=${encodeURIComponent(message)}`;
+export const whatsappHref = (message: string) => `https://wa.me/917892218476?text=${encodeURIComponent(message)}`;
 export const WHATSAPP_HREF = whatsappHref("Hi DigitalHub360, I want a growth plan for my business.");
 
 /** The one main action on the site. Always yellow, always these words. */

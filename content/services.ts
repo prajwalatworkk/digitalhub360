@@ -8,6 +8,8 @@ export type ServiceItem = {
   group: ServiceGroup;
   line: string;
   points: [string, string, string];
+  /** Has its own full page at /services/<slug>, written in content/service-pages.ts. */
+  page?: true;
 };
 
 /** Every service has its own section on /services, in this order. Titles are the words people search. */
@@ -18,7 +20,8 @@ export const services: ServiceItem[] = [
     short: "Websites",
     group: "build",
     line: "A fast, clean website that explains your business and brings enquiries.",
-    points: ["Looks right on every phone", "WhatsApp, call and enquiry form", "Built to show up on Google"]
+    points: ["Looks right on every phone", "WhatsApp, call and enquiry form", "Built to show up on Google"],
+    page: true
   },
   {
     slug: "app-development",
@@ -58,7 +61,8 @@ export const services: ServiceItem[] = [
     short: "AI video ads",
     group: "create",
     line: "Professional video ads made with AI, so you don't need a shoot.",
-    points: ["No camera, crew or location", "In the language your customers speak", "New versions made quickly"]
+    points: ["No camera, crew or location", "In your customers' language", "New versions made quickly"],
+    page: true
   },
   {
     slug: "creative-design",
@@ -90,7 +94,8 @@ export const services: ServiceItem[] = [
     short: "Google Ads",
     group: "ads",
     line: "Be the first name people see when they search for what you sell.",
-    points: ["Search, Maps and YouTube ads", "Your budget goes to real buyers", "Clear report of calls and leads"]
+    points: ["Search, Maps and YouTube ads", "Your budget goes to real buyers", "Clear report of calls and leads"],
+    page: true
   },
   {
     slug: "facebook-instagram-ads",
@@ -98,7 +103,8 @@ export const services: ServiceItem[] = [
     short: "Meta Ads",
     group: "ads",
     line: "Reach the right people in your area, even before they search for you.",
-    points: ["Ads for leads, messages and sales", "Choose area, age and interest", "We test designs and keep the best"]
+    points: ["Ads for leads, messages and sales", "Choose area, age and interest", "We test designs and keep the best"],
+    page: true
   },
   {
     slug: "seo",
@@ -106,7 +112,8 @@ export const services: ServiceItem[] = [
     short: "SEO",
     group: "search",
     line: "Rank higher on Google and get visitors without paying for every click.",
-    points: ["The right keywords for your trade", "Website fixes and better content", "Monthly ranking report"]
+    points: ["The right keywords for your trade", "Website fixes and better content", "Monthly ranking report"],
+    page: true
   },
   {
     slug: "local-seo",
@@ -134,4 +141,6 @@ export const services: ServiceItem[] = [
   }
 ];
 
-export const serviceHref = (slug: string) => `/services#${slug}`;
+/** The service's own page when it has one, otherwise its section on /services. */
+export const serviceHref = (slug: string) =>
+  services.some((service) => service.slug === slug && service.page) ? `/services/${slug}` : `/services#${slug}`;

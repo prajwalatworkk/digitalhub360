@@ -1,5 +1,6 @@
-import { Check } from "lucide-react";
-import type { ServiceItem } from "@/content/services";
+import Link from "next/link";
+import { Check, ChevronRight } from "lucide-react";
+import { serviceHref, type ServiceItem } from "@/content/services";
 import { LeadButton, WhatsAppLink } from "@/components/ui/cta";
 import { credits, ServiceVisual } from "./visuals";
 
@@ -14,7 +15,7 @@ export function ServiceSection({ service }: { service: ServiceItem }) {
       <div className="lg:order-2">
         <ServiceVisual slug={service.slug} group={service.group} />
       </div>
-      <div className="flex flex-col justify-center p-4 pb-3 sm:p-7 lg:p-9">
+      <div className={`flex flex-col justify-center p-4 sm:p-7 lg:p-9 ${service.page ? "pb-0" : "pb-3"}`}>
         <h2
           id={`${service.slug}-title`}
           className="font-display text-[1.5rem] font-bold leading-tight tracking-[-0.02em] sm:text-3xl"
@@ -39,8 +40,18 @@ export function ServiceSection({ service }: { service: ServiceItem }) {
             className="!px-4 tiny:!px-3 tiny:[&>svg]:hidden"
           />
         </div>
+        {service.page && (
+          <Link
+            href={serviceHref(service.slug)}
+            className="inline-flex min-h-[44px] items-center gap-1 self-start font-semibold text-accent-tertiary sm:mt-3"
+          >
+            More about {service.short} <ChevronRight size={18} aria-hidden />
+          </Link>
+        )}
         {credits[service.slug] && (
-          <p className="mt-2 text-[13px] leading-snug text-muted sm:mt-5 sm:text-sm">Made for {credits[service.slug]}</p>
+          <p className={`text-[13px] leading-snug text-muted sm:text-sm ${service.page ? "hidden sm:mt-1 sm:block" : "mt-2 sm:mt-5"}`}>
+            Made for {credits[service.slug]}
+          </p>
         )}
       </div>
     </section>

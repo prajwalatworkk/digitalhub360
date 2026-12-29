@@ -11,7 +11,8 @@ const steps = [
   { title: "You get a plan", copy: "What to do first and where to spend your money. Then you decide." }
 ];
 
-export function ContactSection() {
+/** `service` fills in the form and the WhatsApp message on a service's own page. */
+export function ContactSection({ service }: { service?: string }) {
   return (
     <section id="contact" data-hides-cta className="panel-close scroll-mt-16 px-5 py-12 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1fr_1fr] lg:gap-x-12">
@@ -21,7 +22,7 @@ export function ContactSection() {
           </SectionHeading>
         </div>
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <HeroLeadForm />
+          <HeroLeadForm defaultService={service} />
         </div>
         <div className="mt-8 lg:col-start-1 lg:row-start-2 lg:mt-4">
           <div className="grid grid-cols-2 gap-2 lg:max-w-md">
@@ -29,7 +30,12 @@ export function ContactSection() {
               <Phone size={18} /> <span className="sm:hidden">Call us</span>
               <span className="hidden sm:inline">{PHONE_TEXT}</span>
             </a>
-            <WhatsAppLink className="tiny:!px-3">WhatsApp</WhatsAppLink>
+            <WhatsAppLink
+              message={service && `Hi DigitalHub360, I want to know about ${service}.`}
+              className="tiny:!px-3"
+            >
+              WhatsApp
+            </WhatsAppLink>
           </div>
           <h3 className="mt-9 text-xl font-bold">What happens next</h3>
           <ol className="mt-3 space-y-4">

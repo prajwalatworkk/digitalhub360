@@ -3,7 +3,8 @@
 import { Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LeadButton, PHONE_HREF, WHATSAPP_HREF, WhatsAppIcon } from "@/components/ui/cta";
+import { LeadButton, PHONE_HREF, WHATSAPP_HREF, WhatsAppIcon, whatsappHref } from "@/components/ui/cta";
+import { services } from "@/content/services";
 
 /**
  * Phone-only action bar, docked full width at the bottom. It stays away while
@@ -11,6 +12,7 @@ import { LeadButton, PHONE_HREF, WHATSAPP_HREF, WhatsAppIcon } from "@/component
  */
 export function MobileCtaBar() {
   const pathname = usePathname();
+  const service = services.find(({ slug }) => pathname === `/services/${slug}`)?.title;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export function MobileCtaBar() {
           <Phone size={20} />
         </a>
         <a
-          href={WHATSAPP_HREF}
+          href={service ? whatsappHref(`Hi DigitalHub360, I want to know about ${service}.`) : WHATSAPP_HREF}
           target="_blank"
           rel="noreferrer"
           aria-label="WhatsApp DigitalHub360"
@@ -57,7 +59,7 @@ export function MobileCtaBar() {
         >
           <WhatsAppIcon size={22} />
         </a>
-        <LeadButton className="min-w-0 flex-1" />
+        <LeadButton service={service} className="min-w-0 flex-1" />
       </div>
     </div>
   );
