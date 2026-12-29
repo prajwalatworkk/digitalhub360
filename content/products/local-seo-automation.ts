@@ -20,8 +20,8 @@ export const localSeoAutomation: Product = {
   audience:
     "Local businesses that want customers from Google Maps: clinics, restaurants, salons, gyms, shops, coaching centres, home services, and companies with many branches.",
   pricing: [
-    { plan: "Standard", price: "₹2,999 a month", note: "Starts with a 30-day trial. Taxes extra." },
-    { plan: "Premium", price: "₹4,999 a month", note: "Better writing and an AI photo in every post. Starts with a 15-day trial. Taxes extra." }
+    { plan: "Standard", price: "₹2,999 a month", note: "Starts with a 30-day trial. Taxes extra, if they apply." },
+    { plan: "Premium", price: "₹4,999 a month", note: "Better writing and an AI photo in every post. Starts with a 15-day trial. Taxes extra, if they apply." }
   ],
   status: "live"
 };
