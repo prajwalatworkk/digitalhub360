@@ -15,5 +15,5 @@ export type Product = {
   features: string[];
   audience?: string;
   pricing?: ProductPricing[];
-  status: "live" | "content-pending";
+  status: "live" | "content-pending" | "coming-soon";
 };

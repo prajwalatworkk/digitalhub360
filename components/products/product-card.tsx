@@ -9,6 +9,7 @@ import type { Product } from "@/content/products/types";
 export function ProductCard({ product, defaultOpen = false }: { product: Product; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
   const isPending = product.status === "content-pending";
+  const isComing = product.status === "coming-soon";
 
   return (
     <div
@@ -45,7 +46,9 @@ export function ProductCard({ product, defaultOpen = false }: { product: Product
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
             <span className="font-display text-xl font-bold text-foreground">{product.name}</span>
-            <span className="rounded-full border border-border px-3 py-0.5 text-sm text-muted">{product.domain}</span>
+            <span className="rounded-full border border-border px-3 py-0.5 text-sm text-muted">
+              {isComing ? "Coming soon" : product.domain}
+            </span>
           </span>
           <span className="mt-1 block text-[15px] leading-snug text-muted">{product.tagline}</span>
         </span>
@@ -90,14 +93,20 @@ export function ProductCard({ product, defaultOpen = false }: { product: Product
           )}
 
           <div className="mt-6 flex flex-wrap items-center gap-5">
-            {!isPending && product.features.length > 0 && (
+            {product.status === "live" && product.features.length > 0 && (
               <Link href={`/products/${product.slug}`} className="btn btn-outline">
                 Learn more <ArrowUpRight size={14} />
               </Link>
             )}
-            <a href={`https://${product.domain}`} target="_blank" rel="noreferrer" className="btn btn-cta">
-              Visit {product.domain} <ArrowUpRight size={14} />
-            </a>
+            {isComing ? (
+              <Link href="/#contact" className="btn btn-outline">
+                Tell me when it is ready
+              </Link>
+            ) : (
+              <a href={`https://${product.domain}`} target="_blank" rel="noreferrer" className="btn btn-cta">
+                Visit {product.domain} <ArrowUpRight size={14} />
+              </a>
+            )}
           </div>
         </div>
       )}
