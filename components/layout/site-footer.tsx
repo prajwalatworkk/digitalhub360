@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { industryPages, serviceHref, services } from "@/content/services";
 import { branchPages } from "@/content/branch-pages";
 import { branches, formatAddress, primaryBranch } from "@/content/branches";
+import { SOCIAL_LINKS } from "@/lib/site";
 
 // Brand icons inlined from Feather Icons (MIT) — this lucide-react version
 // ships no social/brand glyphs.
@@ -54,9 +55,9 @@ function GoogleBusinessIcon({ size = 17, strokeWidth = 1.8 }: IconProps) {
 }
 
 const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/digitalhub360.in", Icon: InstagramIcon },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/digitalhub360in/", Icon: LinkedinIcon },
-  { label: "Facebook", href: "https://www.facebook.com/digitalhub360.in", Icon: FacebookIcon },
+  { label: "Instagram", href: SOCIAL_LINKS.instagram, Icon: InstagramIcon },
+  { label: "LinkedIn", href: SOCIAL_LINKS.linkedin, Icon: LinkedinIcon },
+  { label: "Facebook", href: SOCIAL_LINKS.facebook, Icon: FacebookIcon },
   {
     label: "Google Business",
     href: primaryBranch.gmbUrl ?? "/branches",

@@ -10,6 +10,7 @@ import { Hero } from "@/components/home/hero";
 import { Industries } from "@/components/home/industries";
 import { Services } from "@/components/home/services";
 import { Work } from "@/components/home/work";
+import { businessSchema } from "@/lib/business-schema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" }
@@ -48,6 +49,7 @@ function getCreatives(): Creative[] {
 export default function Home() {
   return (
     <main className="shades home">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
       <Hero />
       <ClientLogos />
       <Services />
