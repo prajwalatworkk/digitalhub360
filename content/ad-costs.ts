@@ -33,7 +33,8 @@
  *   vehicles    8-15% in the US (clickem.io); set lower for India by our judgement
  *   restaurant  costs from adsmg.ai, digiflyover.com, shreyasbagal.in; no published rate, buyers is our judgement
  *   other       a wide range across all the types above
- * `rough: true` marks the types where the buyers range rests mostly on judgement. The page says so.
+ * The buyers range for restaurant, vehicles and repairs rests mostly on judgement: replace those first.
+ * The page shows one approximate number, the middle of each range, with a "results may vary" note.
  *
  * Lawyers are left out on purpose: Bar Council of India Rule 36 bars advocates from advertising for work.
  *
@@ -50,19 +51,16 @@ export const platforms: Record<Platform, { label: string; company: string }> = {
 
 type Costs = { enquiryCost: Range; buyers: Range };
 
-/** What the page calls an enquiry and a customer for this business. */
-export type Words = { enquiry: string; enquiries: string; customer: string; customers: string };
+/** The labels next to the three results. */
+export type Words = { enquiries: string; customers: string; customer: string };
 
 type Business = {
   label: string;
   group: string;
   words?: Partial<Words>;
-  profitLabel?: string;
-  note?: string;
-  rough?: boolean;
 } & Record<Platform, Costs>;
 
-const booking = { customer: "booking", customers: "bookings" };
+const booking = { customers: "Bookings", customer: "booking" };
 
 const define = <K extends string>(list: Record<K, Business>): Record<K, Business> => list;
 
@@ -106,16 +104,13 @@ export const industries = define({
   saas: {
     label: "SaaS or software product",
     group: "Business and technology",
-    profitLabel: "Your profit from one customer in the first year (₹)",
-    note: "Businesses often take months to choose software, so these customers may join later. An enquiry here means a demo request or a sign-up.",
+    words: { enquiries: "Demo requests or sign-ups" },
     google: { enquiryCost: [1000, 3500], buyers: [1, 4] },
     meta: { enquiryCost: [800, 2000], buyers: [0.5, 2] }
   },
   restaurant: {
     label: "Restaurant, cafe or bakery",
     group: "Food and travel",
-    note: "One customer here means one visit or order. If people come back, each one is worth more than the first bill.",
-    rough: true,
     google: { enquiryCost: [60, 300], buyers: [20, 50] },
     meta: { enquiryCost: [30, 200], buyers: [10, 30] }
   },
@@ -143,23 +138,20 @@ export const industries = define({
   shop: {
     label: "Online shop",
     group: "Shops and showrooms",
-    words: { enquiry: "visitor", enquiries: "visitors", customer: "order", customers: "orders" },
-    note: "Cash on delivery returns are not counted, so take them out of your profit.",
+    words: { enquiries: "Visitors to your online shop", customers: "Orders", customer: "order" },
     google: { enquiryCost: [6, 25], buyers: [1, 3] },
     meta: { enquiryCost: [4, 15], buyers: [0.6, 2] }
   },
   vehicles: {
     label: "Car or bike showroom",
     group: "Shops and showrooms",
-    rough: true,
     google: { enquiryCost: [150, 800], buyers: [3, 10] },
     meta: { enquiryCost: [50, 400], buyers: [1, 5] }
   },
   repairs: {
     label: "Repairs, cleaning or moving",
     group: "Home and property",
-    words: { customer: "job", customers: "jobs" },
-    rough: true,
+    words: { customers: "Jobs", customer: "job" },
     google: { enquiryCost: [150, 600], buyers: [15, 35] },
     meta: { enquiryCost: [80, 250], buyers: [8, 20] }
   },
@@ -178,15 +170,13 @@ export const industries = define({
   b2b: {
     label: "Manufacturer or B2B supplier",
     group: "Business and technology",
-    words: { customer: "order", customers: "orders" },
-    note: "Large orders often take months to close, so these may come later.",
+    words: { customers: "Orders", customer: "order" },
     google: { enquiryCost: [500, 3000], buyers: [2, 6] },
     meta: { enquiryCost: [500, 2000], buyers: [1, 3] }
   },
   other: {
     label: "Any other business",
     group: "Not in this list",
-    note: "This range is wide because it covers many kinds of business. Add your own numbers for a better answer.",
     google: { enquiryCost: [300, 2000], buyers: [3, 10] },
     meta: { enquiryCost: [150, 1000], buyers: [1, 5] }
   }

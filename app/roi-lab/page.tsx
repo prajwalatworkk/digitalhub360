@@ -8,7 +8,7 @@ export default function RoiLabPage() {
           Ad budget calculator
         </h1>
         <p className="mt-4 text-lg text-muted">
-          See how many enquiries and customers your ad budget could bring, and what one customer may cost you.
+          Choose your business and budget to see about how many customers your ads could bring.
         </p>
       </div>
       <RoiLab />
