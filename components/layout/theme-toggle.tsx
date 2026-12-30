@@ -21,9 +21,9 @@ export function ThemeToggle() {
       type="button"
       role="switch"
       aria-checked={isDark}
-      aria-label="Toggle color theme"
+      aria-label="Dark mode"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="relative flex h-9 w-16 items-center rounded-full border border-border bg-soft px-1 transition-colors"
+      className="relative flex h-9 w-16 after:absolute after:-inset-1.5 after:content-[''] items-center rounded-full border border-border bg-soft px-1 transition-colors"
     >
       <span
         className="flex h-7 w-7 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300"

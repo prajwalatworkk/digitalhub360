@@ -10,12 +10,26 @@ export function ServiceNav() {
 
   useEffect(() => {
     const sections = services.map((s) => document.getElementById(s.slug)).filter((el): el is HTMLElement => !!el);
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
-      { rootMargin: "-35% 0px -60% 0px" }
-    );
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let frame = 0;
+    // The last section whose top has passed the reading line; the first one while above them all.
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const passed = sections.filter((el) => el.getBoundingClientRect().top <= line);
+      setActive((passed[passed.length - 1] ?? sections[0]).id);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    if (!sections.length) return;
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -29,7 +43,7 @@ export function ServiceNav() {
     <nav
       ref={bar}
       aria-label="All services"
-      className="svc-nav sticky top-16 z-20 -mx-5 flex gap-1.5 overflow-x-auto border-b border-border bg-background px-5 py-1.5 sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:flex-col lg:gap-0.5 lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0"
+      className="svc-nav sticky top-16 z-20 sideways:static -mx-5 flex gap-1.5 overflow-x-auto border-b border-border bg-background px-5 py-1.5 sm:-mx-6 sm:px-6 lg:top-24 lg:mx-0 lg:flex-col lg:gap-0.5 lg:self-start lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0"
     >
       {services.map((service) => (
         <a

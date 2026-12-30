@@ -63,16 +63,15 @@ export function LazyVideo({ item }: { item: AdShowcaseItem }) {
           type="button"
           aria-label={`Play the ${item.brand} video ad with sound`}
           onClick={() => setOpen(true)}
-          className="absolute inset-0 flex items-end bg-gradient-to-t from-black/75 via-black/10 to-transparent p-3 text-left"
+          className="absolute inset-0 flex items-end p-3"
         >
-          <span className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#001d52]">
-              <Play size={18} fill="currentColor" className="ml-0.5" />
-            </span>
-            <span className="min-w-0 text-[15px] font-semibold leading-tight text-white">{item.brand}</span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#001d52] shadow-md">
+            <Play size={18} fill="currentColor" className="ml-0.5" />
           </span>
         </button>
       </div>
+      {/* Below the picture: most of these videos carry their own words at the bottom. */}
+      <p className="mt-2 px-0.5 text-[15px] font-semibold leading-tight">{item.brand}</p>
 
       <Modal open={open} onClose={() => setOpen(false)} label={`${item.brand} video ad`} className="!w-auto">
         <video

@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
 
         {coverImage && (
-          <div className="mt-8 aspect-[21/9] w-full relative rounded-2xl overflow-hidden border border-border">
+          <div className="mt-8 aspect-[1200/630] w-full relative rounded-2xl overflow-hidden border border-border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={coverImage} alt={post.title} className="object-cover w-full h-full" />
           </div>

@@ -39,6 +39,8 @@ const config: Config = {
     plugin(({ addVariant }) => {
       addVariant("tiny", "@media (max-width: 359px)");
       addVariant("short", "@media (max-height: 600px) and (max-width: 639px)");
+      // A phone held sideways: very little height, so fewer things stay fixed on screen.
+      addVariant("sideways", "@media (max-height: 480px) and (min-width: 480px) and (max-width: 1023px)");
     })
   ]
 };

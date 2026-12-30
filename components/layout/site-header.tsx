@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Menu, Phone, X } from "lucide-react";
 import { LeadButton, PHONE_HREF, PHONE_TEXT, WhatsAppLink } from "@/components/ui/cta";
 import { ThemeToggle } from "./theme-toggle";
@@ -20,6 +20,7 @@ const navLinks = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   // At the top of the home page the header is part of the hero; after that it is a white bar.
   const blended = pathname === "/" && !scrolled && !menuOpen;
@@ -39,8 +40,21 @@ export function SiteHeader() {
     if (!menuOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Turning a tablet sideways hides the drawer, so close it: otherwise the page stays locked.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      // While the enquiry form is open on top, Escape belongs to the form.
+      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    wide.addEventListener("change", onWide);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
+      wide.removeEventListener("change", onWide);
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -121,6 +135,7 @@ export function SiteHeader() {
               <Phone size={22} />
             </a>
             <button
+              ref={menuButton}
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}

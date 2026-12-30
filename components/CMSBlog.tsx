@@ -87,20 +87,21 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
             <p className="text-muted max-w-md mx-auto">Our first articles are on the way.</p>
           </div>
         ) : (
-          <div className="grid gap-8">
+          <div className="grid gap-5 sm:gap-8">
             {normalizedPosts.map((post) => (
               <Link
                 key={post.id || post.slug}
                 href={`${basePath}/${post.slug}`}
-                className="group glass block rounded-2xl p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft hover:border-accent-primary/30"
+                className="group glass block rounded-2xl p-5 transition-all sm:p-8 duration-300 hover:-translate-y-1 hover:shadow-soft hover:border-accent-primary/30"
               >
                 <div className="flex flex-col md:flex-row gap-6 items-start">
                   {post.coverImage && (
-                    <div className="w-full md:w-1/3 aspect-[16/10] relative rounded-2xl overflow-hidden border border-border">
+                    <div className="w-full md:w-1/3 aspect-[1200/630] relative rounded-2xl overflow-hidden border border-border">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={post.coverImage}
-                        alt={post.title}
+                        alt=""
+                        loading="lazy"
                         className="object-cover w-full h-full transition duration-500 group-hover:scale-105"
                       />
                     </div>
@@ -115,7 +116,7 @@ export function CMSBlogIndex({ site, posts = [], basePath = "/knowledge-hub" }: 
                         </>
                       )}
                     </div>
-                    <h2 className="mt-3 font-display text-2xl text-foreground group-hover:text-accent-primary transition-colors">
+                    <h2 className="mt-3 font-display text-xl font-bold leading-snug text-foreground sm:text-2xl group-hover:text-accent-primary transition-colors">
                       {post.title}
                     </h2>
                     <p className="mt-3 text-muted leading-relaxed">{post.description}</p>
