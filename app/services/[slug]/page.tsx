@@ -13,6 +13,7 @@ import { Stars } from "@/components/ui/stars";
 import { LazyVideo } from "@/components/video/lazy-video";
 import { adShowcase } from "@/content/ads/showcase";
 import { branches, primaryBranch, telHref } from "@/content/branches";
+import { products } from "@/content/products";
 import { reviews } from "@/content/reviews/reviews";
 import { servicePages, type ServicePageContent } from "@/content/service-pages";
 import { ownPages, serviceHref, services } from "@/content/services";
@@ -60,13 +61,40 @@ const pick = <T,>(items: T[], nameOf: (item: T) => string, only?: string[], coun
 function WorkRow({ work }: { work: NonNullable<ServicePageContent["work"]> }) {
   const pictures = pick(work.kind === "sites" ? sites : designs, (item) => item.name, work.only);
   const videos = pick(adShowcase, (item) => item.brand, work.only, adShowcase.length);
+  const tools = pick(products, (item) => item.name, work.only);
   const few = work.kind === "videos" && videos.length < 3;
   return (
     <section className="sm:px-4">
       <div className="panel-work mx-auto max-w-[88rem] px-5 py-11 sm:rounded-[2.5rem] sm:px-6 sm:py-20">
         <div className={`mx-auto max-w-6xl ${few ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-16" : ""}`}>
           <SectionHeading title={work.title}>{work.line}</SectionHeading>
-          {few ? (
+          {work.kind === "software" ? (
+            <ul className="grid gap-3 sm:grid-cols-3 sm:gap-6">
+              {tools.map((tool) => (
+                <li key={tool.slug}>
+                  <a
+                    href={`https://${tool.domain}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex h-full items-center gap-4 rounded-2xl bg-surface p-4 sm:flex-col sm:items-start sm:p-7"
+                  >
+                    {tool.logo && (
+                      <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white sm:h-16 sm:w-16">
+                        <Image src={tool.logo} alt="" fill sizes="64px" className="object-contain p-1" />
+                      </span>
+                    )}
+                    <span className="min-w-0">
+                      <span className="block font-display text-lg font-bold leading-snug sm:text-2xl">{tool.name}</span>
+                      <span className="mt-0.5 block leading-snug text-muted sm:mt-1.5 sm:text-lg">{tool.tagline}</span>
+                      <span className="mt-1.5 block break-words font-semibold text-accent-tertiary underline underline-offset-4 sm:mt-3">
+                        {tool.domain}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : few ? (
             <ul className="grid max-w-[560px] grid-cols-2 gap-3 sm:gap-5">
               {videos.map((item) => (
                 <li key={item.id}>

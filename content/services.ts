@@ -29,7 +29,8 @@ export const services: ServiceItem[] = [
     short: "Apps",
     group: "build",
     line: "Your own app for customers or for your team, planned and built with you.",
-    points: ["Android, iPhone and web apps", "Bookings, orders and reports", "Simple screens anyone can use"]
+    points: ["Android, iPhone and web apps", "Bookings, orders and reports", "Simple screens anyone can use"],
+    page: true
   },
   {
     slug: "ecommerce-website",

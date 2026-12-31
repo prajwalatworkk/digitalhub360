@@ -22,7 +22,7 @@ export type ServicePageContent = {
   faqs: Faq[];
   /** Reviewer name in content/reviews/reviews.ts. */
   review?: string;
-  work?: { title: string; line: string; kind: "sites" | "videos" | "designs"; /** Client names, in order. */ only?: string[] };
+  work?: { title: string; line: string; kind: "sites" | "videos" | "designs" | "software"; /** Client or product names, in order. */ only?: string[] };
 };
 
 // Words come from Google's own search suggestions for Bangalore (Dec 2026). Use each one where it reads naturally;
@@ -337,6 +337,95 @@ export const servicePages: ServicePageContent[] = [
     ],
     review: "Marga Cabs",
     work: { title: "Websites we built", line: "Made for phones first, because that is where most people will see them.", kind: "sites" }
+  },
+  {
+    slug: "app-development",
+    metaTitle: "Mobile App Development in Bangalore | Android & iOS",
+    metaDescription:
+      "Mobile app development in Bangalore for small businesses and startups. Android, iPhone and web apps for bookings, orders and your team, planned with you.",
+    heading: "Mobile app development in Bangalore",
+    intro:
+      "We plan, design and build Android, iPhone and web apps for small businesses and startups. Your app can take bookings and orders, or help your team with daily work. You see every screen before we build it.",
+    topic: "app development",
+    fitTitle: "Do you need an app?",
+    includes: [
+      { title: "Screens planned first", copy: "You see and approve a drawing of every screen before we write any code." },
+      { title: "Easy to use", copy: "Big buttons, few steps and words your customers already know." },
+      { title: "Login and alerts", copy: "People sign in with their phone or email and get a message when something changes." },
+      { title: "Payments, if you need them", copy: "UPI, cards and wallets through a payment company you choose with us." },
+      { title: "A control page for you", copy: "See bookings, orders and customers in one place, and change prices yourself." },
+      { title: "Help with the app stores", copy: "We prepare the pictures, words and forms for Google Play and the App Store." }
+    ],
+    kinds: {
+      title: "Apps we design and develop",
+      items: [
+        { title: "Booking apps", copy: "For salons, clinics, classes and services. Customers pick a time and get a reminder." },
+        { title: "Ordering and shopping apps", copy: "For shops and restaurants with regular customers who order again and again.", link: { label: "See e-commerce websites", slug: "ecommerce-website" } },
+        { title: "Apps for your team", copy: "Attendance, visits, stock, bills and reports, in place of paper and many Excel files." },
+        { title: "First version for startups", copy: "Only the main feature, so real people can try your idea before you spend more." },
+        { title: "Android and iPhone apps", copy: "One plan for both phones, or start with the one your customers use most." },
+        { title: "Web apps", copy: "Opens in the browser on any phone or computer. Nothing to install." }
+      ]
+    },
+    steps: [
+      { title: "You tell us the problem", copy: "Who will use the app, and what they do today without it." },
+      { title: "We list the features", copy: "What goes in now, what can wait, and one fixed price for the first version." },
+      { title: "We design the screens", copy: "You tap through them on your phone and tell us what to change." },
+      { title: "We build and you test", copy: "You use the app yourself while we fix what comes up." },
+      { title: "We put it live", copy: "On Google Play, the App Store or only for your team, in your own accounts." }
+    ],
+    goodFor: [
+      "The same customers book or order from you often",
+      "Your team still works from paper, calls and Excel files",
+      "You have a startup idea and want to test it with real people"
+    ],
+    notYet: [
+      { copy: "Most people will visit you only once.", link: { label: "Start with a website", slug: "website-development" } },
+      { copy: "You only need replies and offers on WhatsApp.", link: { label: "See WhatsApp marketing", slug: "whatsapp-marketing" } }
+    ],
+    faqs: [
+      {
+        question: "How much does app development cost in Bangalore?",
+        answer:
+          "It depends on the number of screens, whether you need Android, iPhone or both, and features like payments or maps. An app for one phone type with a few screens costs much less than a big one. Tell us what it must do and we will give you a fixed price before we start."
+      },
+      {
+        question: "How long does it take to build an app?",
+        answer:
+          "It depends on the features. A small first version is much quicker than a full app. We give you a delivery date with the price. Google and Apple also check every app before it goes live, and that takes extra time."
+      },
+      {
+        question: "Do I need an app or a website?",
+        answer:
+          "Start with a website if new customers must find you on Google. Choose an app if the same people will use it again and again. Many businesses need the website first.",
+        link: { label: "See website development", href: "/services/website-development" }
+      },
+      {
+        question: "Should I start with Android or iPhone?",
+        answer:
+          "Most phones in India are Android, so many businesses start there. If your customers mostly use iPhones, start with iPhone, or plan both together."
+      },
+      {
+        question: "What do I pay after the app is live?",
+        answer:
+          "Google Play takes a one-time registration fee and Apple takes a yearly fee. You may also pay for the server that stores your data. Phones change every year, so an app needs updates too. We tell you these costs with the price."
+      },
+      {
+        question: "Will the app be in my name?",
+        answer: "Yes. It goes live from your own Google Play and Apple accounts, so it stays yours."
+      },
+      {
+        question: "How do I choose the best mobile app development company in Bangalore?",
+        answer:
+          "Ask to use something they built, on your own phone. Then ask what the first version includes, whose name the app will be in, and who fixes problems after it goes live."
+      }
+    ],
+    work: {
+      title: "Software we built and run",
+      line: "Our own tools, made for small businesses. Open one and have a look.",
+      kind: "software",
+      only: ["Weflux", "SheetPilot", "EmbedCMS"]
+    }
   },
   {
     slug: "ai-video-ads",
