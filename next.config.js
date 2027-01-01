@@ -16,6 +16,8 @@ const nextConfig = {
         "/blog": "/knowledge-hub",
         "/projects": "/#work",
         "/about": "/",
+        "/home": "/",
+        "/Home": "/",
         "/digitalhub360": "/",
         "/elementor-689": "/",
         "/landing-page": "/",

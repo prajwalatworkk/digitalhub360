@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Figtree, Manrope } from "next/font/google";
 import { Analytics } from "@/components/layout/analytics";
+import { RememberSource } from "@/components/layout/remember-source";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { LeadModalProvider } from "@/components/layout/lead-modal";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
@@ -45,6 +46,7 @@ export default function RootLayout({
             <MobileCtaBar />
           </LeadModalProvider>
         </ThemeProvider>
+        <RememberSource />
         {GA_ID && <Analytics id={GA_ID} />}
       </body>
     </html>

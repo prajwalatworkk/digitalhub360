@@ -18,7 +18,7 @@ function asSheetText(value: unknown): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, email, goal, budget, message } = body;
+    const { name, phone, email, goal, budget, message, source, firstPage } = body;
 
     if (!name || !email) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -39,6 +39,8 @@ export async function POST(request: Request) {
       goal: asSheetText(goal),
       budget: asSheetText(budget),
       message: asSheetText(message),
+      source: asSheetText(source).slice(0, 100),
+      firstPage: asSheetText(firstPage).slice(0, 200),
       submittedAt: new Date().toISOString()
     };
 
